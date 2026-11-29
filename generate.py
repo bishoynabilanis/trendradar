@@ -102,7 +102,7 @@ def jsonld(vs, extra):
                   "description": v["desc"] or clean(v["title"]),
                   "thumbnailUrl": f"https://img.youtube.com/vi/{v['id']}/hqdefault.jpg",
                   "contentUrl": v["url"], "embedUrl": f"https://www.youtube.com/embed/{v['id']}",
-                  "uploadDate": v.get("ts") or (v["date"] + "T00:00:00+00:00")})
+                  "uploadDate": iso_full(v.get("ts"), v["date"])})
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
 def nav(active, slugs):
@@ -257,8 +257,21 @@ def art_desc(a):
     s = a["script"][0]
     return fit_desc(s)
 
+def iso_full(ts, day):
+    """Full ISO 8601 with a timezone offset (Google needs both). Uses the real publish time of the video when we have it."""
+    if ts and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)", ts):
+        return ts
+    return day + "T00:00:00+00:00"
+
+def article_ts(yt_id):
+    for v in load_store():
+        if v["id"] == yt_id:
+            return iso_full(v.get("ts"), v["date"])
+    return iso_full(None, ART_DATE)
+
 def build_article(a):
     u = f"{BASE}articles/{a['slug']}/"
+    art_ts = article_ts(a["yt"])
     yt = f"https://www.youtube.com/shorts/{a['yt']}"
     t = a["title"]
     title = fit_title(t + " | Trend Radar AI")
@@ -266,13 +279,13 @@ def build_article(a):
     tp_slug, tp_label = a["topic"]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
-         "datePublished": ART_DATE, "dateModified": ART_DATE, "inLanguage": "en",
+         "datePublished": art_ts, "dateModified": art_ts, "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "citation": [s[1] for s in a["sources"]]},
         {"@type": "VideoObject", "name": t, "description": desc, "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
-         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", "uploadDate": ART_DATE},
+         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", "uploadDate": art_ts},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": tp_label, "item": f"{BASE}{tp_slug}/"},
@@ -384,4 +397,5 @@ def main():
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     print("videos:", len(vids), {s: len(by[s]) for s in by})
 
-main()
+if __name__ == "__main__":
+    main()
