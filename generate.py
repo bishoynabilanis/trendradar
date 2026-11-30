@@ -425,6 +425,22 @@ ARTICLES = [
                'https://www.straitstimes.com/asia/se-asia/indonesias-prabowo-alleges-former-police-chief-tried-to-remove-him-from-office-and-kill-him'),
               ('Jakarta Globe (Nov 30, 2026)',
                'https://jakartaglobe.id/news/police-ethics-hearing-against-listyo-proceeds-as-prabowo-alleges-assassination-plot')]},
+ {
+ 'slug': 'pkg48-hormuz-tanker-mine-strikes',
+ 'yt': 'cymd5mE5Y2o',
+ 'topic': ('middle-east', 'Middle East'),
+ 'title': 'Iran Says 3 Tankers Hit Naval Mines in the Strait of Hormuz',
+ 'script': [
+  "Iran says three oil tankers have struck naval mines in the Strait of Hormuz, one of the world's most critical shipping lanes (NPR, Al Jazeera).",
+  "Iran's Revolutionary Guards said the third tanker exploded near Ghanam Island and was abandoned in the strait's southern waters after a severe fire, CNBC reports.",
+  "Iran's navy blamed the vessels for using what it called \"unauthorised\" routes and \"misleading assurances\" from the US military, Al Jazeera reports.",
+  "Al Jazeera also reports that Foreign Minister Abbas Araghchi, speaking on November 29, 2026, said Iran's proposal to reopen the strait within two days remains on the table if the United States meets Tehran's demands.",
+  "CNBC, citing the Joint Maritime Information Center, reports 109 strait crossings in 72 hours, compared with a 2025 daily average of about 138.",
+  "NPR reports the Iran-backed Houthi movement separately claimed strikes on two Saudi gas facilities.",
+  "Sources disagree on when the explosions happened, so no blast times are given. Sources were checked on November 30, 2026 at 13:58 Dubai time."],
+ 'sources': [('NPR (Nov 30, 2026)', 'https://www.npr.org/2026/11/30/nx-s1-6057210/iran-says-its-mines-struck-three-more-ships-in-the-strait-of-hormuz'),
+  ('CNBC (Nov 29-30, 2026)', 'https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html'),
+  ('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says')]},
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -450,7 +466,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg40-tirana-protest-clashes": "2026-11-30", "pkg42-google-halts-belgian-data-centre": "2026-11-30",
     "pkg43-taiwan-local-elections-dpp-kmt": "2026-11-30", "pkg44-pakistan-troops-saudi-arabia": "2026-11-30",
     "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30",
-    "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30"}
+    "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30",
+    "pkg48-hormuz-tanker-mine-strikes": "2026-11-30"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
