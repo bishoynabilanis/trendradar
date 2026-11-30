@@ -56,12 +56,18 @@ def load_store():
 def clean(t): return t.replace(" #Shorts", "").replace("#Shorts", "").strip()
 def kind(v): return "Short" if "/shorts/" in v["url"] else "Video"
 
+def kw_match(k, t):
+    """Short keywords (4 letters or less, like ai, us, war, fed) match whole words only, so USWNT is not US and Air is not AI.
+    Longer keywords match from the start of a word, so models matches model and economy matches econom."""
+    end = r"(?:s|es)?(?![a-z0-9])" if len(k) <= 4 else ""
+    return re.search(r"(?<![a-z0-9])" + re.escape(k) + end, t) is not None
+
 def topics_of(v):
     t = " " + clean(v["title"]).lower() + " "
     res = []
     for slug, _, _, _, kws in TOPICS:
         for k in kws:
-            if re.search(r"(?<![a-z0-9])" + re.escape(k.strip()) + (r"" if k.endswith(" ") else r""), t):
+            if kw_match(k.strip(), t):
                 res.append(slug); break
     if "5 ai stories" in t or "this week" in t: res = [s for s in res if s != "world"] + (["weekly-roundup"] if "weekly-roundup" not in res else [])
     if not res: res = ["world"]
@@ -114,10 +120,11 @@ def h1_plain(h): return re.sub(r'<[^>]+>', '', h)
 def fit_title(t, n=60):
     suf = " | Trend Radar AI"
     if len(t) <= n: return t
-    body = t[:-len(suf)] if t.endswith(suf) else t
-    room = n - len(suf)
-    cut = body[:room].rsplit(" ", 1)[0].rstrip(" ,:;-|.") if len(body) > room else body
-    return cut + suf
+    has = t.endswith(suf)
+    body = t[:-len(suf)] if has else t
+    if len(body) <= 70: return body
+    cut = body[:67].rsplit(" ", 1)[0].rstrip(" ,:;-|.")
+    return cut + "..."
 
 def fit_desc(d, n=158):
     if len(d) <= n: return d
@@ -388,7 +395,7 @@ ARTICLES = [
                'https://apnews.com/article/alaska-earthquake-tsunami-warning-5c3753712fb3ece2d82b831677d5feb3'),
               ('ABC News (Nov 29, 2026)',
                'https://abcnews.com/US/magnitude-75-earthquake-alaskas-aleutian-islands-prompts-tsunami/story?id=138523925')],
-  'title': 'Magnitude 7.4 Quake Off Alaska Triggers Tsunami Warning, but No Tsunami',
+  'title': 'Magnitude 7.4 Quake Off Alaska: Tsunami Warning, No Tsunami',
   'topic': ('world', 'World News'),
   'yt': 'PK9ji1cE9uk'},
 ]
@@ -403,7 +410,17 @@ def art_desc(a):
     s = a["script"][0]
     return fit_desc(s)
 
+def art_date(a):
+    return ART_DATES.get(a["yt"], ART_DATE)
+
+def long_date(d):
+    y, m, dd = d.split("-")
+    return f"{['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1]} {int(dd)}, {y}"
+
+ART_DATES = {}
+
 def build_article(a):
+    AD = art_date(a)
     u = f"{BASE}articles/{a['slug']}/"
     yt = f"https://www.youtube.com/shorts/{a['yt']}"
     t = a["title"]
@@ -412,13 +429,13 @@ def build_article(a):
     tp_slug, tp_label = a["topic"]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
-         "datePublished": ART_DATE, "dateModified": ART_DATE, "inLanguage": "en",
+         "datePublished": AD, "dateModified": AD, "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "citation": [s[1] for s in a["sources"]]},
         {"@type": "VideoObject", "name": t, "description": desc, "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
-         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", "uploadDate": ART_DATE},
+         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", "uploadDate": AD},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": tp_label, "item": f"{BASE}{tp_slug}/"},
@@ -427,7 +444,7 @@ def build_article(a):
     E = html.escape
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
-    others = "".join(f'<a href="{BASE}articles/{b["slug"]}/">{E(b["title"])}</a>' for b in ARTICLES if b is not a)
+    others = "".join(f'<a href="{BASE}articles/{b["slug"]}/">{E(b["title"])}</a>' for b in ARTICLES if b is not a) + "".join(f'<a href="{BASE}articles/{d}/">{E(tt)}</a>' for d, tt in extra_articles())
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -441,7 +458,7 @@ def build_article(a):
 <style>{ART_CSS}</style></head><body>
 <p><a href="{BASE}">Trend Radar AI</a> / <a href="{BASE}{tp_slug}/">{E(tp_label)}</a></p>
 <article><h1>{E(t)}</h1>
-<p><time datetime="{ART_DATE}">November 28, 2026</time></p>
+<p><time datetime="{AD}">{long_date(AD)}</time></p>
 <p class="note">{AI_NOTE}</p>
 {paras}
 <div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(t)}" loading="lazy" allowfullscreen></iframe></div>
@@ -457,6 +474,24 @@ def build_article(a):
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
 
+def art_lastmod(slug):
+    for a in ARTICLES:
+        if a["slug"] == slug: return art_date(a)
+    return date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, "articles", slug, "index.html"))).isoformat()
+
+def extra_articles():
+    """Article pages that exist on disk but are not built from ARTICLES (written by hand): (slug, title)."""
+    out = []
+    adir = os.path.join(ROOT, "articles")
+    known = {a["slug"] for a in ARTICLES}
+    if os.path.isdir(adir):
+        for d in sorted(os.listdir(adir)):
+            p = os.path.join(adir, d, "index.html")
+            if d in known or not os.path.isfile(p): continue
+            m = re.search(r"<h1>(.*?)</h1>", open(p, encoding="utf8").read(), re.S)
+            if m: out.append((d, html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()))
+    return out
+
 def build_articles():
     for a in ARTICLES:
         d = os.path.join(ROOT, "articles", a["slug"])
@@ -464,7 +499,7 @@ def build_articles():
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a))
 
 def article_list_html():
-    items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>Article &middot; sources</span></a>' for a in ARTICLES)
+    items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>Article &middot; sources</span></a>' for d, tt in extra_articles())
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
 
@@ -476,7 +511,7 @@ def main():
     except Exception as e:
         print("feed failed, using stored videos:", e, file=sys.stderr)
         if not store: sys.exit(1)
-    vids = sorted(store.values(), key=lambda v: (v["date"], v["id"]), reverse=True)
+    vids = sorted(store.values(), key=lambda v: (v["date"], v.get("ts") or "", v["id"]), reverse=True)
     json.dump(vids, open(os.path.join(ROOT, "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
     by = {s: [] for s, *_ in TOPICS}
@@ -484,13 +519,14 @@ def main():
         for s in topics_of(v): by[s].append(v)
     live = [s for s, *_ in TOPICS if by[s]]
 
+    ART_DATES.update({v["id"]: v["date"] for v in vids})
     build_articles()
     org = [{"@type": "Organization", "name": "Trend Radar AI", "url": BASE, "sameAs": [CH]}]
     # topic hub cards for home
     hub = '<section id="topics"><h2>Browse by topic</h2><p class="sub">Pick what you care about.</p><div class="steps">' + "".join(
         f'<a class="s" href="{BASE}{s}/"><b>{l}</b><span>{len(by[s])} video{"s" if len(by[s]) != 1 else ""}</span></a>'
         for s, l, *_ in TOPICS if s in live) + "</div></section>" + article_list_html()
-    home = page(BASE, "Trend Radar AI | AI, tech and world trends explained in short videos",
+    home = page(BASE, "AI and Tech Trends in Short Videos | Trend Radar AI",
                 trend_desc("Trend Radar AI tracks what the world is talking about, AI first. Trends in AI, tech, business and world news as clear videos and Shorts.", vids),
                 'Trend Radar <span>AI</span>',
                 "We track what the world is talking about and turn the biggest trends in AI, tech, business and world news into clear videos and Shorts.",
@@ -516,7 +552,7 @@ def main():
         for a in sorted(os.listdir(adir)):
             ap = os.path.join(adir, a, "index.html")
             if os.path.isfile(ap):
-                urls.append((f"{BASE}articles/{a}/", date.fromtimestamp(os.path.getmtime(ap)).isoformat()))
+                urls.append((f"{BASE}articles/{a}/", art_lastmod(a)))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
         f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
@@ -530,4 +566,5 @@ def main():
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     print("videos:", len(vids), {s: len(by[s]) for s in by})
 
-main()
+if __name__ == "__main__":
+    main()
