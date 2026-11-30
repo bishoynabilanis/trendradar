@@ -401,6 +401,30 @@ ARTICLES = [
   'title': 'Magnitude 7.4 Quake Off Alaska: Tsunami Warning, No Tsunami',
   'topic': ('world', 'World News'),
   'yt': 'PK9ji1cE9uk'},
+ {'slug': 'pkg47-indonesia-prabowo-ex-police-chief',
+  'yt': '9gVRxzb-Wkc',
+  'topic': ('world', 'World News'),
+  'title': "Indonesia's Prabowo Accuses Ex-Police Chief of Treason and a Plot to Kill Him",
+  'script': ['Indonesian President Prabowo Subianto accused former national police chief Listyo Sigit '
+             'Prabowo, who is not related to him, of leading a treason plot to remove him from office and of '
+             'wanting to "kill" him (Associated Press, The Straits Times, Jakarta Globe).',
+             'He made the allegations in a speech at a party event late on November 29, 2026, his first '
+             'extensive public remarks on the case. The Associated Press reports he did not elaborate or '
+             'present evidence.',
+             'Authorities last week named Listyo and five other former senior officers as treason suspects '
+             '(Associated Press). The Straits Times notes treason is rare in Indonesia and carries a maximum '
+             'penalty of death.',
+             "The Straits Times reports Listyo's lawyer told Reuters on November 30 that his client "
+             '"supported President Prabowo\'s programmes."',
+             'The Jakarta Globe reports a police ethics hearing against Listyo went ahead without him on '
+             'November 30, after he failed to attend for a second time.',
+             'Sources were checked on November 30, 2026 at 12:27 Dubai time.'],
+  'sources': [('Associated Press (Nov 30, 2026)',
+               'https://apnews.com/article/indonesia-prabowo-subianto-listyo-sigit-wiretapping-treason-0494fa9614fdc3cf0707f58ee8702bb7'),
+              ('The Straits Times (Nov 30, 2026)',
+               'https://www.straitstimes.com/asia/se-asia/indonesias-prabowo-alleges-former-police-chief-tried-to-remove-him-from-office-and-kill-him'),
+              ('Jakarta Globe (Nov 30, 2026)',
+               'https://jakartaglobe.id/news/police-ethics-hearing-against-listyo-proceeds-as-prabowo-alleges-assassination-plot')]},
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -408,7 +432,11 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
            ".note{border:1px solid #2a3a63;border-radius:10px;padding:10px 14px;color:#b9c7ea;font-size:15px}"
            ".more a{display:block;padding:10px 0}footer{margin:2em 0 1em;color:#b9c7ea;font-size:15px}")
 
+# Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
+ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe)."}
+
 def art_desc(a):
+    if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
     s = a["script"][0]
     return fit_desc(s)
 
@@ -421,10 +449,12 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg34-uganda-mrna-ebola-vaccine-trial": "2026-11-30", "pkg35-peru-mi17-helicopter-crash": "2026-11-30",
     "pkg40-tirana-protest-clashes": "2026-11-30", "pkg42-google-halts-belgian-data-centre": "2026-11-30",
     "pkg43-taiwan-local-elections-dpp-kmt": "2026-11-30", "pkg44-pakistan-troops-saudi-arabia": "2026-11-30",
-    "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30"}
+    "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30",
+    "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
-ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22"}
+ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
+    "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
