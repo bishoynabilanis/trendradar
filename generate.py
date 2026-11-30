@@ -441,6 +441,22 @@ ARTICLES = [
  'sources': [('NPR (Nov 30, 2026)', 'https://www.npr.org/2026/11/30/nx-s1-6057210/iran-says-its-mines-struck-three-more-ships-in-the-strait-of-hormuz'),
   ('CNBC (Nov 29-30, 2026)', 'https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html'),
   ('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says')]},
+ {
+ 'slug': 'pkg49-iran-rial-3-million-per-dollar',
+ 'yt': 'tIhasyTq3KA',
+ 'topic': ('economy', 'Economy'),
+ 'title': "Iran's Rial Falls Past 3 Million per US Dollar, a Record",
+ 'script': [
+  "Iran's currency has fallen through 3 million rials to the US dollar for the first time (Al Jazeera, Bloomberg).",
+  "Al Jazeera reported on November 29, 2026, that the rial passed the milestone on Tehran's open market, where a dollar fetched about 2.6 million rials a week earlier and 1.15 million a year ago.",
+  "Bloomberg says the rial lost more than 10% last week, according to tracker Bonbast, under pressure from the US naval blockade; Al Jazeera adds the role of sanctions.",
+  "Al Jazeera also reports that central bank chief Abdolnaser Hemmati acknowledged the crisis has rattled the market.",
+  "A parliament economic committee spokesman said nobody expected the dollar to reach 3 million rials, Iran International reports.",
+  "Official figures put annual inflation at 85.8% to 88.7%, depending on the source (Iran International, Al Jazeera).",
+  "Sources were checked on November 30, 2026 at 14:58 Dubai time."],
+ 'sources': [('Al Jazeera (Nov 29, 2026)', 'https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar'),
+  ('Bloomberg (Nov 30, 2026, 09:10 UTC)', 'https://www.bloomberg.com/news/articles/2026-11-30/iran-s-currency-weakens-to-fresh-record-as-us-blockade-bites'),
+  ('Iran International (Nov 30, 2026, 08:16 GMT)', 'https://www.iranintl.com/en/202611305048')]}
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -467,7 +483,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg43-taiwan-local-elections-dpp-kmt": "2026-11-30", "pkg44-pakistan-troops-saudi-arabia": "2026-11-30",
     "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30",
     "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30",
-    "pkg48-hormuz-tanker-mine-strikes": "2026-11-30"}
+    "pkg48-hormuz-tanker-mine-strikes": "2026-11-30",
+    "pkg49-iran-rial-3-million-per-dollar": "2026-11-30"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
