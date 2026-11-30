@@ -368,6 +368,29 @@ ARTICLES = [
   'title': 'Spain Election: Right-Wing Bloc Wins Majority as Sanchez Concedes',
   'topic': ('world', 'World News'),
   'yt': 'YBt6PX4xN4Q'},
+ {'script': ["A magnitude 7.4 earthquake struck near Alaska's Aleutian Islands on the evening of November 29, 2026 (03:07 UTC on November 30, per the USGS).",
+             'The U.S. National Tsunami Warning Center issued a tsunami warning at 6:14 PM Alaska time for the Aleutians, from Samalga Pass to Attu, '
+             'including the Pribilof Islands. That warning was based on a preliminary magnitude of 7.5; the USGS later revised the magnitude to 7.4.',
+             "The warning was downgraded and then cancelled by 8 PM Alaska time. The center's final bulletin says no destructive tsunami was recorded "
+             'and no tsunami danger exists for the U.S. west coast, British Columbia or Alaska.',
+             'The Associated Press reports that no tsunami materialized, and ABC News reports aftershocks up to magnitude 6.0.',
+             'The preliminary figures in the first warning (magnitude 7.5, and the location and depth given then) differ from the later USGS record, '
+             'which lists a magnitude of 7.4, a depth of 10 km and an epicenter 295 km east-southeast of Attu Station. This article uses the USGS '
+             'magnitude and does not rely on the early location details.'],
+  'slug': 'pkg46-alaska-aleutian-quake-no-tsunami',
+  'sources': [('U.S. National Tsunami Warning Center, first message, 6:14 PM AKST (Nov 29, 2026)',
+               'https://www.tsunami.gov/events/PAAQ/2026/11/30/tpaoox/1/WEAK51/WEAK51.txt'),
+              ('U.S. National Tsunami Warning Center, final message, 8:00 PM AKST (Nov 29, 2026)',
+               'https://www.tsunami.gov/events/PAAQ/2026/11/30/tpaoox/4/WEAK51/WEAK51.txt'),
+              ('USGS event page, M 7.4 (Nov 30, 2026 UTC)',
+               'https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5'),
+              ('Associated Press (Nov 30, 2026)',
+               'https://apnews.com/article/alaska-earthquake-tsunami-warning-5c3753712fb3ece2d82b831677d5feb3'),
+              ('ABC News (Nov 29, 2026)',
+               'https://abcnews.com/US/magnitude-75-earthquake-alaskas-aleutian-islands-prompts-tsunami/story?id=138523925')],
+  'title': 'Magnitude 7.4 Quake Off Alaska Triggers Tsunami Warning, but No Tsunami',
+  'topic': ('world', 'World News'),
+  'yt': 'PK9ji1cE9uk'},
 ]
 ART_DATE = "2026-11-28"
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
