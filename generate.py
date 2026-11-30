@@ -456,7 +456,23 @@ ARTICLES = [
   "Sources were checked on November 30, 2026 at 14:58 Dubai time."],
  'sources': [('Al Jazeera (Nov 29, 2026)', 'https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar'),
   ('Bloomberg (Nov 30, 2026, 09:10 UTC)', 'https://www.bloomberg.com/news/articles/2026-11-30/iran-s-currency-weakens-to-fresh-record-as-us-blockade-bites'),
-  ('Iran International (Nov 30, 2026, 08:16 GMT)', 'https://www.iranintl.com/en/202611305048')]}
+  ('Iran International (Nov 30, 2026, 08:16 GMT)', 'https://www.iranintl.com/en/202611305048')]},
+ {
+ 'slug': 'pkg50-israel-death-penalty-first-case',
+ 'yt': '6yh5J5B_4Mc',
+ 'topic': ('middle-east', 'Middle East'),
+ 'title': 'Israel to Seek First Death Penalty for a Palestinian Under New Law',
+ 'script': [
+  "Israeli military prosecutors say they will seek the death penalty against a Palestinian prisoner, the first case under an amended law (Al Jazeera, The Telegraph, Anadolu).",
+  "The army said on November 29, 2026, that Qadri Samara, accused of killing Israeli settler Netanel Shukrun in the occupied West Bank in September, will be indicted under the amended law, Al Jazeera reports.",
+  "Al Jazeera says the law, passed by the Knesset in March, instructs military courts to impose the death penalty on Palestinians convicted of killing Israelis, but not on Israelis convicted of killing Palestinians.",
+  "The UN human rights chief has called the law deeply discriminatory, according to Al Jazeera.",
+  "Israel's defence minister said on Sunday the new policy is now being implemented, Al Jazeera and The Telegraph report.",
+  "Anadolu notes it would be Israel's first execution since 1962, if carried out.",
+  "Sources were checked on November 30, 2026 at 15:22 Dubai time."],
+ 'sources': [('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law'),
+  ('The Telegraph (Nov 29, 2026, 18:25 GMT)', 'https://www.telegraph.co.uk/world-news/2026/11/29/israel-to-seek-first-death-penalty-against-palestinian/'),
+  ('Anadolu Agency (Nov 29, 2026)', 'https://www.aa.com.tr/en/middle-east/israeli-military-prosecutors-to-seek-death-penalty-for-palestinian-under-amended-order/4142263')]}
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -465,7 +481,8 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
            ".more a{display:block;padding:10px 0}footer{margin:2em 0 1em;color:#b9c7ea;font-size:15px}")
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
-ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe)."}
+ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe).",
+    "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -484,7 +501,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30",
     "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30",
     "pkg48-hormuz-tanker-mine-strikes": "2026-11-30",
-    "pkg49-iran-rial-3-million-per-dollar": "2026-11-30"}
+    "pkg49-iran-rial-3-million-per-dollar": "2026-11-30",
+    "pkg50-israel-death-penalty-first-case": "2026-11-30"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
