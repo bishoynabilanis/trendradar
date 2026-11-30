@@ -245,6 +245,129 @@ ARTICLES = [
   "sources": [("Reuters", "https://www.reuters.com/5f374b32b07b/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/"),
    ("CBS News", "https://www.cbsnews.com/news/openai-countersues-apple-trade-secrets-lawsuit/"),
    ("9to5Mac", "https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/")]},
+ {'script': ["AP reports Pakistan's military announced on November 29, 2026 that it will send troops to help strengthen Saudi Arabia's defenses amid Houthi "
+             'attacks. AP and Al Jazeera report the military said the troops will serve within Saudi territory under existing defense cooperation '
+             'arrangements.',
+             "Al Jazeera reports a send-off ceremony was held on November 28, attended by Pakistan's defense minister and the Saudi ambassador. Its Islamabad "
+             'bureau chief said about 100 soldiers are involved.',
+             'AP and Arab News report the military did not disclose troop numbers, assignments or duration.',
+             'Arab News reports Pakistan has ruled out attacking the Houthis inside Yemen.'],
+  'slug': 'pkg44-pakistan-troops-saudi-arabia',
+  'sources': [('AP (Nov 29, 2026)', 'https://apnews.com/article/pakistan-saudi-arabia-iran-war-troops-581f201c5b710f57282ba1965c81b68a'),
+              ('Al Jazeera (Nov 29, 2026)',
+               'https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis'),
+              ('Arab News (updated Nov 29, 2026)',
+               'https://www.arabnews.com/saudi-arabia/pakistan-deploys-troops-to-saudi-arabia-amid-heightened-regional-security-concerns-3014460')],
+  'title': 'Pakistan Sends Troops to Saudi Arabia, Military Says',
+  'topic': ('middle-east', 'Middle East'),
+  'yt': 'aXT83KTetiA'},
+ {'script': ["Focus Taiwan reports that Taiwan's ruling Democratic Progressive Party (DPP) won 10 of 22 city and county races in the local elections on "
+             'November 28, 2026, the Kuomintang (KMT) won 11, and an independent candidate retained one seat.',
+             'The Guardian says the DPP had won five four years ago and the KMT fourteen.',
+             'Focus Taiwan says the DPP flipped Taichung and held Tainan and Kaohsiung, while the KMT kept Taipei, New Taipei and Taoyuan.',
+             'Focus Taiwan also says the Yunlin and Hualien results were extremely narrow. They could change if rivals request recounts.',
+             "Focus Taiwan's earlier report says results are not official until the Central Election Commission confirms them, with winners due to be "
+             'announced on December 4.',
+             "Al Jazeera reports that China's Taiwan Affairs Office said on November 29, 2026 that changes in Taiwan's politics cannot change the direction of "
+             'exchanges across the Taiwan Strait, and that Beijing will continue to advance what it calls national reunification.'],
+  'slug': 'pkg43-taiwan-local-elections-dpp-kmt',
+  'sources': [('Focus Taiwan (Nov 29, 2026, 12:23 a.m. Taipei)', 'https://focustaiwan.tw/politics/202611290003'),
+              ('Focus Taiwan, earlier report (Nov 28, 2026)', 'https://focustaiwan.tw/politics/202611280026'),
+              ('The Guardian (Nov 28-29, 2026)', 'https://www.theguardian.com/world/2026/nov/28/taiwan-ruling-party-dpp-secures-best-result-in-decade-china'),
+              ('Al Jazeera (Nov 29, 2026)',
+               'https://www.aljazeera.com/news/2026/11/29/china-insists-on-reunification-after-taiwan-governing-partys-poll-gains')],
+  'title': 'Taiwan Local Election Results (Preliminary): DPP Takes 10 of 22 Seats, KMT 11; Confirmation Pending',
+  'topic': ('world', 'World News'),
+  'yt': '6n5kEY8-YnQ'},
+ {'script': ["Google said on November 28, 2026 that it paused construction of a data centre in Farciennes, Belgium, after Wallonia's government said the work "
+             'lacked planning permission.',
+             'Google says its current works are authorized and it has appealed the refusal of a permit change to the Council of State (Brussels Times).',
+             'AFP reports a court hearing in the dispute is scheduled for January.'],
+  'slug': 'pkg42-google-halts-belgian-data-centre',
+  'sources': [('AFP (Nov 28, 2026)', 'https://www.afp.com/en/google-halts-construction-belgian-data-centre-authorities-order'),
+              ('BBC News (Nov 29, 2026)', 'https://www.bbc.com/news/articles/c9m2jz4vnmreo'),
+              ('Brussels Times (Nov 28, 2026)', 'https://www.brusselstimes.com/belgium/2427596/google-insists-belgian-data-centre-works-had-been-approved/')],
+  'title': 'Google Halts Belgian Data Centre Construction',
+  'topic': ('tech', 'Tech'),
+  'yt': 'vdRaS1mW1iw'},
+ {'script': ["Peru's military announced on Friday, November 27, 2026, that eight personnel had died in an Air Force Mi-17 helicopter crash in the VRAEM region "
+             "(Andina, quoting Peru's Defence Ministry; Xinhua).",
+             'Xinhua says nine people were on board, and the dead were five members of the Air Force and three of the Army.',
+             "Peru's Defence Ministry says the pilot was the only survivor and was evacuated to Lima for specialised treatment (Andina; BBC).",
+             "The BBC says the helicopter was on a mission to evacuate an army patrol in Peru's largest coca-growing valley.",
+             'Xinhua says the cause of the crash has not been made public and an investigation has been opened.'],
+  'slug': 'pkg35-peru-mi17-helicopter-crash',
+  'sources': [('Andina (Nov 27, 2026)',
+               'https://andina.pe/agencia/noticia-ministerio-defensa-confirma-deceso-8-militares-accidente-aeronave-el-vraem-1101753.aspx'),
+              ('Xinhua (Nov 27-28, 2026)', 'https://english.news.cn/20261128/507214a2992d4d3083d6031305eb4bd3/c.html'),
+              ('BBC (Nov 28, 2026)', 'https://www.bbc.com/news/articles/cwp9d85mlp88o')],
+  'title': 'Eight killed in Peru military helicopter crash',
+  'topic': ('world', 'World News'),
+  'yt': 'HiGdJqQdiNc'},
+ {'script': ['The Uganda Virus Research Institute (UVRI) says it launched the first trial in Africa of an mRNA vaccine against Bundibugyo Ebola on Friday, '
+             'November 27, 2026.',
+             'UVRI says the Phase I trial, run with Moderna, will enroll about 224 healthy volunteers aged 1 to 65. It is the first trial of this vaccine to '
+             'include children as young as one, UVRI says. An earlier trial in Canada began enrolling adults in August. Pulse Uganda reports the trial is '
+             "designed to assess the vaccine's safety and immune responses. Reuters also reported the launch of the Ugandan trial (via CNBC Africa).",
+             'The WHO says more than 12,000 Ebola cases and 5,900 deaths had been reported in the Democratic Republic of the Congo as of November 24, 2026 '
+             '(WHO news release, November 27, 2026).',
+             "AFP said on November 27 that the WHO expected testing of two experimental vaccines, including Moderna's, to begin in the Democratic Republic of "
+             'the Congo on November 30. As of 09:40 on November 30, no WHO or major-outlet report confirming that testing has started was found.'],
+  'slug': 'pkg34-uganda-mrna-ebola-vaccine-trial',
+  'sources': [('Uganda Virus Research Institute (Nov 27, 2026)',
+               'https://www.uvri.go.ug/news/africas-first-mrna-phase-i-bundibugyo-ebolavirus-vaccine-trial-launched-uganda-virus-research'),
+              ('WHO (Nov 27, 2026)',
+               'https://www.who.int/news/item/27-11-2026-who-issues-updated-ebola-response-recommendations--calling-for-improved-security-and-accelerated-research'),
+              ('AFP (Nov 27, 2026)', 'https://www.afp.com/en/mrna-ebola-vaccine-trial-launched-uganda'),
+              ('Reuters via CNBC Africa', 'https://www.cnbcafrica.com/2026/uganda-launches-africas-first-trial-of-an-mrna-bundibugyo-ebola-vaccine'),
+              ('Pulse Uganda (Nov 29, 2026)', 'https://www.pulse.ug/story/uganda-launches-africas-first-mrna-ebola-vaccine-trial-2026112904553752817')],
+  'title': "Uganda starts Africa's first mRNA Ebola vaccine trial",
+  'topic': ('world', 'World News'),
+  'yt': '2DQjsP9GZGg'},
+ {'script': ["Albania's health ministry said 35 people had come to two Tirana hospitals by 18:00 on Saturday, November 28, 2026, after clashes between police "
+             "and protesters (ATA, the state news agency). The ministry's later update, published on November 29, said 61 people had received medical help, "
+             'with five still in hospital (ATA).',
+             'Earlier on November 28, Anadolu, citing Kosovo outlet Koha, said eight people were admitted to hospital as of 2 p.m. local time and three more '
+             'were treated at the scene, and reported three arrests. Figures are time-stamped and may change.',
+             'Al Jazeera describes the clashes as breaking out at a rally called by students and opposition parties, and reports police used water cannon and '
+             'tear gas as some demonstrators threw stones and petrol bombs.',
+             'ATA says some protesters damaged the entrances and windows of the Bank of Albania and the Ministry of Environment.',
+             "Al Jazeera says it is the latest in a series of protests demanding the prime minister's resignation."],
+  'slug': 'pkg40-tirana-protest-clashes',
+  'sources': [('Al Jazeera (Nov 28, 2026)',
+               'https://www.aljazeera.com/news/2026/11/28/albania-police-protesters-clash-as-thousands-rally-against-the-government'),
+              ('ATA, health ministry update as of 18:00 (Nov 28, 2026)',
+               'https://ata.gov.al/2026/11/28/mshms-35-te-lenduar-ne-proteste-mes-tyre-12-efektive-policie-dhe-6-perfaqesues-te-medias/'),
+              ('ATA, health ministry update (Nov 29, 2026)',
+               'https://ata.gov.al/2026/11/29/61-te-lenduar-moren-ndihme-mjekesore-pas-protestes-5-vijojne-te-jene-te-shtruar-ne-spital/'),
+              ('ATA, damage to buildings (Nov 28, 2026)',
+               'https://en.ata.gov.al/2026/11/28/skanderbeg-square-tensions-escalate-as-protesters-attack-bank-of-albania-and-other-institutions/'),
+              ('Anadolu Agency (Nov 28, 2026)',
+               'https://www.anews.com.tr/world/2026/11/28/8-injured-3-arrested-as-protesters-clash-with-police-in-albanian-capital')],
+  'title': 'Tirana Protest Clashes: 35 Hospital Visits by Evening, Ministry Says',
+  'topic': ('world', 'World News'),
+  'yt': 'Y5EcSCsX6jQ'},
+ {'script': ["Spain's conservative Popular Party (PP) and the far-right Vox party won a combined majority in the general election held on November "
+             '29, 2026, and Prime Minister Pedro Sanchez conceded defeat (Reuters, Al Jazeera).',
+             'With more than 99% of votes counted, Reuters projects the two parties at 186 of the 350 seats in Congress, above the 176 needed for a '
+             'majority. The Associated Press says the two parties secured a combined total well over that threshold. Reported seat counts vary '
+             'between outlets, and figures may change as counting is completed.',
+             'Reuters reports turnout of 79.5%, the highest since 1982.',
+             'Reuters expects a PP-Vox coalition, which it says would bring the far right into central government for the first time since the '
+             'Franco era. Reuters says the two parties already govern together in four regions, and that coalition talks are expected to be '
+             'difficult.',
+             "Sources were checked on November 30, 2026 at 10:02 Dubai time. Al Jazeera's report draws on Reuters material, so it is not independent "
+             'confirmation of the figures.'],
+  'slug': 'pkg45-spain-election-right-wins-majority',
+  'sources': [('Reuters (Nov 29, 2026)',
+               'https://www.reuters.com/3fec1b0a85a0/world/europe/spain-heads-polls-with-far-right-sight-power-2026-11-29/'),
+              ('AP (Nov 28, 2026, updated)',
+               'https://apnews.com/article/spain-election-sanchez-abascal-feijoo-vox-pp-d441ffe5114eb065d18a2a90a4b3a19c'),
+              ('Al Jazeera (Nov 29, 2026)',
+               'https://www.aljazeera.com/news/2026/11/29/exit-poll-puts-spains-conservatives-and-far-right-within-reach-of-majority')],
+  'title': 'Spain Election: Right-Wing Bloc Wins Majority as Sanchez Concedes',
+  'topic': ('world', 'World News'),
+  'yt': 'YBt6PX4xN4Q'},
 ]
 ART_DATE = "2026-11-28"
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
