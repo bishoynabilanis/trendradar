@@ -118,6 +118,9 @@ def nav(active, slugs):
 def h1_plain(h): return re.sub(r'<[^>]+>', '', h)
 
 def fit_title(t, n=60):
+    """Keeps a title tag short. Over n chars: drop the brand suffix if the title alone is 70 chars or less.
+    A longer title is cut at a word boundary and ends with "...", which can drop part of a clause, so keep titles
+    to 70 characters (tests/seo-test.py checks every article title)."""
     suf = " | Trend Radar AI"
     if len(t) <= n: return t
     has = t.endswith(suf)
@@ -399,7 +402,6 @@ ARTICLES = [
   'topic': ('world', 'World News'),
   'yt': 'PK9ji1cE9uk'},
 ]
-ART_DATE = "2026-11-28"
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -410,32 +412,46 @@ def art_desc(a):
     s = a["script"][0]
     return fit_desc(s)
 
-def art_date(a):
-    return ART_DATES.get(a["yt"], ART_DATE)
+# Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
+# A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
+ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-msf-gaza-clinic-strike": "2026-11-28",
+    "pkg28-ai-labs-encryption-rumors": "2026-11-28", "pkg29-uswnt-qualifies-2027-world-cup": "2026-11-28",
+    "pkg30-el-nino-floods-peru-ecuador": "2026-11-28", "pkg31-hera-crater-asteroid-dimorphos": "2026-11-28",
+    "pkg32-argentina-central-bank-printing-money": "2026-11-28", "pkg33-openai-countersues-apple-trade-secrets": "2026-11-28",
+    "pkg34-uganda-mrna-ebola-vaccine-trial": "2026-11-30", "pkg35-peru-mi17-helicopter-crash": "2026-11-30",
+    "pkg40-tirana-protest-clashes": "2026-11-30", "pkg42-google-halts-belgian-data-centre": "2026-11-30",
+    "pkg43-taiwan-local-elections-dpp-kmt": "2026-11-30", "pkg44-pakistan-troops-saudi-arabia": "2026-11-30",
+    "pkg45-spain-election-right-wins-majority": "2026-11-30", "pkg46-alaska-aleutian-quake-no-tsunami": "2026-11-30"}
+ART_MODIFIED = {}
+# Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
+ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22"}
+
+def art_published(a): return ART_PUBLISHED.get(a["slug"])
+def art_modified(a): return ART_MODIFIED.get(a["slug"])
 
 def long_date(d):
     y, m, dd = d.split("-")
     return f"{['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1]} {int(dd)}, {y}"
 
-ART_DATES = {}
+VIDEO_UPLOAD = {}  # video id -> upload time from the channel feed
 
 def build_article(a):
-    AD = art_date(a)
+    PUB, MOD, UP = art_published(a), art_modified(a), VIDEO_UPLOAD.get(a["yt"])
     u = f"{BASE}articles/{a['slug']}/"
     yt = f"https://www.youtube.com/shorts/{a['yt']}"
     t = a["title"]
-    title = fit_title(t + " | Trend Radar AI")
+    title = fit_title(ART_TAGS.get(a["slug"], t) + " | Trend Radar AI")
     desc = art_desc(a)
     tp_slug, tp_label = a["topic"]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
-         "datePublished": AD, "dateModified": AD, "inLanguage": "en",
+         **({"datePublished": PUB} if PUB else {}), **({"dateModified": MOD} if MOD else {}), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "citation": [s[1] for s in a["sources"]]},
         {"@type": "VideoObject", "name": t, "description": desc, "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
-         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", "uploadDate": AD},
+         "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", **({"uploadDate": UP} if UP else {})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": tp_label, "item": f"{BASE}{tp_slug}/"},
@@ -458,7 +474,7 @@ def build_article(a):
 <style>{ART_CSS}</style></head><body>
 <p><a href="{BASE}">Trend Radar AI</a> / <a href="{BASE}{tp_slug}/">{E(tp_label)}</a></p>
 <article><h1>{E(t)}</h1>
-<p><time datetime="{AD}">{long_date(AD)}</time></p>
+{f'<p><time datetime="{PUB}">{long_date(PUB)}</time></p>' if PUB else ""}
 <p class="note">{AI_NOTE}</p>
 {paras}
 <div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(t)}" loading="lazy" allowfullscreen></iframe></div>
@@ -476,8 +492,8 @@ def build_article(a):
 
 def art_lastmod(slug):
     for a in ARTICLES:
-        if a["slug"] == slug: return art_date(a)
-    return date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, "articles", slug, "index.html"))).isoformat()
+        if a["slug"] == slug: return art_modified(a) or art_published(a)
+    return None  # hand-made page: no recorded date, so no lastmod
 
 def extra_articles():
     """Article pages that exist on disk but are not built from ARTICLES (written by hand): (slug, title)."""
@@ -519,7 +535,7 @@ def main():
         for s in topics_of(v): by[s].append(v)
     live = [s for s, *_ in TOPICS if by[s]]
 
-    ART_DATES.update({v["id"]: v["date"] for v in vids})
+    VIDEO_UPLOAD.update({v["id"]: v["ts"] for v in vids if v.get("ts")})
     build_articles()
     org = [{"@type": "Organization", "name": "Trend Radar AI", "url": BASE, "sameAs": [CH]}]
     # topic hub cards for home
@@ -554,7 +570,7 @@ def main():
             if os.path.isfile(ap):
                 urls.append((f"{BASE}articles/{a}/", art_lastmod(a)))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
-        f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls) + "</urlset>\n"
+        f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
     ents = "".join(
         f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(v.get('desc',''))}</summary></entry>"
