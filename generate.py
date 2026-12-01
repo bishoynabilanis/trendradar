@@ -472,7 +472,22 @@ ARTICLES = [
   "Sources were checked on November 30, 2026 at 15:22 Dubai time."],
  'sources': [('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law'),
   ('The Telegraph (Nov 29, 2026, 18:25 GMT)', 'https://www.telegraph.co.uk/world-news/2026/11/29/israel-to-seek-first-death-penalty-against-palestinian/'),
-  ('Anadolu Agency (Nov 29, 2026)', 'https://www.aa.com.tr/en/middle-east/israeli-military-prosecutors-to-seek-death-penalty-for-palestinian-under-amended-order/4142263')]}
+  ('Anadolu Agency (Nov 29, 2026)', 'https://www.aa.com.tr/en/middle-east/israeli-military-prosecutors-to-seek-death-penalty-for-palestinian-under-amended-order/4142263')]},
+ {
+ 'slug': 'pkg51-trump-film-tv-production-legislation',
+ 'yt': 'cS_3mDC83Xw',
+ 'topic': ('us-politics', 'US Politics'),
+ 'title': 'Trump Says He Is Working on Legislation to Bring Film and TV Production Back to the US',
+ 'script': [
+  "President Trump says he is working on legislation to bring film, television and entertainment production back to the United States (Deadline, Reuters via CNBC TV18).",
+  "In a Truth Social post late on Sunday, November 29, 2026, he wrote he is working hard to bring that production back to the US \"where it belongs\", according to Deadline.",
+  "It is unclear whether he means the bipartisan film and TV tax rebate bill in Congress, his threat of a tariff on foreign productions, or something else, Deadline reports.",
+  "Hollywood has increasingly turned to Canada, the UK and Australia for tax breaks, Reuters reports via CNBC TV18.",
+  "UK film and high-end TV spending hit 6.8 billion pounds in 2025, according to British Film Institute figures cited by the Daily Mail.",
+  "Sources were checked on November 30, 2026 at 16:43 Dubai time."],
+ 'sources': [('Deadline (Nov 30, 2026)', 'https://deadline.com/2026/11/trump-says-working-on-legislation-bring-back-film-tv-us-1237235220/'),
+  ('CNBC TV18 / Reuters (Nov 30, 2026)', 'https://www.cnbctv18.com/world/donald-trump-working-on-legislation-bring-film-tv-production-back-us-20044246.htm'),
+  ('Daily Mail (Nov 30, 2026)', 'https://www.dailymail.com/news/article-16332263/Trumps-new-attack-UK-film-industry-President-preparing-legislation-make-firms-produce-TV-movies-US.html')]}
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -482,7 +497,8 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe).",
-    "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu)."}
+    "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu).",
+    "pkg51-trump-film-tv-production-legislation": "President Trump says he is working on legislation to bring film and TV production back to the United States (Deadline, Reuters via CNBC TV18)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -502,11 +518,13 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg47-indonesia-prabowo-ex-police-chief": "2026-11-30",
     "pkg48-hormuz-tanker-mine-strikes": "2026-11-30",
     "pkg49-iran-rial-3-million-per-dollar": "2026-11-30",
-    "pkg50-israel-death-penalty-first-case": "2026-11-30"}
+    "pkg50-israel-death-penalty-first-case": "2026-11-30",
+    "pkg51-trump-film-tv-production-legislation": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
-    "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot"}
+    "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot",
+    "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
