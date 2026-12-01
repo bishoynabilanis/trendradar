@@ -540,7 +540,22 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 11:23 Dubai time."],
  'sources': [('ICC (Nov 30, 2026)', 'https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court'),
   ('BBC (Nov 30, 2026)', 'https://www.bbc.com/news/articles/ckjre0jn2y9zo'),
-  ('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial')]}]
+  ('Al Jazeera (Nov 30, 2026)', 'https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial')]},
+ {
+ 'slug': 'pkg56-california-storm-flooding',
+ 'yt': 'pV21w_2i5as',
+ 'topic': ('world', 'World'),
+ 'title': "Southern California Braces for 'Life-Threatening' Flash Flooding as Storm Hits Los Angeles",
+ 'script': [
+  "Southern California is bracing for what the National Weather Service calls potentially \"life-threatening\" flash flooding as a powerful storm hits the Los Angeles area on December 1, 2026 (NWS via DW).",
+  "The NWS forecasts rainfall of up to two inches per hour in some areas (NWS via DW).",
+  "The risk has been raised to a rare level 4 out of 4, with evacuation orders in effect since Monday evening for neighborhoods near the Palisades, Hurst and Sunset fire burn scars (ABC7).",
+  "Mayor Karen Bass urged people to work from home because of dangerous roads (DW).",
+  "The storm is expected to ease on Wednesday, with more rain forecast for Friday (DW).",
+  "Sources were checked on December 1, 2026 at 11:48 Dubai time."],
+ 'sources': [('DW (Dec 1, 2026)', 'https://www.dw.com/en/california-braced-for-life-threatening-flooding-as-storm-approaches/a-80102667'),
+  ('ABC7 Los Angeles (Dec 1, 2026)', 'https://abc7.com/live-updates/live-updates-powerful-storm-expected-hit-socal-evacuation-warning-issued-la-burn-areas/20101082/'),
+  ('The Hindu (Dec 1, 2026)', 'https://www.thehindu.com/news/international/los-angeles-faces-life-threatening-flooding-as-potent-storm-brews/article71763583.ece')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -551,7 +566,8 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe).",
     "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu).",
     "pkg51-trump-film-tv-production-legislation": "President Trump says he is working on legislation to bring film and TV production back to the United States (Deadline, Reuters via CNBC TV18).",
-    "pkg55-duterte-icc": "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his ICC trial opened in The Hague (ICC)."}
+    "pkg55-duterte-icc": "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his ICC trial opened in The Hague (ICC).",
+    "pkg56-california-storm-flooding": "Southern California is bracing for potentially \"life-threatening\" flash flooding as a powerful storm hits Los Angeles on December 1, 2026 (NWS via DW)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -575,14 +591,16 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg51-trump-film-tv-production-legislation": "2026-12-01",
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
-    "pkg55-duterte-icc": "2026-12-01"}
+    "pkg55-duterte-icc": "2026-12-01",
+    "pkg56-california-storm-flooding": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
     "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot",
     "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US",
     "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six",
-    "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens"}
+    "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens",
+    "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
