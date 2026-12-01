@@ -499,7 +499,7 @@ ARTICLES = [
 {
  'slug': 'pkg52-kim-china-state-visit',
  'yt': 'MfNG5dw7hqg',
- 'topic': ('world', 'World'),
+ 'topic': ('world', 'World News'),
  'title': 'Kim Jong Un Heads to China on First State Visit, the First Since 1982',
  'script': [
   "North Korean leader Kim Jong Un is heading to China for his first state visit, invited by President Xi Jinping (BBC).",
@@ -514,7 +514,7 @@ ARTICLES = [
  {
  'slug': 'pkg53-caribbean-boat-strike',
  'yt': 'v98E4Du12bU',
- 'topic': ('world', 'World'),
+ 'topic': ('world', 'World News'),
  'title': 'US Military Strike on Suspected Drug Boat in Caribbean Kills Six, Says SOUTHCOM',
  'script': [
   "The US military says it destroyed a suspected drug-smuggling boat in the Caribbean Sea on November 30, 2026, killing six people (Associated Press).",
@@ -529,7 +529,7 @@ ARTICLES = [
  {
  'slug': 'pkg55-duterte-icc',
  'yt': 'csvS2r6ZtLE',
- 'topic': ('world', 'World'),
+ 'topic': ('world', 'World News'),
  'title': 'Duterte Pleads Not Guilty as Crimes Against Humanity Trial Opens at the ICC',
  'script': [
   "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his trial opened at the International Criminal Court in The Hague on November 30, 2026 (ICC).",
@@ -544,7 +544,7 @@ ARTICLES = [
  {
  'slug': 'pkg56-california-storm-flooding',
  'yt': 'pV21w_2i5as',
- 'topic': ('world', 'World'),
+ 'topic': ('world', 'World News'),
  'title': "Southern California Braces for 'Life-Threatening' Flash Flooding as Storm Hits Los Angeles",
  'script': [
   "Southern California is bracing for what the National Weather Service calls potentially \"life-threatening\" flash flooding as a powerful storm hits the Los Angeles area on December 1, 2026 (NWS via DW).",
@@ -555,7 +555,22 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 11:48 Dubai time."],
  'sources': [('DW (Dec 1, 2026)', 'https://www.dw.com/en/california-braced-for-life-threatening-flooding-as-storm-approaches/a-80102667'),
   ('ABC7 Los Angeles (Dec 1, 2026)', 'https://abc7.com/live-updates/live-updates-powerful-storm-expected-hit-socal-evacuation-warning-issued-la-burn-areas/20101082/'),
-  ('The Hindu (Dec 1, 2026)', 'https://www.thehindu.com/news/international/los-angeles-faces-life-threatening-flooding-as-potent-storm-brews/article71763583.ece')]}]
+  ('The Hindu (Dec 1, 2026)', 'https://www.thehindu.com/news/international/los-angeles-faces-life-threatening-flooding-as-potent-storm-brews/article71763583.ece')]},
+{
+ 'slug': 'pkg57-shenzhou-23-return',
+ 'yt': 'UIznFLrjY_o',
+ 'topic': ('science', 'Science'),
+ 'title': "Shenzhou-23 Returns to Earth With Pakistan's First Astronaut in Orbit",
+ 'script': [
+  "Pakistan's first astronaut in orbit returned to Earth aboard China's Shenzhou-23 spacecraft.",
+  "The capsule carrying Muhammad Zeeshan Ali and Chinese astronauts Zhang Zhiyuan and Li Jiaying touched down at the Dongfeng landing site at 5:21 a.m. Beijing time on November 30, 2026, with all three in good health (Xinhua, citing the China Manned Space Agency).",
+  "Ali is the first foreign national to visit China's Tiangong space station, spending five days in orbit (Space.com).",
+  "He flew up on Shenzhou-24 on November 24 and came home on Shenzhou-23 with two of its crew (Space.com).",
+  "Shenzhou-23 commander Zhu Yangzhu stayed aboard Tiangong, set to become the first Chinese astronaut to spend a continuous year in orbit (Space.com).",
+  "Sources were checked on December 1, 2026 at 12:23 Dubai time."],
+ 'sources': [('Xinhua (Nov 30, 2026)', 'https://english.news.cn/20261130/96c33044685c4308b640893a42f2b1f1/c.html'),
+  ('Space.com (Nov 29-30, 2026)', 'https://www.space.com/space-exploration/human-spaceflight/pakistan-astronaut-returns-earth-from-tiangong-space-station-china-shenzhou-23-mission'),
+  ('AP (Nov 30, 2026)', 'https://apnews.com/article/china-space-pakistani-shenzhou-23-01fdf6582594fb7a673fdc0f8da2b807')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -592,7 +607,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
