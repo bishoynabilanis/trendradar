@@ -510,8 +510,22 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 10:04 Dubai time."],
  'sources': [('BBC live (Dec 1, 2026)', 'https://www.bbc.com/news/live/cxj0572756gyt'),
   ('Yonhap (Dec 1, 2026)', 'https://en.yna.co.kr/view/AEN20261201000352315'),
-  ('AP (Dec 1, 2026)', 'https://apnews.com/article/north-korea-china-kim-xi-trump-economy-282ecac29612502bdb2a1a3f167f2497')]}
-]
+  ('AP (Dec 1, 2026)', 'https://apnews.com/article/north-korea-china-kim-xi-trump-economy-282ecac29612502bdb2a1a3f167f2497')]},
+ {
+ 'slug': 'pkg53-caribbean-boat-strike',
+ 'yt': 'v98E4Du12bU',
+ 'topic': ('world', 'World'),
+ 'title': 'US Military Strike on Suspected Drug Boat in Caribbean Kills Six, Says SOUTHCOM',
+ 'script': [
+  "The US military says it destroyed a suspected drug-smuggling boat in the Caribbean Sea on November 30, 2026, killing six people (Associated Press).",
+  "US Southern Command called it a \"lethal, kinetic\" strike on a vessel it said was operating along established narco-trafficking routes (SOUTHCOM post via India Today).",
+  "It is the first such boat strike since late October (The Hill).",
+  "The death toll from the campaign since September 2025 is at least 246 (AP) or 250 (The Hill), depending on the source.",
+  "Southern Command provided no details to substantiate that the vessel carried narcotics, and the strikes face legal challenges from survivors and victims' relatives (India Today).",
+  "Sources were checked on December 1, 2026 at 10:38 Dubai time."],
+ 'sources': [('Associated Press (Dec 1, 2026)', 'https://apnews.com/article/trump-cartels-boat-strikes-caribbean-5cf921063b8ed2273810e115c97bbae1'),
+  ('The Hill (Nov 30, 2026)', 'https://thehill.com/policy/defense/6250040-us-military-destroys-drug-speedboat/'),
+  ('India Today (Dec 1, 2026)', 'https://www.indiatoday.in/world/story/6-killed-as-us-strikes-vessel-in-caribbean-washington-claims-it-had-active-involvement-in-narco-trafficking-3050812-2026-12-01')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -543,12 +557,14 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg49-iran-rial-3-million-per-dollar": "2026-11-30",
     "pkg50-israel-death-penalty-first-case": "2026-11-30",
     "pkg51-trump-film-tv-production-legislation": "2026-12-01",
-    "pkg52-kim-china-state-visit": "2026-12-01"}
+    "pkg52-kim-china-state-visit": "2026-12-01",
+    "pkg53-caribbean-boat-strike": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
     "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot",
-    "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US"}
+    "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US",
+    "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
