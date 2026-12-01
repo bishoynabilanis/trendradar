@@ -22,9 +22,15 @@ TOPICS = [
  ("business", "Business and Markets", "Business and Market Trends in Short Videos",
   "Markets, earnings and company moves that matter, explained fast. Short videos from Trend Radar AI.",
   ["market", "stock", "nasdaq", "dow", "s&p", "kospi", "selloff", "plunge", "rally", "earnings", "ipo", "invest", "econom", "inflation", "fed", "bank", "business", "ceo", "revenue", "valuation", "bubble", "boom", "bitcoin", "crypto", "oil"]),
+ ("economy", "Economy", "Economy News and Trends in Short Videos",
+  "The economy in plain words: inflation, currencies, central banks and the money stories that matter. Short videos from Trend Radar AI.",
+  ["economy", "economic", "inflation", "currency", "central bank", "interest rate", "recession", "gdp", "exchange rate", "devaluation", "unemployment", "imf", "oil price", "gold price", "rial", "peso", "lira", "ruble"]),
  ("world", "World News", "World News Trends in Short Videos",
   "The world stories people are talking about, in short and clear videos from Trend Radar AI.",
   ["china", "india", "pakistan", "russia", "ukraine", "europe", "eu ", "us ", "u.s.", "trump", "election", "war", "government", "world", "global", "president", "minister", "united states", "japan", "korea", "africa", "foreign"]),
+ ("us-politics", "US Politics", "US Politics News in Short Videos",
+  "American politics explained fast: the White House, Congress, elections and the big US policy fights. Short videos from Trend Radar AI.",
+  ["us politics", "trump", "white house", "congress", "senate", "biden", "democrat", "republican", "supreme court", "capitol", "us election", "tariff", "executive order", "us president", "pentagon"]),
  ("middle-east", "Middle East", "Middle East News Trends in Short Videos",
   "Middle East headlines explained quickly: Egypt, Gulf, Iran, Israel and the region. Short videos from Trend Radar AI.",
   ["middle east", "egypt", "iran", "israel", "gaza", "saudi", "uae", "dubai", "gulf", "qatar", "iraq", "syria", "lebanon", "turkey", "yemen", "jordan", "tehran"]),
@@ -83,7 +89,8 @@ def short(t, n):
 
 def trend_title(label, vs):
     pre = {"AI": "AI news today", "Tech": "Tech news today", "Business and Markets": "Market and business news today",
-           "World News": "World news today", "Middle East": "Middle East news today", "Weekly Roundup": "Weekly AI and tech roundup"}.get(label, label)
+           "World News": "World news today", "Middle East": "Middle East news today", "Weekly Roundup": "Weekly AI and tech roundup",
+           "US Politics": "US politics news today", "Economy": "Economy news today"}.get(label, label)
     base = f"{pre}: {short(vs[0]['title'], 48)}" if vs else pre
     return base + " | Trend Radar AI"
 
