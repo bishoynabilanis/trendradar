@@ -156,6 +156,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#050b1a">
+<link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://img.youtube.com/vi/{vs[0]["id"] if vs else ""}/hqdefault.jpg">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head><body>
@@ -166,7 +167,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe on YouTube</a><a class="btn gh" href="{vs[0]["url"] if vs else CH}">Watch the latest on YouTube</a>
 </div></header>
 <nav>{nav(active, slugs)}</nav>
-<div class="w">
+<main><div class="w">
 {trending_block(vs)}
 <section><h2>{"Latest videos" if hero else "Videos"}</h2><p class="sub">Tap a card to watch on YouTube.</p>
 <div class="g">
@@ -174,7 +175,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 </div></section>
 {extra_html}
 <section><div class="cta"><h2>Never miss a trend</h2><p>New videos every day.</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a></div></section>
-</div>
+</div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
 </body></html>'''
@@ -494,7 +495,22 @@ ARTICLES = [
   "Sources were checked on November 30, 2026 at 16:43 Dubai time."],
  'sources': [('Deadline (Nov 30, 2026)', 'https://deadline.com/2026/11/trump-says-working-on-legislation-bring-back-film-tv-us-1237235220/'),
   ('CNBC TV18 / Reuters (Nov 30, 2026)', 'https://www.cnbctv18.com/world/donald-trump-working-on-legislation-bring-film-tv-production-back-us-20044246.htm'),
-  ('Daily Mail (Nov 30, 2026)', 'https://www.dailymail.com/news/article-16332263/Trumps-new-attack-UK-film-industry-President-preparing-legislation-make-firms-produce-TV-movies-US.html')]}
+  ('Daily Mail (Nov 30, 2026)', 'https://www.dailymail.com/news/article-16332263/Trumps-new-attack-UK-film-industry-President-preparing-legislation-make-firms-produce-TV-movies-US.html')]},
+{
+ 'slug': 'pkg52-kim-china-state-visit',
+ 'yt': 'MfNG5dw7hqg',
+ 'topic': ('world', 'World'),
+ 'title': 'Kim Jong Un Heads to China on First State Visit, the First Since 1982',
+ 'script': [
+  "North Korean leader Kim Jong Un is heading to China for his first state visit, invited by President Xi Jinping (BBC).",
+  "He left Pyongyang by private train on November 30, 2026 (KCNA via Yonhap), and was reported to have crossed into China early on December 1 (AFP via BBC).",
+  "It is the first state visit by a North Korean leader to China since Kim Il Sung in 1982, and Kim's second meeting with Xi this year, after Xi's June trip to Pyongyang (BBC).",
+  "Foreign Minister Choe Son-hui is travelling with him (KCNA via Yonhap).",
+  "The visit comes about two weeks before Xi is due to meet US President Trump at the G20 summit in Florida (BBC).",
+  "Sources were checked on December 1, 2026 at 10:04 Dubai time."],
+ 'sources': [('BBC live (Dec 1, 2026)', 'https://www.bbc.com/news/live/cxj0572756gyt'),
+  ('Yonhap (Dec 1, 2026)', 'https://en.yna.co.kr/view/AEN20261201000352315'),
+  ('AP (Dec 1, 2026)', 'https://apnews.com/article/north-korea-china-kim-xi-trump-economy-282ecac29612502bdb2a1a3f167f2497')]}
 ]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
@@ -526,7 +542,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg48-hormuz-tanker-mine-strikes": "2026-11-30",
     "pkg49-iran-rial-3-million-per-dollar": "2026-11-30",
     "pkg50-israel-death-penalty-first-case": "2026-11-30",
-    "pkg51-trump-film-tv-production-legislation": "2026-12-01"}
+    "pkg51-trump-film-tv-production-legislation": "2026-12-01",
+    "pkg52-kim-china-state-visit": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -577,9 +594,10 @@ def build_article(a):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{ldj}</script>
 <style>{ART_CSS}</style></head><body>
-<p><a href="{BASE}">Trend Radar AI</a> / <a href="{BASE}{tp_slug}/">{E(tp_label)}</a></p>
+<main><p><a href="{BASE}">Trend Radar AI</a> / <a href="{BASE}{tp_slug}/">{E(tp_label)}</a></p>
 <article><h1>{E(t)}</h1>
 {f'<p><time datetime="{PUB}">{long_date(PUB)}</time></p>' if PUB else ""}
 <p class="note">{AI_NOTE}</p>
@@ -593,7 +611,7 @@ def build_article(a):
 <p>Which trend should we cover next? Tell us in the comments on YouTube.</p>
 <h2>More from Trend Radar AI</h2>
 <div class="more">{others}</div>
-</article>
+</article></main>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
 
