@@ -570,7 +570,21 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 12:23 Dubai time."],
  'sources': [('Xinhua (Nov 30, 2026)', 'https://english.news.cn/20261130/96c33044685c4308b640893a42f2b1f1/c.html'),
   ('Space.com (Nov 29-30, 2026)', 'https://www.space.com/space-exploration/human-spaceflight/pakistan-astronaut-returns-earth-from-tiangong-space-station-china-shenzhou-23-mission'),
-  ('AP (Nov 30, 2026)', 'https://apnews.com/article/china-space-pakistani-shenzhou-23-01fdf6582594fb7a673fdc0f8da2b807')]}]
+  ('AP (Nov 30, 2026)', 'https://apnews.com/article/china-space-pakistani-shenzhou-23-01fdf6582594fb7a673fdc0f8da2b807')]},
+{
+ 'slug': 'pkg58-davis-cup',
+ 'yt': 'RC8TwQgi2dA',
+ 'topic': ('world', 'World News'),
+ 'title': "Italy Win Fourth Straight Davis Cup, Beating Alcaraz's Spain in Bologna",
+ 'script': [
+  "Italy won the Davis Cup for a fourth consecutive year, beating Spain 2-1 in Bologna on November 29, 2026 (BBC).",
+  "Lorenzo Musetti led the hosts, winning all five of his matches that week, including the deciding doubles alongside Andrea Vavassori against Carlos Alcaraz and Marcel Granollers, 6-2, 7-5 (BBC; ATP).",
+  "Italy are the first nation to win four straight Davis Cup titles in the current format, and the first since the United States won five in a row between 1968 and 1972, doing it again without the injured Jannik Sinner (BBC).",
+  "Alcaraz had kept Spain level by beating Flavio Cobolli in straight sets (ATP).",
+  "Sources were checked on December 1, 2026 at 12:31 Dubai time."],
+ 'sources': [('BBC Sport (Nov 29, 2026)', 'https://www.bbc.com/sport/tennis/articles/c6174941dke1o'),
+  ('ATP Tour (Nov 29, 2026)', 'https://www.atptour.com/en/news/spain-italy-davis-cup-2026-final-doubles'),
+  ('Sky Sports (Nov 29, 2026)', 'https://www.skysports.com/tennis/news/13618156/davis-cup-tennis-carlos-alcaraz-and-spain-defeated-by-lorenzo-musetti-and-italy-in-front-of-joyous-bologna-supporters')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -607,7 +621,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -615,7 +629,8 @@ ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Pre
     "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US",
     "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six",
     "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens",
-    "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding"}
+    "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding",
+    "pkg58-davis-cup": "Italy Win Fourth Straight Davis Cup, Beating Spain in Bologna"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
