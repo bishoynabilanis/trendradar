@@ -59,5 +59,26 @@ na = [x for x in ld if x["@type"] == "NewsArticle"][0]; vo = [x for x in ld if x
 check("unknown dates are left out, not made up", "datePublished" not in na and "dateModified" not in na and "uploadDate" not in vo and "<time" not in h)
 check("unknown article has no sitemap lastmod", g.art_lastmod(a["slug"]) is None)
 check("hand-made page has no sitemap lastmod", g.art_lastmod("elevenlabs-33b-valuation") is None)
+# landmarks, favicon and badge contrast
+import os as _os, re as _re
+_pg = g.page("https://x/", "T", "d", "H", "l", [], [], "")
+_art = g.build_article(g.ARTICLES[-1])
+check("page template has a main landmark", "<main>" in _pg and "</main>" in _pg)
+check("page template declares a favicon", 'rel="icon"' in _pg)
+check("article template has a main landmark and favicon", "<main>" in _art and 'rel="icon"' in _art)
+check("favicon.svg exists", _os.path.exists(_os.path.join(_os.path.dirname(__file__), "..", "favicon.svg")))
+def _lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+def _ratio(a, b):
+    x, y = sorted([_lum(a), _lum(b)])
+    return (y + 0.05) / (x + 0.05)
+_css = open(_os.path.join(_os.path.dirname(__file__), "..", "style.css")).read()
+_pairs = []
+for _m in _re.finditer(r"\{([^{}]*)\}", _css):
+    _bg = _re.search(r"background:(#[0-9a-fA-F]{6})", _m.group(1))
+    if _bg and "color:#fff" in _m.group(1): _pairs.append(_bg.group(1))
+check("every white-on-colour badge is 4.5:1 or better", len(_pairs) >= 3 and all(_ratio(p, "#ffffff") >= 4.5 for p in _pairs))
 check("every generated article has a recorded publish date", BAD or all(x["slug"] in g.ART_PUBLISHED or x is a for x in g.ARTICLES))
 sys.exit(1 if fails else 0)
