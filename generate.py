@@ -584,7 +584,21 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 12:31 Dubai time."],
  'sources': [('BBC Sport (Nov 29, 2026)', 'https://www.bbc.com/sport/tennis/articles/c6174941dke1o'),
   ('ATP Tour (Nov 29, 2026)', 'https://www.atptour.com/en/news/spain-italy-davis-cup-2026-final-doubles'),
-  ('Sky Sports (Nov 29, 2026)', 'https://www.skysports.com/tennis/news/13618156/davis-cup-tennis-carlos-alcaraz-and-spain-defeated-by-lorenzo-musetti-and-italy-in-front-of-joyous-bologna-supporters')]}]
+  ('Sky Sports (Nov 29, 2026)', 'https://www.skysports.com/tennis/news/13618156/davis-cup-tennis-carlos-alcaraz-and-spain-defeated-by-lorenzo-musetti-and-italy-in-front-of-joyous-bologna-supporters')]},
+{
+ 'slug': 'pkg59-tpnw-nuclear-ban',
+ 'yt': 'rfnORF1DHVw',
+ 'topic': ('world', 'World News'),
+ 'title': "Nuclear Ban Treaty Holds First Review Conference at the UN as Guterres Warns of Rising Risks",
+ 'script': [
+  "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026, running through December 4 (UN News).",
+  "Secretary-General Antonio Guterres said in a video message that \"nuclear weapons do not make us safer\" (UN News).",
+  "The treaty, in force since 2021, has 75 states parties and 26 more signatories, a majority of the world's countries (UN News, citing General Assembly President Khalilur Rahman).",
+  "General Assembly President Khalilur Rahman warned the conference meets at \"a perilous moment\": more than 12,000 nuclear warheads remain, and the New START treaty between the US and Russia expired in February without a successor, leaving no binding limits on strategic arsenals for the first time since 1972 (UN News).",
+  "Sources were checked on December 1, 2026 at 13:17 Dubai time."],
+ 'sources': [('UN News (Nov 30, 2026)', 'https://news.un.org/en/story/2026/11/1168903'),
+  ('UN Meetings Coverage, SG/SM/23395 (Nov 30, 2026)', 'https://press.un.org/en/2026/sgsm23395.doc.htm'),
+  ('Kyodo News (Nov 30, 2026, updated Dec 1)', 'https://english.kyodonews.net/articles/-/93060')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -596,7 +610,8 @@ ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accus
     "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu).",
     "pkg51-trump-film-tv-production-legislation": "President Trump says he is working on legislation to bring film and TV production back to the United States (Deadline, Reuters via CNBC TV18).",
     "pkg55-duterte-icc": "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his ICC trial opened in The Hague (ICC).",
-    "pkg56-california-storm-flooding": "Southern California is bracing for potentially \"life-threatening\" flash flooding as a powerful storm hits Los Angeles on December 1, 2026 (NWS via DW)."}
+    "pkg56-california-storm-flooding": "Southern California is bracing for potentially \"life-threatening\" flash flooding as a powerful storm hits Los Angeles on December 1, 2026 (NWS via DW).",
+    "pkg59-tpnw-nuclear-ban": "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026 (UN News)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -621,7 +636,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -630,7 +645,8 @@ ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Pre
     "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six",
     "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens",
     "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding",
-    "pkg58-davis-cup": "Italy Win Fourth Straight Davis Cup, Beating Spain in Bologna"}
+    "pkg58-davis-cup": "Italy Win Fourth Straight Davis Cup, Beating Spain in Bologna",
+    "pkg59-tpnw-nuclear-ban": "Nuclear Ban Treaty Holds First Review Conference at the UN"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
