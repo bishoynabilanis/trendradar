@@ -668,7 +668,21 @@ ARTICLES = [
   "Sources were checked on December 3, 2026 at 12:52 Dubai time."],
  'sources': [('Al Jazeera (Dec 3, 2026)', 'https://www.aljazeera.com/economy/2026/12/3/nvidias-top-lawyer-contradicted-ceo-huang-in-testimony-us-lawmakers-say'),
   ('CNBC (Dec 2, 2026)', 'https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html'),
-  ('Newsweek (Dec 2, 2026)', 'https://www.newsweek.com/nvidia-lawyer-absolutely-contradicted-jensen-huang-house-panel-chair-12788701')]}]
+  ('Newsweek (Dec 2, 2026)', 'https://www.newsweek.com/nvidia-lawyer-absolutely-contradicted-jensen-huang-house-panel-chair-12788701')]},
+ {
+ 'slug': 'pkg70-gaza-storm-kills-child-floods-tents',
+ 'yt': 'g0-HDYoMP5E',
+ 'topic': ('world', 'World News'),
+ 'title': "Gaza Storm Kills 5-Year-Old, Floods Thousands of Tents",
+ 'script': [
+  "A winter storm has killed a five-year-old child and flooded thousands of displacement tents across Gaza, local authorities say.",
+  "Gaza's government-run Winter Emergency Committee said the boy drowned in the town of al-Qarara, north of Khan Younis, and that more than 4,900 families were affected at 67 displacement sites (Anadolu).",
+  "More than 20,000 tents have been flooded or damaged, some hospital departments took in muddy water and some schools suspended classes (Reuters, citing the Hamas-run government media office and the health ministry).",
+  "A hospital spokesman warned a meningitis epidemic could spread across the strip if the storm continues, telling Al Jazeera that monthly cases rose to eight times their earlier level after the previous storm.",
+  "Sources were checked on December 3, 2026 at 14:06 Dubai time."],
+ 'sources': [('Anadolu (Dec 3, 2026)', 'https://www.aa.com.tr/en/middle-east/gaza-storm-kills-5-year-old-damages-nearly-5-000-displaced-families-shelters/4146266'),
+  ('NBC News (Dec 2026)', 'https://www.nbcnews.com/world/gaza/heavy-rain-floods-tents-hospitals-war-battered-gaza-rcna612349'),
+  ('Al Jazeera (Dec 3, 2026)', 'https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -710,7 +724,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
