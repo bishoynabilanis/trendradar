@@ -84,4 +84,24 @@ check("restore leaves a real description untouched",
 check("restored long script capped at a word boundary and byte-matches its source",
       store["X3"]["desc"], LONG[:200].rsplit(" ", 1)[0])
 
+SENT = "The first sentence of this description ends right here. " + " ".join(["word%d" % i for i in range(40)])
+check("cap cuts at a sentence boundary when a full sentence fits",
+      gen.trim_desc(SENT), "The first sentence of this description ends right here.")
+NOSENT = " ".join(["word%d" % i for i in range(50)])
+check("without a full sentence the cap still cuts at the last space",
+      gen.trim_desc(NOSENT), NOSENT[:200].rsplit(" ", 1)[0])
+check("sentence end before char 40 does not trigger the sentence cut",
+      gen.trim_desc("Hi. " + NOSENT), ("Hi. " + NOSENT)[:200].rsplit(" ", 1)[0])
+
+SCRIPT2 = "The opening sentence of this script is complete and long enough. " + LONG
+store2 = {"Y1": {"id": "Y1", "desc": SCRIPT2[:200].rsplit(" ", 1)[0], "date": "2026-11-28"},
+          "Y2": {"id": "Y2", "desc": "Hand-written blurb, not from the script.", "date": "2026-11-28"}}
+arts2 = [{"yt": "Y1", "script": [SCRIPT2]},
+         {"yt": "Y2", "script": ["A completely different script text."]}]
+n2 = gen.restore_descs(store2, arts2)
+check("machine-derived prefix desc is recomputed with the current cap rule",
+      (n2, store2["Y1"]["desc"]), (1, "The opening sentence of this script is complete and long enough."))
+check("hand-written desc is not recomputed",
+      store2["Y2"]["desc"], "Hand-written blurb, not from the script.")
+
 sys.exit(1 if fails else 0)

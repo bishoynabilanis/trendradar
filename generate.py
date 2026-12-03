@@ -40,8 +40,13 @@ TOPICS = [
 ]
 
 def trim_desc(s, n=200):
-    """Cap a stored description at n chars, cut at the last space so no word is split."""
-    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0]
+    """Cap a stored description at n chars. Cut at the last sentence end that fits,
+    so a complete sentence never dangles; without one, cut at the last space."""
+    if len(s) <= n: return s
+    t = s[:n]
+    ends = [i for i, c in enumerate(t) if c in ".!?" and (i + 1 == n or t[i + 1] == " ")]
+    if ends and ends[-1] >= 40: return t[:ends[-1] + 1]
+    return t.rsplit(" ", 1)[0]
 
 def parse_feed(x):
     out = []
@@ -954,14 +959,19 @@ def article_list_html():
 def restore_descs(store, articles):
     """Older videos can still carry a bare "Read the full story: <url>" line as their
     description: the channel feed no longer lists them, so the prefix skip cannot fix
-    them. Restore each from its own package's script text, capped like a feed desc."""
+    them. Restore each from its own package's script text, capped like a feed desc.
+    A stored desc that is still a byte-prefix of that script text was machine-derived
+    from it, so it is recomputed too; a hand-written or channel-supplied desc is not."""
     by_yt = {a["yt"]: a for a in articles}
     n = 0
     for v in store.values():
         d = v.get("desc", "")
         a = by_yt.get(v["id"])
-        if a and (d.startswith("Read the full story:") or not d):
-            v["desc"] = trim_desc(a["script"][0]); n += 1
+        if not a: continue
+        s = a["script"][0]
+        if d.startswith("Read the full story:") or not d or (s.startswith(d) and d != trim_desc(s)):
+            t = trim_desc(s)
+            if t != d: v["desc"] = t; n += 1
     return n
 
 def main():
