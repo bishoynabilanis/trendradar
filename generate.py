@@ -41,12 +41,13 @@ TOPICS = [
 
 def trim_desc(s, n=200):
     """Cap a stored description at n chars. Cut at the last sentence end that fits,
-    so a complete sentence never dangles; without one, cut at the last space."""
+    so a complete sentence never dangles; without one, cut at the last space and
+    mark the cut with an ellipsis so nobody reads a dangling word as the ending."""
     if len(s) <= n: return s
     t = s[:n]
     ends = [i for i, c in enumerate(t) if c in ".!?" and (i + 1 == n or t[i + 1] == " ")]
     if ends and ends[-1] >= 40: return t[:ends[-1] + 1]
-    return t.rsplit(" ", 1)[0]
+    return s[:n - 4].rsplit(" ", 1)[0].rstrip(" ,:;-|") + " ..."
 
 def parse_feed(x):
     out = []
@@ -956,6 +957,12 @@ def article_list_html():
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
 
+# Hand-written video descriptions for a package whose script opener is a single sentence
+# over 200 chars, so no sentence cut fits. Wording strictly from the package's own script.
+VID_DESCS = {"6n5kEY8-YnQ": "Taiwan's DPP won 10 of 22 city and county races in the November 28, 2026 local elections, the KMT won 11, and an independent kept one seat; results not yet official (Focus Taiwan).",
+    "YBt6PX4xN4Q": "Spain's conservative PP and far-right Vox won a combined majority in the November 29, 2026 general election, and Prime Minister Pedro Sanchez conceded defeat (Reuters, Al Jazeera).",
+    "9gVRxzb-Wkc": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe)."}
+
 def restore_descs(store, articles):
     """Older videos can still carry a bare "Read the full story: <url>" line as their
     description: the channel feed no longer lists them, so the prefix skip cannot fix
@@ -969,9 +976,20 @@ def restore_descs(store, articles):
         a = by_yt.get(v["id"])
         if not a: continue
         s = a["script"][0]
-        if d.startswith("Read the full story:") or not d or (s.startswith(d) and d != trim_desc(s)):
-            t = trim_desc(s)
+        t = VID_DESCS.get(v["id"]) or trim_desc(s)
+        if d.startswith("Read the full story:") or not d or (s.startswith(d) and d != t):
             if t != d: v["desc"] = t; n += 1
+    return n
+
+def mark_truncated_descs(store):
+    """YouTube itself truncates a video description at 200 chars, mid-word, before the feed
+    reaches us. A stored desc that is exactly 200 chars and does not end a sentence is such
+    a cut: mark it with an ellipsis so nobody reads a dangling word as the ending."""
+    n = 0
+    for v in store.values():
+        d = v.get("desc", "")
+        if len(d) == 200 and not d.endswith((".", "!", "?", "...", '"', ")")):
+            v["desc"] = d[:196].rsplit(" ", 1)[0].rstrip(" ,:;-|") + " ..."; n += 1
     return n
 
 def main():
@@ -988,6 +1006,7 @@ def main():
         for old, new in DESC_FIX.items():
             if old in v.get("desc", ""): v["desc"] = v["desc"].replace(old, new)
     restore_descs(store, ARTICLES)
+    mark_truncated_descs(store)
     vids = sorted(store.values(), key=lambda v: (v["date"], v.get("ts") or "", v["id"]), reverse=True)
     json.dump(vids, open(os.path.join(ROOT, "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 

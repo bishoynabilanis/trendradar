@@ -66,9 +66,9 @@ LONG = " ".join(["word%d" % i for i in range(50)])  # 294 chars, spaces every fe
 FEED_LONG = FEED.replace("The real description of the prefixed video, with the actual reporting (AP). More detail follows here.", LONG)
 vlong = {v["id"]: v for v in gen.parse_feed(FEED_LONG)}["AAA111"]["desc"]
 check("200-char cap trims at the last space, never mid-word",
-      vlong, LONG[:200].rsplit(" ", 1)[0])
-check("trimmed text is a byte-prefix of the real description",
-      LONG.startswith(vlong) and LONG[len(vlong)] == " ", True)
+      vlong, LONG[:196].rsplit(" ", 1)[0] + " ...")
+check("trimmed text minus the ellipsis is a byte-prefix of the real description",
+      LONG.startswith(vlong[:-4]) and LONG[len(vlong) - 4] == " ", True)
 
 store = {"X1": {"id": "X1", "desc": "Read the full story: https://example.com/articles/x1/", "date": "2026-11-28"},
          "X2": {"id": "X2", "desc": "A real description already here.", "date": "2026-11-28"},
@@ -81,17 +81,19 @@ check("bare prefix desc restored from the package's own script text",
       store["X1"]["desc"], "Sentence one from the package script. Sentence two.")
 check("restore leaves a real description untouched",
       (n, store["X2"]["desc"]), (2, "A real description already here."))
-check("restored long script capped at a word boundary and byte-matches its source",
-      store["X3"]["desc"], LONG[:200].rsplit(" ", 1)[0])
+check("restored long script capped at a word boundary with an ellipsis",
+      store["X3"]["desc"], LONG[:196].rsplit(" ", 1)[0] + " ...")
 
 SENT = "The first sentence of this description ends right here. " + " ".join(["word%d" % i for i in range(40)])
 check("cap cuts at a sentence boundary when a full sentence fits",
       gen.trim_desc(SENT), "The first sentence of this description ends right here.")
 NOSENT = " ".join(["word%d" % i for i in range(50)])
-check("without a full sentence the cap still cuts at the last space",
-      gen.trim_desc(NOSENT), NOSENT[:200].rsplit(" ", 1)[0])
+check("without a full sentence the cap cuts at the last space with an ellipsis",
+      gen.trim_desc(NOSENT), NOSENT[:196].rsplit(" ", 1)[0] + " ...")
+check("ellipsis output still fits the cap",
+      len(gen.trim_desc(NOSENT)) <= 200, True)
 check("sentence end before char 40 does not trigger the sentence cut",
-      gen.trim_desc("Hi. " + NOSENT), ("Hi. " + NOSENT)[:200].rsplit(" ", 1)[0])
+      gen.trim_desc("Hi. " + NOSENT), ("Hi. " + NOSENT)[:196].rsplit(" ", 1)[0] + " ...")
 
 SCRIPT2 = "The opening sentence of this script is complete and long enough. " + LONG
 store2 = {"Y1": {"id": "Y1", "desc": SCRIPT2[:200].rsplit(" ", 1)[0], "date": "2026-11-28"},
@@ -103,5 +105,27 @@ check("machine-derived prefix desc is recomputed with the current cap rule",
       (n2, store2["Y1"]["desc"]), (1, "The opening sentence of this script is complete and long enough."))
 check("hand-written desc is not recomputed",
       store2["Y2"]["desc"], "Hand-written blurb, not from the script.")
+
+store3 = {"Z1": {"id": "Z1", "desc": SCRIPT2[:200].rsplit(" ", 1)[0], "date": "2026-11-28"},
+          "Z2": {"id": "Z2", "desc": "Hand-written blurb, not from the script.", "date": "2026-11-28"}}
+arts3 = [{"yt": "Z1", "script": [SCRIPT2]}, {"yt": "Z2", "script": [SCRIPT2]}]
+gen.VID_DESCS["Z1"] = "A complete hand summary from the package's own text."
+n3 = gen.restore_descs(store3, arts3)
+check("VID_DESCS summary replaces a machine-derived desc for its video",
+      (n3, store3["Z1"]["desc"]), (1, "A complete hand summary from the package's own text."))
+check("VID_DESCS never replaces a hand-written desc",
+      store3["Z2"]["desc"], "Hand-written blurb, not from the script.")
+del gen.VID_DESCS["Z1"]
+
+store4 = {"T1": {"id": "T1", "desc": NOSENT[:200], "date": "2026-11-28"},
+          "T2": {"id": "T2", "desc": ("A complete sentence. " * 9)[:200].rstrip() + ".", "date": "2026-11-28"},
+          "T3": {"id": "T3", "desc": "Short desc, not truncated.", "date": "2026-11-28"}}
+n4 = gen.mark_truncated_descs(store4)
+check("channel-truncated 200-char desc gets an ellipsis at a word boundary",
+      (n4, store4["T1"]["desc"]), (1, NOSENT[:196].rsplit(" ", 1)[0] + " ..."))
+check("200-char desc ending a sentence stays untouched",
+      store4["T2"]["desc"], ("A complete sentence. " * 9)[:200].rstrip() + ".")
+check("short desc stays untouched",
+      store4["T3"]["desc"], "Short desc, not truncated.")
 
 sys.exit(1 if fails else 0)
