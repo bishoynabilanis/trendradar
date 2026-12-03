@@ -653,7 +653,22 @@ ARTICLES = [
   "Sources were checked on December 3, 2026 at 12:18 Dubai time."],
  'sources': [('Asharq Al-Awsat (Dec 3, 2026)', 'https://english.aawsat.com/gulf/5348466-saudi-civil-defense-four-injured-riyadh-office-tower-debris-intercepted-houthi-missile'),
   ('Arab News (Dec 3, 2026)', 'https://www.arabnews.com/saudi-arabia/four-injured-as-debris-from-intercepted-houthi-missile-falls-on-riyadh-tower-3015004'),
-  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/world/2026/dec/03/four-injured-shrapnel-riyadh-office-tower-saudi-houthi-missile')]}]
+  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/world/2026/dec/03/four-injured-shrapnel-riyadh-office-tower-saudi-houthi-missile')]},
+ {
+ 'slug': 'pkg69-nvidia-lawyer-contradicts-huang',
+ 'yt': 'Xp_4nagxoEY',
+ 'topic': ('tech', 'Tech'),
+ 'title': "Nvidia Lawyer Contradicts CEO Huang, Lawmakers Say",
+ 'script': [
+  "Nvidia's top lawyer contradicted CEO Jensen Huang's testimony to Congress, lawmakers say, after a nine-hour closed-door interview over the company's AI chip exports to China (Al Jazeera; Newsweek).",
+  "House Foreign Affairs Committee chair Brian Mast said Nvidia general counsel Tim Teter \"knew all the answers in a very forthright way\" to questions Huang answered with \"I don't know\" or \"I don't recall\" the day before, and that Teter's answers contradicted Huang's testimony \"in a number of places\" (Al Jazeera; the contradiction was also reported by CNBC and Newsweek).",
+  "Democrat Gregory Meeks said Teter told lawmakers that Alice Huang, who is reportedly suspected of spying for China, asked the CEO for a job at the company (CNBC; Al Jazeera).",
+  "Nvidia said Teter's testimony \"builds upon Jensen's extensive testimony yesterday\" (CNBC; Newsweek).",
+  "Huang, who briefly resigned last month before he was swiftly reinstated after a push from President Trump, faces a public Senate Banking Committee hearing on December 3 (Al Jazeera).",
+  "Sources were checked on December 3, 2026 at 12:52 Dubai time."],
+ 'sources': [('Al Jazeera (Dec 3, 2026)', 'https://www.aljazeera.com/economy/2026/12/3/nvidias-top-lawyer-contradicted-ceo-huang-in-testimony-us-lawmakers-say'),
+  ('CNBC (Dec 2, 2026)', 'https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html'),
+  ('Newsweek (Dec 2, 2026)', 'https://www.newsweek.com/nvidia-lawyer-absolutely-contradicted-jensen-huang-house-panel-chair-12788701')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -669,7 +684,8 @@ ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accus
     "pkg59-tpnw-nuclear-ban": "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026 (UN News).",
     "pkg66-un-lebanon-war-crimes": 'A UN report finds reasonable grounds to believe Israel committed war crimes in Lebanon, possibly crimes against humanity, since March 2026 (OHCHR).',
     "pkg67-russia-strikes-ukraine-german-embassy": "Russian strikes killed at least 25 across Ukraine; the German embassy and Kyiv's National Opera House were damaged (BBC, Al Jazeera).",
-    "pkg68-riyadh-houthi-missile-debris": "Debris from an intercepted Houthi missile injured four people in Riyadh; Saudi defenses destroyed it over the capital (Asharq Al-Awsat, Arab News)."}
+    "pkg68-riyadh-houthi-missile-debris": "Debris from an intercepted Houthi missile injured four people in Riyadh; Saudi defenses destroyed it over the capital (Asharq Al-Awsat, Arab News).",
+    "pkg69-nvidia-lawyer-contradicts-huang": "Nvidia's top lawyer contradicted CEO Jensen Huang's testimony to Congress on AI chip exports to China, lawmakers say (Al Jazeera, Newsweek)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -694,7 +710,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
