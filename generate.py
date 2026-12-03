@@ -639,7 +639,21 @@ ARTICLES = [
   "Sources were checked on December 3, 2026 at 12:11 Dubai time."],
  'sources': [('BBC News (Dec 2-3, 2026)', 'https://www.bbc.com/news/articles/cx7v2m90p87qo'),
   ('Al Jazeera (Dec 2, 2026)', 'https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack'),
-  ('BBC News (Dec 2026)', 'https://www.bbc.com/news/articles/cqe85n2mmkg3o')]}]
+  ('BBC News (Dec 2026)', 'https://www.bbc.com/news/articles/cqe85n2mmkg3o')]},
+ {
+ 'slug': 'pkg68-riyadh-houthi-missile-debris',
+ 'yt': 'Y4CS5LhOH4s',
+ 'topic': ('world', 'World News'),
+ 'title': "Houthi Missile Debris Injures Four in Riyadh",
+ 'script': [
+  "Debris from an intercepted Houthi cruise missile injured four people in Riyadh after Saudi air defenses destroyed the missile over the capital early on December 3 (Asharq Al-Awsat; Arab News).",
+  "Saudi Civil Defense said the wounded, two Saudi citizens and two Egyptian residents, suffered minor to moderate injuries when the debris hit an office tower in the Olaya district shortly before 2 a.m. (Asharq Al-Awsat, citing SPA; Olaya district per Arab News).",
+  "The Saudi-led coalition said Yemen's Iran-backed Houthi militia launched the missile and that it was destroyed before reaching its target (Asharq Al-Awsat; Arab News).",
+  "The strike comes amid escalating fighting between the kingdom and the Houthis, whose attacks inside Saudi Arabia have expanded in recent months (The Guardian).",
+  "Sources were checked on December 3, 2026 at 12:18 Dubai time."],
+ 'sources': [('Asharq Al-Awsat (Dec 3, 2026)', 'https://english.aawsat.com/gulf/5348466-saudi-civil-defense-four-injured-riyadh-office-tower-debris-intercepted-houthi-missile'),
+  ('Arab News (Dec 3, 2026)', 'https://www.arabnews.com/saudi-arabia/four-injured-as-debris-from-intercepted-houthi-missile-falls-on-riyadh-tower-3015004'),
+  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/world/2026/dec/03/four-injured-shrapnel-riyadh-office-tower-saudi-houthi-missile')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -654,7 +668,8 @@ ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accus
     "pkg56-california-storm-flooding": "Southern California is bracing for potentially \"life-threatening\" flash flooding as a powerful storm hits Los Angeles on December 1, 2026 (NWS via DW).",
     "pkg59-tpnw-nuclear-ban": "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026 (UN News).",
     "pkg66-un-lebanon-war-crimes": 'A UN report finds reasonable grounds to believe Israel committed war crimes in Lebanon, possibly crimes against humanity, since March 2026 (OHCHR).',
-    "pkg67-russia-strikes-ukraine-german-embassy": "Russian strikes killed at least 25 across Ukraine; the German embassy and Kyiv's National Opera House were damaged (BBC, Al Jazeera)."}
+    "pkg67-russia-strikes-ukraine-german-embassy": "Russian strikes killed at least 25 across Ukraine; the German embassy and Kyiv's National Opera House were damaged (BBC, Al Jazeera).",
+    "pkg68-riyadh-houthi-missile-debris": "Debris from an intercepted Houthi missile injured four people in Riyadh; Saudi defenses destroyed it over the capital (Asharq Al-Awsat, Arab News)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -679,7 +694,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
