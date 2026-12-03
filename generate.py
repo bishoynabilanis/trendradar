@@ -682,7 +682,23 @@ ARTICLES = [
   "Sources were checked on December 3, 2026 at 14:06 Dubai time."],
  'sources': [('Anadolu (Dec 3, 2026)', 'https://www.aa.com.tr/en/middle-east/gaza-storm-kills-5-year-old-damages-nearly-5-000-displaced-families-shelters/4146266'),
   ('NBC News (Dec 2026)', 'https://www.nbcnews.com/world/gaza/heavy-rain-floods-tents-hospitals-war-battered-gaza-rcna612349'),
-  ('Al Jazeera (Dec 3, 2026)', 'https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak')]}]
+  ('Al Jazeera (Dec 3, 2026)', 'https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak')]},
+ {
+ 
+  'slug': 'pkg71-uae-quits-us-led-sudan-quad',
+  'yt': 'pZ6AI2auOYU',
+  'topic': ('world', 'World News'),
+  'title': "UAE Quits US-Led Sudan Peace Group",
+  'script': [
+   "The United Arab Emirates has quit the US-led Quad group mediating an end to Sudan's war, citing a lack of \"full consensus\" in the group (AP).",
+   "The UAE Foreign Ministry said it had informed the United States, Saudi Arabia and Egypt that the withdrawal is effective immediately, that it \"would be better placed to support these efforts from outside the group\", and that its engagement in Sudan is now solely humanitarian (Al Jazeera).",
+   "US Secretary of State Marco Rubio said Washington wants a 60- to 90-day humanitarian ceasefire, urging the UAE to help bring one about whether \"through the Quad\" or \"unilaterally\" (Al Jazeera).",
+   "The Guardian reports the surprise move appears linked to an Emirati push to lift the British veto on diplomat Lana Nusseibeh's bid to become the next UN secretary-general.",
+   "Sources were checked on December 3, 2026 at 15:38 Dubai time."],
+  'sources': [('AP (Dec 2, 2026)', 'https://apnews.com/article/sudan-war-rsf-united-arab-emirates-us-51875c3eaf00c36b7ec17e75d6cc60e4'),
+   ('Al Jazeera (Dec 2, 2026)', 'https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan'),
+   ('The Guardian (Dec 2, 2026)', 'https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general')]
+ }]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -724,7 +740,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
