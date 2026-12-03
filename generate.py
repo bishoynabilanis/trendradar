@@ -140,6 +140,13 @@ def fit_desc(d, n=158):
     if len(d) <= n: return d
     return d[:n - 1].rsplit(" ", 1)[0].rstrip(" ,:;-|") + "."
 
+def fit_words(d):
+    """YouTube truncates video descriptions mid-word (~200 chars); never show a partial word."""
+    d = (d or '').strip()
+    if len(d) < 150 or d.endswith(('.', '!', '?', '"', ')')): return d
+    w = d.rsplit(' ', 1)[0].rstrip(' ,:;-|')
+    return (w + ' ...') if len(w) > 40 else d
+
 def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html=""):
     title, desc = fit_title(title), fit_desc(desc)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
@@ -835,6 +842,68 @@ def extra_articles():
             if m: out.append((d, html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()))
     return out
 
+def og_cards():
+    """Draw og/<slug>.png link-preview cards for any article that lacks one (PIL only; skipped silently without it)."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return
+    W, H = 1200, 630
+    BG, WHITE, RING, DOT = (5, 11, 26), (240, 246, 255), (8, 33, 49), (42, 63, 32)
+    CYAN, LIME, SUB = (34, 211, 238), (163, 230, 53), (150, 170, 200)
+    FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    try:
+        f_pill = ImageFont.truetype(FB, 30)
+        f_s = ImageFont.truetype(FR, 29)
+    except Exception:
+        return
+    def wrap(d, text, font, maxw):
+        lines, cur = [], ''
+        for w_ in text.split(' '):
+            t = (cur + ' ' + w_).strip()
+            if d.textlength(t, font=font) <= maxw: cur = t
+            else: lines.append(cur); cur = w_
+        if cur: lines.append(cur)
+        return lines
+    def draw(slug, title, topic, dt):
+        im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
+        cx, cy = 870, 510
+        for r in range(90, 900, 85):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=RING, width=2)
+        d.ellipse([cx - 62, cy - 62, cx + 62, cy + 62], fill=DOT)
+        tw = d.textlength('TREND RADAR AI', font=f_pill)
+        d.rounded_rectangle([60, 52, 60 + tw + 56, 112], radius=30, outline=CYAN, width=3)
+        d.text((88, 68), 'TREND RADAR AI', font=f_pill, fill=CYAN)
+        size = 64
+        while size > 34:
+            f_t = ImageFont.truetype(FB, size)
+            lines = wrap(d, title, f_t, W - 140)
+            if len(lines) <= 3: break
+            size -= 4
+        y = 190
+        for ln in lines:
+            d.text((70, y), ln, font=f_t, fill=WHITE); y += int(size * 1.25)
+        d.rectangle([70, y + 22, 150, y + 30], fill=LIME)
+        d.text((70, 548), f'{topic} \u00b7 {dt}', font=f_s, fill=SUB)
+        d.text((70, 588), 'bishoynabilanis.github.io/trendradar', font=f_s, fill=SUB)
+        im.save(os.path.join(ROOT, 'og', slug + '.png'))
+    os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
+    for a in ARTICLES:
+        p = os.path.join(ROOT, 'og', a['slug'] + '.png')
+        if not os.path.exists(p):
+            dt = ART_PUBLISHED.get(a['slug'], '')
+            draw(a['slug'], a['title'], a['topic'][1], dt or art_lastmod(a['slug']) or '')
+    for slug, tt in extra_articles():
+        p = os.path.join(ROOT, 'og', slug + '.png')
+        if not os.path.exists(p):
+            s = open(os.path.join(ROOT, 'articles', slug, 'index.html')).read()
+            mt = re.search(r'<h1>([^<]+)</h1>', s)
+            md = re.search(r'"datePublished": "([^"]+)"', s)
+            mb = re.search(r'trendradar/[a-z-]+/">([^<]+)</a></p>', s)
+            draw(slug, html.unescape(mt.group(1)) if mt else tt, mb.group(1) if mb else '', (md.group(1)[:10] if md else art_lastmod(slug) or ''))
+
+
 def build_articles():
     for a in ARTICLES:
         d = os.path.join(ROOT, "articles", a["slug"])
@@ -842,6 +911,7 @@ def build_articles():
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a))
 
 def article_list_html():
+    og_cards()
     items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>Article &middot; sources</span></a>' for d, tt in extra_articles())
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
@@ -900,7 +970,7 @@ def main():
         f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
     ents = "".join(
-        f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(v.get('desc',''))}</summary></entry>"
+        f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(fit_words(v.get('desc','')))}</summary></entry>"
         for v in vids[:30])
     atom = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Trend Radar AI: latest stories</title>'
         f'<subtitle>AI first, world trends. Short videos from Trend Radar AI.</subtitle><link rel="self" href="{BASE}feed.xml"/><link rel="alternate" href="{BASE}"/>'
