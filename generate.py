@@ -761,7 +761,23 @@ ARTICLES = [
  'sources': [('BBC News (Dec 3, 2026)', 'https://www.bbc.com/news/articles/crvg2xldnkk8o'),
   ('CNA (Dec 3, 2026)', 'https://www.channelnewsasia.com/asia/nepal-tibet-floods-death-toll-jumps-thousands-missing-6601231'),
   ('AP (Dec 3, 2026)', 'https://apnews.com/article/nepal-flood-death-toll-43b461cf02617078af31f7058a455a00'),
-  ('AFP via UCA News (Dec 3, 2026)', 'https://www.ucanews.com/news/nepal-declares-dead-3-915-people-missing-after-flood/116514')]}]
+  ('AFP via UCA News (Dec 3, 2026)', 'https://www.ucanews.com/news/nepal-declares-dead-3-915-people-missing-after-flood/116514')]},
+{
+ 'slug': 'pkg75-trump-denies-hegseth-replacement',
+ 'yt': 'Zf10AduZ-7A',
+ 'topic': ('world', 'World News'),
+ 'title': "Trump Denies Report He Plans to Replace Defense Secretary Hegseth",
+ 'script': [
+  "President Trump denied on December 3, 2026 a Washington Post report that he is looking to replace Defense Secretary Pete Hegseth.",
+  "The Post reported Trump asked friends and advisers about possible replacements, citing four people familiar with the matter (AFP; Politico).",
+  "Names reportedly floated: Ron DeSantis, John Ratcliffe and Dan Sullivan (The Guardian; Politico).",
+  "Trump wrote on Truth Social that the report is \"FALSE AND COMPLETELY WITHOUT MERIT\" and that he is \"VERY HAPPY\" with Hegseth (The Guardian; Politico).",
+  "A White House spokesperson told the Post Hegseth is doing an exceptional job; a Pentagon spokesperson said he intends to stay for the rest of Trump's term (The Guardian).",
+  "Hegseth faces growing pressure in Congress when Democrats take control in January (AFP; Politico).",
+  "Sources were checked on December 3, 2026 at 21:28 Dubai time."],
+ 'sources': [('AFP (Dec 3, 2026)', 'https://www.afp.com/en/trump-denies-planning-sack-bad-ass-pentagon-chief-hegseth'),
+  ('Politico (Dec 3, 2026)', 'https://www.politico.com/news/2026/12/03/trump-defends-pete-hegseth-01190984'),
+  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/us-news/2026/dec/03/trump-pete-hegseth-replacement-rumors')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
