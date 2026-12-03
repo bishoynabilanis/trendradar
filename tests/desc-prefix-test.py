@@ -62,4 +62,26 @@ check("prefix-only description becomes empty, never the bare link line",
 check("long description still capped at 200 chars",
       max(len(v["desc"]) for v in vids.values()) <= 200, True)
 
+LONG = " ".join(["word%d" % i for i in range(50)])  # 294 chars, spaces every few chars
+FEED_LONG = FEED.replace("The real description of the prefixed video, with the actual reporting (AP). More detail follows here.", LONG)
+vlong = {v["id"]: v for v in gen.parse_feed(FEED_LONG)}["AAA111"]["desc"]
+check("200-char cap trims at the last space, never mid-word",
+      vlong, LONG[:200].rsplit(" ", 1)[0])
+check("trimmed text is a byte-prefix of the real description",
+      LONG.startswith(vlong) and LONG[len(vlong)] == " ", True)
+
+store = {"X1": {"id": "X1", "desc": "Read the full story: https://example.com/articles/x1/", "date": "2026-11-28"},
+         "X2": {"id": "X2", "desc": "A real description already here.", "date": "2026-11-28"},
+         "X3": {"id": "X3", "desc": "Read the full story: https://example.com/articles/x3/", "date": "2026-11-28"}}
+arts = [{"yt": "X1", "script": ["Sentence one from the package script. Sentence two."]},
+        {"yt": "X2", "script": ["Other script text."]},
+        {"yt": "X3", "script": [LONG]}]
+n = gen.restore_descs(store, arts)
+check("bare prefix desc restored from the package's own script text",
+      store["X1"]["desc"], "Sentence one from the package script. Sentence two.")
+check("restore leaves a real description untouched",
+      (n, store["X2"]["desc"]), (2, "A real description already here."))
+check("restored long script capped at a word boundary and byte-matches its source",
+      store["X3"]["desc"], LONG[:200].rsplit(" ", 1)[0])
+
 sys.exit(1 if fails else 0)
