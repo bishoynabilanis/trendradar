@@ -745,8 +745,23 @@ ARTICLES = [
    ("Variety (Dec 2, 2026)", "https://variety.com/2026/tv/news/chi-mcbride-dead-hawaii-five-o-1236963635/"),
    ("The Guardian (Dec 3, 2026)", "https://www.theguardian.com/tv-and-radio/2026/dec/03/chi-mcbride-dies-aged-65-actor-in-pushing-daisies-house-and-hawaii-five-o")
    ]
- }
-]
+ },
+{
+ 'slug': 'pkg73-nepal-declares-3915-missing-dead',
+ 'yt': 'hJrOYKz4yzQ',
+ 'topic': ('world', 'World News'),
+ 'title': "Nepal Declares 3,915 Missing People Dead After August Floods",
+ 'script': [
+  "Nepal has declared 3,915 people missing since August's flash floods officially dead, lifting Nepal's toll to 5,366.",
+  "Nepal disaster authority chief Dharam Raj Uprety said 3,915 missing people were declared dead with government endorsement, including 623 foreigners from 19 countries (BBC; CNA).",
+  "The declaration lets families seek death certificates, compensation and death benefits (AP).",
+  "Officials say the toll may overlap with bodies already recovered (AFP via UCA News).",
+  "The flood, which devastated Nepal's Himalayan border region, is one of the country's deadliest natural disasters (BBC).",
+  "Sources were checked on December 3, 2026 at 18:38 Dubai time."],
+ 'sources': [('BBC News (Dec 3, 2026)', 'https://www.bbc.com/news/articles/crvg2xldnkk8o'),
+  ('CNA (Dec 3, 2026)', 'https://www.channelnewsasia.com/asia/nepal-tibet-floods-death-toll-jumps-thousands-missing-6601231'),
+  ('AP (Dec 3, 2026)', 'https://apnews.com/article/nepal-flood-death-toll-43b461cf02617078af31f7058a455a00'),
+  ('AFP via UCA News (Dec 3, 2026)', 'https://www.ucanews.com/news/nepal-declares-dead-3-915-people-missing-after-flood/116514')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -788,7 +803,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03",
+    "pkg73-nepal-declares-3915-missing-dead": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
