@@ -705,7 +705,27 @@ ARTICLES = [
   'sources': [('AP (Dec 2, 2026)', 'https://apnews.com/article/sudan-war-rsf-united-arab-emirates-us-51875c3eaf00c36b7ec17e75d6cc60e4'),
    ('Al Jazeera (Dec 2, 2026)', 'https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan'),
    ('The Guardian (Dec 2, 2026)', 'https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general')]
- }]
+ },
+ {
+  'slug': "pkg72-chi-mcbride-dies-at-65",
+  'yt': "UCr7S8cknGA",
+  'topic': ("world", "World News"),
+  'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
+  'script': [
+   "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at the age of 65 (BBC; Variety).",
+   "His son Courtney confirmed the death, calling it \"very unexpected\" (Variety).",
+   "McBride played principal Steven Harper on Boston Public from 2000 to 2004, and private investigator Emerson Cod on Pushing Daisies, before joining Hawaii Five-0 in 2013 until the show ended in 2020 (BBC).",
+   "His film roles included Gone in 60 Seconds, The Terminal and I, Robot, and he appeared this year in the Netflix drama I Will Find You (BBC; Variety).",
+   "Pushing Daisies creator Bryan Fuller led tributes, calling McBride the \"epitome of professionalism and comedic genius\" (BBC).",
+   "Sources were checked on December 3, 2026 at 17:06 Dubai time."
+   ],
+  'sources': [
+   ("BBC News (Dec 3, 2026)", "https://www.bbc.com/news/articles/cr3wgzeq9pzeo"),
+   ("Variety (Dec 2, 2026)", "https://variety.com/2026/tv/news/chi-mcbride-dead-hawaii-five-o-1236963635/"),
+   ("The Guardian (Dec 3, 2026)", "https://www.theguardian.com/tv-and-radio/2026/dec/03/chi-mcbride-dies-aged-65-actor-in-pushing-daisies-house-and-hawaii-five-o")
+   ]
+ }
+]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -747,7 +767,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
