@@ -959,9 +959,9 @@ def article_list_html():
 
 # Hand-written video descriptions for a package whose script opener is a single sentence
 # over 200 chars, so no sentence cut fits. Wording strictly from the package's own script.
-VID_DESCS = {"6n5kEY8-YnQ": "Taiwan's DPP won 10 of 22 city and county races in the November 28, 2026 local elections, the KMT won 11, and an independent kept one seat; results not yet official (Focus Taiwan).",
+VID_DESCS = {"6n5kEY8-YnQ": "Taiwan's DPP won 10 of 22 races in the November 28 local elections, the KMT won 11 and an independent kept one, Focus Taiwan reports; results await Central Election Commission confirmation.",
     "YBt6PX4xN4Q": "Spain's conservative PP and far-right Vox won a combined majority in the November 29, 2026 general election, and Prime Minister Pedro Sanchez conceded defeat (Reuters, Al Jazeera).",
-    "9gVRxzb-Wkc": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe)."}
+    "9gVRxzb-Wkc": "Indonesian President Prabowo Subianto accused ex-police chief Listyo Sigit Prabowo (no relation) of a treason plot to remove him and of wanting to \"kill\" him (AP, Straits Times, Jakarta Globe)."}
 
 def restore_descs(store, articles):
     """Older videos can still carry a bare "Read the full story: <url>" line as their
@@ -973,10 +973,14 @@ def restore_descs(store, articles):
     n = 0
     for v in store.values():
         d = v.get("desc", "")
+        if v["id"] in VID_DESCS:
+            t = VID_DESCS[v["id"]]
+            if t != d: v["desc"] = t; n += 1
+            continue
         a = by_yt.get(v["id"])
         if not a: continue
         s = a["script"][0]
-        t = VID_DESCS.get(v["id"]) or trim_desc(s)
+        t = trim_desc(s)
         if d.startswith("Read the full story:") or not d or (s.startswith(d) and d != t):
             if t != d: v["desc"] = t; n += 1
     return n

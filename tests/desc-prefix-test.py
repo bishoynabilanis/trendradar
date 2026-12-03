@@ -115,7 +115,13 @@ check("VID_DESCS summary replaces a machine-derived desc for its video",
       (n3, store3["Z1"]["desc"]), (1, "A complete hand summary from the package's own text."))
 check("VID_DESCS never replaces a hand-written desc",
       store3["Z2"]["desc"], "Hand-written blurb, not from the script.")
+store3b = {"Z1b": {"id": "Z1b", "desc": "An outdated earlier summary.", "date": "2026-11-28"}}
+gen.VID_DESCS["Z1b"] = "The corrected hand summary."
+gen.restore_descs(store3b, [])
+check("VID_DESCS replaces an outdated earlier summary",
+      store3b["Z1b"]["desc"], "The corrected hand summary.")
 del gen.VID_DESCS["Z1"]
+del gen.VID_DESCS["Z1b"]
 
 store4 = {"T1": {"id": "T1", "desc": NOSENT[:200], "date": "2026-11-28"},
           "T2": {"id": "T2", "desc": ("A complete sentence. " * 9)[:200].rstrip() + ".", "date": "2026-11-28"},
