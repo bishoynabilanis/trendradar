@@ -147,8 +147,8 @@ def fit_words(d):
     w = d.rsplit(' ', 1)[0].rstrip(' ,:;-|')
     return (w + ' ...') if len(w) > 40 else d
 
-def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html=""):
-    title, desc = fit_title(title), fit_desc(desc)
+def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html="", desc_cap=158):
+    title, desc = fit_title(title), fit_desc(desc, desc_cap)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
@@ -705,7 +705,28 @@ ARTICLES = [
   'sources': [('AP (Dec 2, 2026)', 'https://apnews.com/article/sudan-war-rsf-united-arab-emirates-us-51875c3eaf00c36b7ec17e75d6cc60e4'),
    ('Al Jazeera (Dec 2, 2026)', 'https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan'),
    ('The Guardian (Dec 2, 2026)', 'https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general')]
- }]
+ },
+ {
+  'slug': "pkg72-chi-mcbride-dies-at-65",
+  'yt': "UCr7S8cknGA",
+  'topic': ("world", "World News"),
+  'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
+  'script': [
+   "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at the age of 65 (BBC; Variety).",
+   "His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was \"very unexpected\" (Variety).",
+   "No cause of death has been given (Guardian).",
+   "McBride played principal Steven Harper on Boston Public from 2000 to 2004, and private investigator Emerson Cod on Pushing Daisies, before joining Hawaii Five-0 in 2013 until the show ended in 2020 (BBC).",
+   "His film roles included Gone in 60 Seconds, The Terminal and I, Robot, and he appeared this year in the Netflix drama I Will Find You (BBC; Variety).",
+   "Pushing Daisies creator Bryan Fuller led tributes, calling McBride the \"epitome of professionalism and comedic genius\" (BBC).",
+   "Sources were checked on December 3, 2026 at 17:06 Dubai time."
+   ],
+  'sources': [
+   ("BBC News (Dec 3, 2026)", "https://www.bbc.com/news/articles/cr3wgzeq9pzeo"),
+   ("Variety (Dec 2, 2026)", "https://variety.com/2026/tv/news/chi-mcbride-dead-hawaii-five-o-1236963635/"),
+   ("The Guardian (Dec 3, 2026)", "https://www.theguardian.com/tv-and-radio/2026/dec/03/chi-mcbride-dies-aged-65-actor-in-pushing-daisies-house-and-hawaii-five-o")
+   ]
+ }
+]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -747,7 +768,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -924,6 +945,15 @@ def main():
     except Exception as e:
         print("feed failed, using stored videos:", e, file=sys.stderr)
         if not store: sys.exit(1)
+    # pkg71's YouTube description gained a "Read the full story:" first line; keep the full text.
+    pkg71 = next((a for a in ARTICLES if a["slug"] == "pkg71-uae-quits-us-led-sudan-quad"), None)
+    if pkg71 and store.get(pkg71["yt"], {}).get("desc", "").startswith("Read the full story:"):
+        store[pkg71["yt"]]["desc"] = " ".join(pkg71["script"])[:200]
+    DESC_FIX = {'His son Courtney confirmed the death, calling it "very unexpected" (Variety).':
+                'His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was "very unexpected" (Variety).'}
+    for v in store.values():
+        for old, new in DESC_FIX.items():
+            if old in v.get("desc", ""): v["desc"] = v["desc"].replace(old, new)
     vids = sorted(store.values(), key=lambda v: (v["date"], v.get("ts") or "", v["id"]), reverse=True)
     json.dump(vids, open(os.path.join(ROOT, "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
@@ -943,7 +973,7 @@ def main():
                 trend_desc("Trend Radar AI tracks what the world is talking about, AI first. Trends in AI, tech, business and world news as clear videos and Shorts.", vids),
                 'Trend Radar <span>AI</span>',
                 "We track what the world is talking about and turn the biggest trends in AI, tech, business and world news into clear videos and Shorts.",
-                vids[:12], live, "", hero=True, extra_ld=org, extra_html=hub)
+                vids[:12], live, "", hero=True, extra_ld=org, extra_html=hub, desc_cap=300)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf8").write(home)
 
     urls = [(BASE, vids[0]["date"] if vids else str(date.today()))]
