@@ -148,7 +148,7 @@ def fit_words(d):
     return (w + ' ...') if len(w) > 40 else d
 
 def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html=""):
-    title, desc = fit_title(title), fit_desc(desc)
+    title, desc = fit_title(title), fit_desc(desc, 300)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
@@ -713,7 +713,8 @@ ARTICLES = [
   'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
   'script': [
    "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at the age of 65 (BBC; Variety).",
-   "His son Courtney confirmed the death, calling it \"very unexpected\" (Variety).",
+   "His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was \"very unexpected\" (Variety).",
+   "No cause of death has been given (Guardian).",
    "McBride played principal Steven Harper on Boston Public from 2000 to 2004, and private investigator Emerson Cod on Pushing Daisies, before joining Hawaii Five-0 in 2013 until the show ended in 2020 (BBC).",
    "His film roles included Gone in 60 Seconds, The Terminal and I, Robot, and he appeared this year in the Netflix drama I Will Find You (BBC; Variety).",
    "Pushing Daisies creator Bryan Fuller led tributes, calling McBride the \"epitome of professionalism and comedic genius\" (BBC).",
@@ -944,6 +945,11 @@ def main():
     except Exception as e:
         print("feed failed, using stored videos:", e, file=sys.stderr)
         if not store: sys.exit(1)
+    DESC_FIX = {'His son Courtney confirmed the death, calling it "very unexpected" (Variety).':
+                'His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was "very unexpected" (Variety).'}
+    for v in store.values():
+        for old, new in DESC_FIX.items():
+            if old in v.get("desc", ""): v["desc"] = v["desc"].replace(old, new)
     vids = sorted(store.values(), key=lambda v: (v["date"], v.get("ts") or "", v["id"]), reverse=True)
     json.dump(vids, open(os.path.join(ROOT, "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
