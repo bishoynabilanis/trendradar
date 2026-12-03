@@ -39,9 +39,7 @@ TOPICS = [
   ["this week", "weekly", "roundup", "stories that mattered", "week in"]),
 ]
 
-def fetch_feed():
-    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0"})
-    x = urllib.request.urlopen(req, timeout=30).read().decode("utf8")
+def parse_feed(x):
     out = []
     for e in re.findall(r"<entry>.*?</entry>", x, re.S):
         vid = re.search(r"<yt:videoId>(.*?)<", e).group(1)
@@ -51,9 +49,21 @@ def fetch_feed():
         url = re.search(r'<link rel="alternate" href="([^"]+)"', e)
         url = url.group(1) if url else f"https://www.youtube.com/watch?v={vid}"
         desc = re.search(r"<media:description>(.*?)</media:description>", e, re.S)
-        desc = html.unescape(desc.group(1)).strip().split("\n")[0][:200] if desc else ""
+        if desc:
+            # A video description may start with a "Read the full story: <url>" prefix line;
+            # the real description follows on the next lines. Never store the bare link line.
+            lines = [l.strip() for l in html.unescape(desc.group(1)).strip().split("\n") if l.strip()]
+            lines = [l for l in lines if not l.startswith("Read the full story:")]
+            desc = (lines[0] if lines else "")[:200]
+        else:
+            desc = ""
         out.append({"id": vid, "title": title, "date": pub, "ts": pub_full, "url": url, "desc": desc})
     return out
+
+def fetch_feed():
+    req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0"})
+    x = urllib.request.urlopen(req, timeout=30).read().decode("utf8")
+    return parse_feed(x)
 
 def load_store():
     p = os.path.join(ROOT, "videos.json")
@@ -945,10 +955,6 @@ def main():
     except Exception as e:
         print("feed failed, using stored videos:", e, file=sys.stderr)
         if not store: sys.exit(1)
-    # pkg71's YouTube description gained a "Read the full story:" first line; keep the full text.
-    pkg71 = next((a for a in ARTICLES if a["slug"] == "pkg71-uae-quits-us-led-sudan-quad"), None)
-    if pkg71 and store.get(pkg71["yt"], {}).get("desc", "").startswith("Read the full story:"):
-        store[pkg71["yt"]]["desc"] = " ".join(pkg71["script"])[:200]
     DESC_FIX = {'His son Courtney confirmed the death, calling it "very unexpected" (Variety).':
                 'His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was "very unexpected" (Variety).'}
     for v in store.values():
