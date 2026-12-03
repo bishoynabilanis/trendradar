@@ -39,6 +39,10 @@ TOPICS = [
   ["this week", "weekly", "roundup", "stories that mattered", "week in"]),
 ]
 
+def trim_desc(s, n=200):
+    """Cap a stored description at n chars, cut at the last space so no word is split."""
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0]
+
 def parse_feed(x):
     out = []
     for e in re.findall(r"<entry>.*?</entry>", x, re.S):
@@ -54,7 +58,7 @@ def parse_feed(x):
             # the real description follows on the next lines. Never store the bare link line.
             lines = [l.strip() for l in html.unescape(desc.group(1)).strip().split("\n") if l.strip()]
             lines = [l for l in lines if not l.startswith("Read the full story:")]
-            desc = (lines[0] if lines else "")[:200]
+            desc = trim_desc(lines[0] if lines else "")
         else:
             desc = ""
         out.append({"id": vid, "title": title, "date": pub, "ts": pub_full, "url": url, "desc": desc})
@@ -947,6 +951,19 @@ def article_list_html():
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
 
+def restore_descs(store, articles):
+    """Older videos can still carry a bare "Read the full story: <url>" line as their
+    description: the channel feed no longer lists them, so the prefix skip cannot fix
+    them. Restore each from its own package's script text, capped like a feed desc."""
+    by_yt = {a["yt"]: a for a in articles}
+    n = 0
+    for v in store.values():
+        d = v.get("desc", "")
+        a = by_yt.get(v["id"])
+        if a and (d.startswith("Read the full story:") or not d):
+            v["desc"] = trim_desc(a["script"][0]); n += 1
+    return n
+
 def main():
     store = {v["id"]: v for v in load_store()}
     try:
@@ -960,6 +977,7 @@ def main():
     for v in store.values():
         for old, new in DESC_FIX.items():
             if old in v.get("desc", ""): v["desc"] = v["desc"].replace(old, new)
+    restore_descs(store, ARTICLES)
     vids = sorted(store.values(), key=lambda v: (v["date"], v.get("ts") or "", v["id"]), reverse=True)
     json.dump(vids, open(os.path.join(ROOT, "videos.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
