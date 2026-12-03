@@ -598,7 +598,48 @@ ARTICLES = [
   "Sources were checked on December 1, 2026 at 13:17 Dubai time."],
  'sources': [('UN News (Nov 30, 2026)', 'https://news.un.org/en/story/2026/11/1168903'),
   ('UN Meetings Coverage, SG/SM/23395 (Nov 30, 2026)', 'https://press.un.org/en/2026/sgsm23395.doc.htm'),
-  ('Kyodo News (Nov 30, 2026, updated Dec 1)', 'https://english.kyodonews.net/articles/-/93060')]}]
+  ('Kyodo News (Nov 30, 2026, updated Dec 1)', 'https://english.kyodonews.net/articles/-/93060')]},
+ {'script': ['A UN Human Rights report says there are reasonable grounds to believe Israel '
+             'committed war crimes in Lebanon, and that its conduct may have amounted to crimes '
+             'against humanity in the conflict since March 2026 (OHCHR).',
+             'The three-month assessment, published December 1, documents targeted drone strikes '
+             'on clearly-marked rescuers, medics and journalists, the razing of 60 villages and '
+             '23,000 homes, and the forcible transfer of hundreds of thousands of civilians '
+             '(OHCHR; The Guardian).',
+             "It also found Hezbollah's targeted and indiscriminate attacks on civilians in "
+             'northern Israel amounted to war crimes (OHCHR; The Guardian).',
+             "Israel did not answer the investigators' requests for cooperation (OHCHR); its "
+             'Foreign Ministry then rejected the report as "biased" and its conclusions as false '
+             '(Al Jazeera).',
+             'The report urges Israel to let civilians return safely to southern Lebanon; more '
+             "than 1.2 million people were displaced during the war, a fifth of Lebanon's "
+             'population (The Guardian).',
+             'Sources were checked on December 2, 2026 at 17:10 Dubai time.'],
+  'slug': 'pkg66-un-lebanon-war-crimes',
+  'sources': [('OHCHR (Dec 1, 2026)',
+               'https://www.ohchr.org/en/press-releases/2026/12/lebanon-un-human-rights-report-charges-war-crimes-and-crimes-against'),
+              ('The Guardian (Dec 1, 2026)',
+               'https://www.theguardian.com/world/2026/dec/01/israel-crimes-against-humanity-lebanon-hezbollah-un-report-human-rights'),
+              ('Al Jazeera (Dec 1, 2026)',
+               'https://www.aljazeera.com/news/2026/12/1/un-says-israel-may-have-committed-war-crimes-in-lebanon-since-march-2026')],
+  'title': 'UN: Reasonable Grounds Israel Committed War Crimes in Lebanon',
+  'topic': ('world', 'World News'),
+  'yt': 'UH9ynaozxVo'},
+ {
+ 'slug': 'pkg67-russia-strikes-ukraine-german-embassy',
+ 'yt': 'R2R0mBelN68',
+ 'topic': ('world', 'World News'),
+ 'title': "Russian Strikes Kill at Least 25 Across Ukraine, Hit German Embassy",
+ 'script': [
+  "Russian drone and missile strikes killed at least 25 people across Ukraine, officials said; the BBC reports at least 25, Al Jazeera at least 24, including 10 in Kyiv, where the German embassy's facade and the National Opera House were damaged.",
+  "An 80-year-old member of the opera's orchestra was among the dead, and more than 90 people were injured nationwide, according to Ukraine's interior minister (BBC).",
+  "A strike on Kharkiv's main bus terminal killed six people (BBC; Al Jazeera).",
+  "Moscow said it shot down 852 Ukrainian drones overnight, one of Kyiv's largest assaults of the war (Al Jazeera).",
+  "US Secretary of State Marco Rubio warned NATO foreign ministers in Brussels that the war risks \"metastasising\" into other countries (BBC).",
+  "Sources were checked on December 3, 2026 at 12:11 Dubai time."],
+ 'sources': [('BBC News (Dec 2-3, 2026)', 'https://www.bbc.com/news/articles/cx7v2m90p87qo'),
+  ('Al Jazeera (Dec 2, 2026)', 'https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack'),
+  ('BBC News (Dec 2026)', 'https://www.bbc.com/news/articles/cqe85n2mmkg3o')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -611,7 +652,9 @@ ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accus
     "pkg51-trump-film-tv-production-legislation": "President Trump says he is working on legislation to bring film and TV production back to the United States (Deadline, Reuters via CNBC TV18).",
     "pkg55-duterte-icc": "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his ICC trial opened in The Hague (ICC).",
     "pkg56-california-storm-flooding": "Southern California is bracing for potentially \"life-threatening\" flash flooding as a powerful storm hits Los Angeles on December 1, 2026 (NWS via DW).",
-    "pkg59-tpnw-nuclear-ban": "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026 (UN News)."}
+    "pkg59-tpnw-nuclear-ban": "The first review conference of the Treaty on the Prohibition of Nuclear Weapons opened at UN headquarters in New York on November 30, 2026 (UN News).",
+    "pkg66-un-lebanon-war-crimes": 'A UN report finds reasonable grounds to believe Israel committed war crimes in Lebanon, possibly crimes against humanity, since March 2026 (OHCHR).',
+    "pkg67-russia-strikes-ukraine-german-embassy": "Russian strikes killed at least 25 across Ukraine; the German embassy and Kyiv's National Opera House were damaged (BBC, Al Jazeera)."}
 
 def art_desc(a):
     if a["slug"] in ART_DESCS: return ART_DESCS[a["slug"]]
@@ -636,7 +679,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg52-kim-china-state-visit": "2026-12-01",
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
-    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01"}
+    "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
