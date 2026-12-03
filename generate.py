@@ -147,8 +147,8 @@ def fit_words(d):
     w = d.rsplit(' ', 1)[0].rstrip(' ,:;-|')
     return (w + ' ...') if len(w) > 40 else d
 
-def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html=""):
-    title, desc = fit_title(title), fit_desc(desc, 300)
+def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html="", desc_cap=158):
+    title, desc = fit_title(title), fit_desc(desc, desc_cap)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
@@ -945,6 +945,10 @@ def main():
     except Exception as e:
         print("feed failed, using stored videos:", e, file=sys.stderr)
         if not store: sys.exit(1)
+    # pkg71's YouTube description gained a "Read the full story:" first line; keep the full text.
+    pkg71 = next((a for a in ARTICLES if a["slug"] == "pkg71-uae-quits-us-led-sudan-quad"), None)
+    if pkg71 and store.get(pkg71["yt"], {}).get("desc", "").startswith("Read the full story:"):
+        store[pkg71["yt"]]["desc"] = " ".join(pkg71["script"])[:200]
     DESC_FIX = {'His son Courtney confirmed the death, calling it "very unexpected" (Variety).':
                 'His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was "very unexpected" (Variety).'}
     for v in store.values():
@@ -969,7 +973,7 @@ def main():
                 trend_desc("Trend Radar AI tracks what the world is talking about, AI first. Trends in AI, tech, business and world news as clear videos and Shorts.", vids),
                 'Trend Radar <span>AI</span>',
                 "We track what the world is talking about and turn the biggest trends in AI, tech, business and world news into clear videos and Shorts.",
-                vids[:12], live, "", hero=True, extra_ld=org, extra_html=hub)
+                vids[:12], live, "", hero=True, extra_ld=org, extra_html=hub, desc_cap=300)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf8").write(home)
 
     urls = [(BASE, vids[0]["date"] if vids else str(date.today()))]
