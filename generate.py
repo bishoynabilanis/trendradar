@@ -850,7 +850,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03",
     "pkg73-nepal-declares-3915-missing-dead": "2026-12-03",
     "pkg75-trump-denies-hegseth-replacement": "2026-12-03",
-    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "2026-12-04"}
+    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "2026-12-04",
+    "pkg77-trump-63-pardons-commutations": "2026-12-04"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
