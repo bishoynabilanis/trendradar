@@ -791,7 +791,21 @@ ARTICLES = [
   "Sources were checked on December 4, 2026 at 09:29 Dubai time."],
  'sources': [('Al Jazeera live blog (Dec 4, 2026)', 'https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz'),
   ('Reuters (Dec 3, 2026)', 'https://www.reuters.com/5f374b32b07b/world/middle-east/irans-revolutionary-guards-say-tanker-hit-sea-mine-strait-hormuz-2026-12-03/'),
-  ('Gulf News (Dec 3-4, 2026)', 'https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828')]}]
+  ('Gulf News (Dec 3-4, 2026)', 'https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828')]},
+{
+ 'slug': 'pkg77-trump-63-pardons-commutations',
+ 'yt': 'Twh65iNEY08',
+ 'topic': ('world', 'World News'),
+ 'title': "Trump Signs 63 Pardons and Commutations in One Day",
+ 'script': [
+  "President Trump signed 63 pardons and commutations on Dec 3, 2026, the White House said.",
+  "Trump signed 63 pardons and commutations, including for drug charges and Clean Air Act violations; he had issued about 220 pardons earlier in his second term (AP).",
+  "The Guardian calls it his largest single-day act of clemency since the January 6 pardons (The Guardian).",
+  "The White House highlighted nine people it says were prosecuted under the Biden administration for Clean Air Act violations, and had not released a full list (ABC News).",
+  "Sources were checked on December 4, 2026 at 11:06 Dubai time."],
+ 'sources': [('AP (Dec 3, 2026)', 'https://apnews.com/article/trump-pardons-commutations-drug-offenses-clean-air-ec32e26cc146f2be4aefcd6497714e25'),
+  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/us-news/2026/dec/03/trump-pardons-commutations'),
+  ('ABC News (Dec 3, 2026)', 'https://abcnews.com/Politics/trump-grants-pardons-commutations-63-individuals/story?id=138646331')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -835,7 +849,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg55-duterte-icc": "2026-12-01",
     "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03",
     "pkg73-nepal-declares-3915-missing-dead": "2026-12-03",
-    "pkg75-trump-denies-hegseth-replacement": "2026-12-03"}
+    "pkg75-trump-denies-hegseth-replacement": "2026-12-03",
+    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "2026-12-04"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
