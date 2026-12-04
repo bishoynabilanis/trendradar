@@ -805,7 +805,21 @@ ARTICLES = [
   "Sources were checked on December 4, 2026 at 11:06 Dubai time."],
  'sources': [('AP (Dec 3, 2026)', 'https://apnews.com/article/trump-pardons-commutations-drug-offenses-clean-air-ec32e26cc146f2be4aefcd6497714e25'),
   ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/us-news/2026/dec/03/trump-pardons-commutations'),
-  ('ABC News (Dec 3, 2026)', 'https://abcnews.com/Politics/trump-grants-pardons-commutations-63-individuals/story?id=138646331')]}]
+  ('ABC News (Dec 3, 2026)', 'https://abcnews.com/Politics/trump-grants-pardons-commutations-63-individuals/story?id=138646331')]},
+{
+ 'slug': 'pkg78-venezuela-gonzalez-returns-exile',
+ 'yt': 'QgIDFAJDh9g',
+ 'topic': ('world', 'World News'),
+ 'title': "Venezuela's Edmundo González Returns From Exile After 2 Years",
+ 'script': [
+  "Venezuelan opposition figure Edmundo González returned home on Dec 3, 2026 after more than two years in exile in Spain.",
+  "González arrived at an airport outside Caracas and was greeted by opposition leader and Nobel laureate María Corina Machado (AP).",
+  "He is widely seen as the rightful winner of the 2024 presidential election, which Nicolás Maduro claimed; an interim government led by Delcy Rodríguez currently runs the country (BBC).",
+  "Crowds chanted \"elections now\"; González said he is a custodian of a mandate that belongs to the Venezuelan people; the opposition is calling for elections in July 2027 (AFP).",
+  "Sources were checked on December 4, 2026 at 12:35 Dubai time."],
+ 'sources': [('AP (Dec 3, 2026)', 'https://apnews.com/article/venezuela-opposition-edmundo-gonzalez-return-exile-maduro-37d39d9db59fbf1b3a1e598006a8eaf6'),
+  ('BBC (Dec 3-4, 2026)', 'https://www.bbc.com/news/articles/c3702117kdj5o'),
+  ('AFP (Dec 4, 2026)', 'https://www.afp.com/en/venezuelan-candidate-who-claimed-2024-victory-returns-exile')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -851,10 +865,12 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg73-nepal-declares-3915-missing-dead": "2026-12-03",
     "pkg75-trump-denies-hegseth-replacement": "2026-12-03",
     "pkg76-iran-says-more-tankers-hit-mines-hormuz": "2026-12-04",
-    "pkg77-trump-63-pardons-commutations": "2026-12-04"}
+    "pkg77-trump-63-pardons-commutations": "2026-12-04",
+    "pkg78-venezuela-gonzalez-returns-exile": "2026-12-04"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
-ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
+ART_TAGS = {"pkg78-venezuela-gonzalez-returns-exile": "Venezuela's Edmundo González Returns From Exile",
+    "pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
     "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot",
     "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US",
     "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six",
