@@ -777,7 +777,21 @@ ARTICLES = [
   "Sources were checked on December 3, 2026 at 21:28 Dubai time."],
  'sources': [('AFP (Dec 3, 2026)', 'https://www.afp.com/en/trump-denies-planning-sack-bad-ass-pentagon-chief-hegseth'),
   ('Politico (Dec 3, 2026)', 'https://www.politico.com/news/2026/12/03/trump-defends-pete-hegseth-01190984'),
-  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/us-news/2026/dec/03/trump-pete-hegseth-replacement-rumors')]}]
+  ('The Guardian (Dec 3, 2026)', 'https://www.theguardian.com/us-news/2026/dec/03/trump-pete-hegseth-replacement-rumors')]},
+{
+ 'slug': 'pkg76-iran-says-more-tankers-hit-mines-hormuz',
+ 'yt': 'NxKwqw8Js_E',
+ 'topic': ('world', 'World News'),
+ 'title': "Iran Says More Tankers Hit Sea Mines in Hormuz as US Blockade Continues",
+ 'script': [
+  "Iran says more tankers have hit sea mines in the Strait of Hormuz (Dec 3-4, 2026). Iran's claims are attributed below; they are not independently confirmed here.",
+  "Iran says more tankers hit naval mines in Hormuz (Al Jazeera).",
+  "The Revolutionary Guards said an oil tanker exploded and caught fire after hitting a sea mine on the southern route Iran considers unauthorised, and claimed it was leaving under US aircraft protection; they did not name the ship (Reuters).",
+  "US Central Command says it has turned back 163 commercial vessels under its blockade as of Dec 3; Trump called it the \"best blockade in naval history\" (Gulf News).",
+  "Sources were checked on December 4, 2026 at 09:29 Dubai time."],
+ 'sources': [('Al Jazeera live blog (Dec 4, 2026)', 'https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz'),
+  ('Reuters (Dec 3, 2026)', 'https://www.reuters.com/5f374b32b07b/world/middle-east/irans-revolutionary-guards-say-tanker-hit-sea-mine-strait-hormuz-2026-12-03/'),
+  ('Gulf News (Dec 3-4, 2026)', 'https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828')]}]
 ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.65;background:#050b1a;color:#e8eefc;font-size:17px}"
            "a{color:#6cb6ff}h1{line-height:1.25}h2{margin-top:1.6em}.v{position:relative;padding-top:56.25%;margin:1em 0}"
            ".v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}"
@@ -820,7 +834,8 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg53-caribbean-boat-strike": "2026-12-01",
     "pkg55-duterte-icc": "2026-12-01",
     "pkg56-california-storm-flooding": "2026-12-01" , "pkg57-shenzhou-23-return": "2026-12-01" , "pkg58-davis-cup": "2026-12-01" , "pkg59-tpnw-nuclear-ban": "2026-12-01", "pkg66-un-lebanon-war-crimes": "2026-12-02", "pkg67-russia-strikes-ukraine-german-embassy": "2026-12-03", "pkg68-riyadh-houthi-missile-debris": "2026-12-03", "pkg69-nvidia-lawyer-contradicts-huang": "2026-12-03", "pkg70-gaza-storm-kills-child-floods-tents": "2026-12-03", "pkg71-uae-quits-us-led-sudan-quad": "2026-12-03", "pkg72-chi-mcbride-dies-at-65": "2026-12-03",
-    "pkg73-nepal-declares-3915-missing-dead": "2026-12-03"}
+    "pkg73-nepal-declares-3915-missing-dead": "2026-12-03",
+    "pkg75-trump-denies-hegseth-replacement": "2026-12-03"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -830,7 +845,8 @@ ART_TAGS = {"pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Pre
     "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens",
     "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding",
     "pkg58-davis-cup": "Italy Win Fourth Straight Davis Cup, Beating Spain in Bologna",
-    "pkg59-tpnw-nuclear-ban": "Nuclear Ban Treaty Holds First Review Conference at the UN"}
+    "pkg59-tpnw-nuclear-ban": "Nuclear Ban Treaty Holds First Review Conference at the UN",
+    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "Iran Says More Tankers Hit Sea Mines in Hormuz as US Blockade Goes On"}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
