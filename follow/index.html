@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trend Radar AI | Follow — world trends in short videos</title>
+<meta name="description" content="Follow Trend Radar AI on YouTube and X: what the world is talking about, AI first, as clear videos and Shorts. Free.">
+<link rel="canonical" href="https://bishoynabilanis.github.io/trendradar/follow/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Trend Radar AI: latest stories" href="https://bishoynabilanis.github.io/trendradar/feed.xml">
+<meta property="og:title" content="Trend Radar AI | Follow">
+<meta property="og:description" content="World trends, AI first, in short videos. Follow free on YouTube and X.">
+<meta property="og:url" content="https://bishoynabilanis.github.io/trendradar/follow/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/wuAyKeyKci4/hqdefault.jpg">
+<style>
+:root{--bg:#050b1a;--card:#0e1a33;--c:#22d3ee;--g:#a3e635;--m:#8fa3c7;--t:#eaf2ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.65}
+a{color:inherit}
+.w{max-width:860px;margin:auto;padding:0 20px}
+header{position:relative;overflow:hidden;text-align:center;padding:72px 0 56px;background:radial-gradient(circle at 50% 120%,#0e7490 0,transparent 60%),#050b1a}
+.radar{position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;opacity:.55;background:repeating-radial-gradient(circle,transparent 0 58px,rgba(34,211,238,.25) 59px 60px)}
+.radar:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(163,230,53,.38),transparent 25%);animation:sw 5s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+header .w{position:relative;z-index:1}
+.badge{display:inline-block;border:1px solid var(--c);color:var(--c);padding:4px 16px;border-radius:99px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0 0 10px;line-height:1.15;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--c),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:#c5d3ee;max-width:560px;margin:0 auto 26px}
+.cta{display:inline-block;padding:15px 34px;border-radius:99px;font-weight:800;text-decoration:none;font-size:1.1rem;background:#e01b1b;color:#fff;box-shadow:0 8px 24px rgba(224,27,27,.35);transition:.2s;min-height:44px}
+.cta:hover{transform:translateY(-3px)}
+section{padding:40px 0 8px}
+h2{font-size:1.7rem;margin:0 0 6px}
+h2:after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin-top:8px;background:linear-gradient(90deg,var(--c),var(--g))}
+.sub{color:var(--m);margin:10px 0 24px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.v{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;border:1px solid #1b2b4d;transition:.2s;display:block}
+.v:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 30px rgba(34,211,238,.18)}
+.v .t{position:relative;aspect-ratio:16/9;background:#000 center/cover}
+.v .t:after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,45,45,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6l10 6-10 6z'/%3E%3C/svg%3E") center/60% no-repeat}
+.v h3{font-size:.95rem;margin:0;padding:12px 14px 2px;line-height:1.4}
+.v p{margin:0;padding:0 14px 14px;color:var(--g);font-size:.8rem;font-weight:700}
+.f{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.f a{display:inline-flex;align-items:center;gap:9px;border:1px solid #1b2b4d;background:var(--card);text-decoration:none;font-weight:800;padding:12px 22px;border-radius:99px;min-height:44px;transition:.2s}
+.f a:hover{border-color:var(--c);transform:translateY(-2px)}
+.f svg{width:20px;height:20px;fill:currentColor}
+.site{display:block;text-align:center;margin:26px 0 0;color:var(--c);font-weight:800;text-decoration:none;border:1px dashed rgba(34,211,238,.5);border-radius:14px;padding:14px}
+footer{text-align:center;color:var(--m);padding:36px 0 30px;font-size:.9rem}
+</style></head><body>
+<header>
+<div class="radar"></div>
+<div class="w">
+<div class="badge">Trend Radar AI</div>
+<h1>World trends, <span>AI first</span></h1>
+<p class="lead">What the world is talking about, tracked and explained as clear videos and Shorts. Free to follow.</p>
+<a class="cta" href="https://www.youtube.com/@TrendRadarAI?sub_confirmation=1">Subscribe on YouTube</a>
+</div>
+</header>
+<main class="w">
+<section>
+<h2>Latest videos</h2>
+<p class="sub">Updates itself with every new upload.</p>
+<div class="g" id="vids"></div>
+</section>
+<section>
+<h2>Follow everywhere</h2>
+<p class="sub">Same radar on every platform, pick yours.</p>
+<div class="f">
+<a href="https://www.youtube.com/@TrendRadarAI"><svg viewBox="0 0 24 24"><path d="M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 4 12 4 12 4s-4.6 0-7.8.2c-.4.1-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S.8 9.4.8 11.3v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.2c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.7c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.3 3.3-6.3 3.3z"/></svg>YouTube</a>
+<a href="https://x.com/TrendRadarAIHQ"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8.1 9.3L24 23.2h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 6-7zm-1.3 19.8h2L6.6 3.3H4.4l13.2 17.7z"/></svg>X</a>
+<a href="https://bishoynabilanis.github.io/trendradar/feed.xml"><svg viewBox="0 0 24 24"><path d="M4 4.4v2.9c7.7 0 13.7 6 13.7 13.7h2.9C20.6 12 12 4.4 4 4.4zm0 5.8v2.9c4.3 0 7.9 3.5 7.9 7.9h2.9c0-6-4.8-10.8-10.8-10.8zM6.2 16.6a2.2 2.2 0 1 0 2.2 2.2 2.2 2.2 0 0 0-2.2-2.2z"/></svg>RSS</a>
+</div>
+<a class="site" href="https://bishoynabilanis.github.io/trendradar/">All stories and topics on the full site</a>
+</section>
+</main>
+<footer><div class="w">Trend Radar AI — world trends, AI first. Free to follow.</div></footer>
+<script>
+var FALLBACK = [{"t": "Taiex Falls Up to 5% on Nvidia Review #Shorts", "u": "https://www.youtube.com/shorts/wuAyKeyKci4", "d": "2026-12-07"}, {"t": "LG Battery Plants Halt After Cyberattack #Shorts", "u": "https://www.youtube.com/shorts/Dc1t0CGUsSo", "d": "2026-12-07"}, {"t": "NSA Eyes Curbs on AI Code-Breaking Research #Shorts", "u": "https://www.youtube.com/shorts/kqayYLoFvRY", "d": "2026-12-07"}, {"t": "Hormuz, OpenAI, Nvidia: The 7 Stories That Moved This Week", "u": "https://www.youtube.com/watch?v=gxXciCCJl0g", "d": "2026-12-05"}, {"t": "TSMC Says Arizona Investment Is Still $265B, Not $365B #Shorts", "u": "https://www.youtube.com/shorts/2XlBHLpc7t4", "d": "2026-12-05"}, {"t": "YouTube Cuts AI-Generated Music From Subscription Payouts #Shorts", "u": "https://www.youtube.com/shorts/JZnn7DIwfro", "d": "2026-12-05"}];
+function vid(u){var p=["/shorts/","/watch?v=","youtu.be/"];for(var i=0;i<p.length;i++){if(u.indexOf(p[i])>-1)return u.split(p[i])[1].split("&")[0].split("?")[0]}return ""}
+function render(items){
+  var g=document.getElementById("vids");g.innerHTML="";
+  items.forEach(function(it){
+    var a=document.createElement("a");a.className="v";a.href=it.u;a.rel="noopener";
+    var t=document.createElement("div");t.className="t";t.style.backgroundImage="url('https://i.ytimg.com/vi/"+vid(it.u)+"/hqdefault.jpg')";
+    var h=document.createElement("h3");h.textContent=it.t;
+    var p=document.createElement("p");p.textContent=it.d||"";
+    a.appendChild(t);a.appendChild(h);a.appendChild(p);g.appendChild(a);
+  });
+}
+render(FALLBACK);
+fetch("../videos.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  var items=(d||[]).slice(0,6).map(function(i){return {t:i.title,u:i.url,d:(i.ts||"").slice(0,10)}}).filter(function(i){return i.u});
+  if(items.length)render(items);
+}).catch(function(){});
+</script>
+</body></html>
