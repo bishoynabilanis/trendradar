@@ -183,6 +183,54 @@ def fit_words(d):
     w = d.rsplit(' ', 1)[0].rstrip(' ,:;-|')
     return (w + ' ...') if len(w) > 40 else d
 
+AI_FILTER = '''<div id="story-search" class="story-search" role="search" aria-label="AI stories" hidden>
+<label for="story-query">Search stories on this page</label>
+<input id="story-query" type="search" aria-controls="story-lists" autocomplete="off">
+<p role="status" aria-atomic="true"></p>
+</div>'''
+AI_FILTER_CSS = '''#main-content{scroll-margin-top:84px}.story-search{padding:16px 0 0}.story-search label{display:block;font-weight:700;margin-bottom:6px}
+.story-search input{scroll-margin-top:84px;box-sizing:border-box;width:100%;max-width:30rem;padding:10px 12px;font:inherit;background:#fff;color:#050b1a;border:2px solid #94a3b8;border-radius:8px}
+.story-search input:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}.story-search p{margin:10px 0 0}
+#story-search[hidden],#story-lists [hidden]{display:none!important}'''
+AI_FILTER_SCRIPT = '''<script>
+(() => {
+  const search = document.querySelector('#story-search');
+  const input = search.querySelector('input');
+  const status = search.querySelector('[role="status"]');
+  const lists = document.querySelector('#story-lists');
+  const trending = lists.querySelector('.tr').closest('section');
+  const videos = lists.querySelector('.g').closest('section');
+  const rows = [...lists.querySelectorAll('.tr a, .g a.v')].map(link => ({
+    url: link.href,
+    title: link.querySelector('span, h3').textContent.toLowerCase(),
+    node: link.closest('li') || link,
+    section: link.closest('section')
+  }));
+  const update = () => {
+    const query = input.value.trim().toLowerCase();
+    const matches = new Set();
+    let hasTrending = false;
+    let hasVideos = false;
+    for (const row of rows) {
+      const match = row.title.includes(query);
+      row.node.hidden = !match;
+      if (!match) continue;
+      matches.add(row.url);
+      if (row.section === trending) hasTrending = true;
+      if (row.section === videos) hasVideos = true;
+    }
+    trending.hidden = !!query && !hasTrending;
+    videos.hidden = !!query && !hasVideos;
+    const n = matches.size;
+    const text = n ? `${n} ${n === 1 ? 'story' : 'stories'}${query ? ' found' : ' on this page'}.` : 'No stories found.';
+    if (status.textContent !== text) status.textContent = text;
+  };
+  input.addEventListener('input', update);
+  search.hidden = false;
+  update();
+})();
+</script>'''
+
 def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html="", desc_cap=158):
     title, desc = fit_title(title), fit_desc(desc, desc_cap)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
@@ -196,6 +244,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
         ".skip-link:focus{position:fixed;inset:12px auto auto 12px;z-index:1000;"
         "padding:12px 16px;background:#fff;color:#050b1a;outline:3px solid #2563eb;outline-offset:3px}"
     ) if skip_link else ""
+    ai_filter = active == "ai"
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -210,7 +259,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="{BASE}og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}{skip_css}</style></head><body>{skip_link}
+<style>{CSS}{skip_css}{AI_FILTER_CSS if ai_filter else ""}</style></head><body>{skip_link}
 <header{' class="hero"' if hero else ''}><div class="radar"></div><div class="w">
 <div class="badge">AI first. World trends.</div>
 <h1>{h1}</h1>
@@ -219,17 +268,17 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 </div></header>
 <nav>{nav(active, slugs)}</nav>
 <main{main_attrs}><div class="w">
-{trending_block(vs)}
+{AI_FILTER + '<div id="story-lists">' if ai_filter else ""}{trending_block(vs)}
 <section><h2>{"Latest videos" if hero else "Videos"}</h2><p class="sub">Tap a card to watch on YouTube.</p>
 <div class="g">
 {"".join(card(v) for v in vs)}
-</div></section>
+</div></section>{"</div>" if ai_filter else ""}
 {extra_html}
 <section><div class="cta"><h2>Never miss a trend</h2><p>New videos every day.</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a></div></section>
 </div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
-</body></html>'''
+{AI_FILTER_SCRIPT if ai_filter else ""}</body></html>'''
 
 # ---- per-video article pages: built only from each video's cleared script and sources ----
 X_URL = "https://x.com/TrendRadarAIHQ"
