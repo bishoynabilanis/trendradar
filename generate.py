@@ -107,6 +107,11 @@ def short(t, n):
     cut = t[:n].rsplit(" ", 1)[0]
     return cut.rstrip(" ,:;-|") + "..."
 
+def hub_title(slug, label, vs):
+    if slug == "ai":
+        return "AI News and Analysis | Trend Radar AI"
+    return trend_title(label, vs)
+
 def trend_title(label, vs):
     pre = {"AI": "AI news today", "Tech": "Tech news today", "Business and Markets": "Market and business news today",
            "World News": "World news today", "Middle East": "Middle East news today", "Weekly Roundup": "Weekly AI and tech roundup",
@@ -172,6 +177,14 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
+    skip_link = '<a class="skip-link" href="#main-content">Skip to main content</a>' if active == "ai" else ""
+    main_attrs = ' id="main-content" tabindex="-1"' if skip_link else ""
+    skip_css = (
+        ".skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;"
+        "overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
+        ".skip-link:focus{position:fixed;inset:12px auto auto 12px;z-index:1000;"
+        "padding:12px 16px;background:#fff;color:#050b1a;outline:3px solid #2563eb;outline-offset:3px}"
+    ) if skip_link else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -186,7 +199,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="{BASE}og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}</style></head><body>
+<style>{CSS}{skip_css}</style></head><body>{skip_link}
 <header{' class="hero"' if hero else ''}><div class="radar"></div><div class="w">
 <div class="badge">AI first. World trends.</div>
 <h1>{h1}</h1>
@@ -194,7 +207,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe on YouTube</a><a class="btn gh" href="{vs[0]["url"] if vs else CH}">Watch the latest on YouTube</a>
 </div></header>
 <nav>{nav(active, slugs)}</nav>
-<main><div class="w">
+<main{main_attrs}><div class="w">
 {trending_block(vs)}
 <section><h2>{"Latest videos" if hero else "Videos"}</h2><p class="sub">Tap a card to watch on YouTube.</p>
 <div class="g">
@@ -1123,7 +1136,7 @@ def main():
             continue
         os.makedirs(d, exist_ok=True)
         u = f"{BASE}{slug}/"
-        p = page(u, trend_title(label, by[slug]), trend_desc(desc, by[slug]), f"{label} <span>on Trend Radar</span>", desc, by[slug], live, slug,
+        p = page(u, hub_title(slug, label, by[slug]), trend_desc(desc, by[slug]), f"{label} <span>on Trend Radar</span>", desc, by[slug], live, slug,
                  extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u}])
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, by[slug][0]["date"]))

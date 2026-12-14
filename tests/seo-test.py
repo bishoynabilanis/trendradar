@@ -32,6 +32,10 @@ check("topics_of: Trump story is still also world", "world" in tp("Trump announc
 check("topics_of: currency story is economy", "economy" in tp("Iran's currency hits new low against the dollar"))
 check("topics_of: AI story is neither US politics nor economy", "us-politics" not in tp("OpenAI countersues Apple") and "economy" not in tp("OpenAI countersues Apple"))
 check("hub title: US Politics uses the news prefix", g.trend_title("US Politics", [{"title": "Trump announces new tariffs on steel imports"}]).startswith("US politics news today:"))
+check("AI hub title is stable across lead stories", g.hub_title("ai", "AI", [{"title": "Story one"}]) == "AI News and Analysis | Trend Radar AI" and g.hub_title("ai", "AI", [{"title": "Totally different story"}]) == "AI News and Analysis | Trend Radar AI")
+check("Tech hub title stays story-led", g.hub_title("tech", "Tech", [{"title": "Chip launch"}]).startswith("Tech news today:"))
+check("Business hub title stays story-led", g.hub_title("business", "Business and Markets", [{"title": "Stocks rally"}]).startswith("Market and business news today:"))
+check("Weekly hub title stays story-led", g.hub_title("weekly-roundup", "Weekly Roundup", [{"title": "Week recap"}]).startswith("Weekly AI and tech roundup"))
 check("hub title: Economy uses the news prefix", g.trend_title("Economy", [{"title": "Iran's currency hits new low"}]).startswith("Economy news today:"))
 suf = " | Trend Radar AI"
 t = g.fit_title("Magnitude 7.4 Quake Off Alaska: Tsunami Warning, No Tsunami" + suf)
