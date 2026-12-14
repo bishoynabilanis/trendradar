@@ -107,9 +107,20 @@ def short(t, n):
     cut = t[:n].rsplit(" ", 1)[0]
     return cut.rstrip(" ,:;-|") + "..."
 
+STABLE_HUB_TITLES = {
+    "ai": "AI News and Analysis | Trend Radar AI",
+    "tech": "Tech News and Analysis | Trend Radar AI",
+    "business": "Business and Markets News | Trend Radar AI",
+    "economy": "Economy News and Analysis | Trend Radar AI",
+    "world": "World News and Analysis | Trend Radar AI",
+    "middle-east": "Middle East News and Analysis | Trend Radar AI",
+    "us-politics": "US Politics News and Analysis | Trend Radar AI",
+    "weekly-roundup": "Weekly AI and Tech Roundup | Trend Radar AI",
+}
+
 def hub_title(slug, label, vs):
-    if slug == "ai":
-        return "AI News and Analysis | Trend Radar AI"
+    if slug in STABLE_HUB_TITLES:
+        return STABLE_HUB_TITLES[slug]
     return trend_title(label, vs)
 
 def trend_title(label, vs):
