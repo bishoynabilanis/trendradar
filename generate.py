@@ -155,8 +155,9 @@ def jsonld(vs, extra):
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
 def nav(active, slugs):
+    current_page = 'aria-current="page"'
     items = [("", "Home")] + [(s, l) for s, l, *_ in TOPICS if s in slugs]
-    return "".join(f'<a href="{BASE}{s + "/" if s else ""}"{" class=on" if s == active else ""}>{l}</a>' for s, l in items)
+    return "".join(f'<a href="{BASE}{s + "/" if s else ""}"{" class=on " + current_page if s == active else ""}>{l}</a>' for s, l in items)
 
 def h1_plain(h): return re.sub(r'<[^>]+>', '', h)
 
