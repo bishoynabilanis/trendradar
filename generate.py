@@ -246,6 +246,15 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
         "padding:12px 16px;background:#fff;color:#050b1a;outline:3px solid #2563eb;outline-offset:3px}"
     ) if skip_link else ""
     filter_label = {"ai": "AI stories", "world": "World News stories"}.get(active)
+    feed_link = (
+        f'<p class="video-feed"><a href="{BASE}feed.xml" type="application/atom+xml">'
+        'Follow videos in a feed reader (Atom)</a></p>' if url == BASE else ""
+    )
+    feed_css = (
+        '.video-feed{margin:12px 0 0}.video-feed a{display:inline-block;color:#fff;'
+        'padding:3px 0;text-underline-offset:3px}.video-feed a:focus-visible{'
+        'outline:2px solid #fff;outline-offset:4px}' if feed_link else ""
+    )
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -260,7 +269,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="{BASE}og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}{skip_css}{STORY_FILTER_CSS if filter_label else ""}</style></head><body>{skip_link}
+<style>{CSS}{skip_css}{STORY_FILTER_CSS if filter_label else ""}{feed_css}</style></head><body>{skip_link}
 <header{' class="hero"' if hero else ''}><div class="radar"></div><div class="w">
 <div class="badge">AI first. World trends.</div>
 <h1>{h1}</h1>
@@ -275,7 +284,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 {"".join(card(v) for v in vs)}
 </div></section>{"</div>" if filter_label else ""}
 {extra_html}
-<section><div class="cta"><h2>Never miss a trend</h2><p>New videos every day.</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a></div></section>
+<section><div class="cta"><h2>Never miss a trend</h2><p>{"Follow new videos as they are published." if feed_link else "New videos every day."}</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a>{feed_link}</div></section>
 </div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
