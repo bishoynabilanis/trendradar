@@ -963,7 +963,7 @@ def long_date(d):
 
 VIDEO_UPLOAD = {}  # video id -> upload time from the channel feed
 
-def build_article(a):
+def build_article(a, live_topics):
     PUB, MOD, UP = art_published(a), art_modified(a), VIDEO_UPLOAD.get(a["yt"])
     u = f"{BASE}articles/{a['slug']}/"
     yt = f"https://www.youtube.com/shorts/{a['yt']}"
@@ -971,6 +971,11 @@ def build_article(a):
     title = fit_title(ART_TAGS.get(a["slug"], t) + " | Trend Radar AI")
     desc = art_desc(a)
     tp_slug, tp_label = a["topic"]
+    topic_url = f"{BASE}{tp_slug}/" if tp_slug in live_topics else None
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
+    if topic_url:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": tp_label, "item": topic_url})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": t, "item": u})
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
          **({"datePublished": PUB} if PUB else {}), **({"dateModified": MOD} if MOD else {}), "inLanguage": "en",
@@ -980,12 +985,10 @@ def build_article(a):
          "citation": [s[1] for s in a["sources"]]},
         {"@type": "VideoObject", "name": t, "description": desc, "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", **({"uploadDate": UP} if UP else {})},
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE},
-            {"@type": "ListItem", "position": 2, "name": tp_label, "item": f"{BASE}{tp_slug}/"},
-            {"@type": "ListItem", "position": 3, "name": t, "item": u}]}]}
+        {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     E = html.escape
+    topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
     others = "".join(f'<a href="{BASE}articles/{b["slug"]}/">{E(b["title"])}</a>' for b in ARTICLES if b is not a) + "".join(f'<a href="{BASE}articles/{d}/">{E(tt)}</a>' for d, tt in extra_articles())
@@ -1001,7 +1004,7 @@ def build_article(a):
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{ldj}</script>
 <style>{ART_CSS}</style></head><body>
-<main><p><a href="{BASE}">Trend Radar AI</a> / <a href="{BASE}{tp_slug}/">{E(tp_label)}</a></p>
+<main><p><a href="{BASE}">Trend Radar AI</a> / {topic_html}</p>
 <article><h1>{E(t)}</h1>
 {f'<p><time datetime="{PUB}">{long_date(PUB)}</time></p>' if PUB else ""}
 <p class="note">{AI_NOTE}</p>
@@ -1099,11 +1102,11 @@ def og_cards():
             draw(slug, html.unescape(mt.group(1)) if mt else tt, mb.group(1) if mb else '', (md.group(1)[:10] if md else art_lastmod(slug) or ''))
 
 
-def build_articles():
+def build_articles(live_topics):
     for a in ARTICLES:
         d = os.path.join(ROOT, "articles", a["slug"])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a))
+        open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a, live_topics))
 
 def article_list_html():
     og_cards()
@@ -1174,7 +1177,7 @@ def main():
     live = [s for s, *_ in TOPICS if by[s]]
 
     VIDEO_UPLOAD.update({v["id"]: v["ts"] for v in vids if v.get("ts")})
-    build_articles()
+    build_articles(live)
     org = [{"@type": "Organization", "name": "Trend Radar AI", "url": BASE, "sameAs": [CH]}]
     # topic hub cards for home
     hub = '<section id="topics"><h2>Browse by topic</h2><p class="sub">Pick what you care about.</p><div class="steps">' + "".join(
