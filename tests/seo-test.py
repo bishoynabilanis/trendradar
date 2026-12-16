@@ -53,7 +53,7 @@ check("every article title tag is whole (title tag text 70 chars or less)", all(
 # dates: video upload, article published and article edited are three different things
 a = g.ARTICLES[-1]
 g.ART_PUBLISHED[a["slug"]] = "2026-11-30"; g.ART_MODIFIED[a["slug"]] = "2026-12-02"; g.VIDEO_UPLOAD[a["yt"]] = "2026-11-29T20:15:00+00:00"
-h = g.build_article(a)
+h = g.build_article(a, {a["topic"][0]})
 ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1).replace("<\\/", "</"))["@graph"]
 na = [x for x in ld if x["@type"] == "NewsArticle"][0]; vo = [x for x in ld if x["@type"] == "VideoObject"][0]
 check("datePublished is the article's publish date", na.get("datePublished") == "2026-11-30")
@@ -62,7 +62,7 @@ check("VideoObject.uploadDate is the video upload time", vo.get("uploadDate") ==
 check("visible date is the publish date", '<time datetime="2026-11-30">November 30, 2026</time>' in h)
 check("sitemap lastmod follows the article edit date", g.art_lastmod(a["slug"]) == "2026-12-02")
 del g.ART_PUBLISHED[a["slug"]]; del g.ART_MODIFIED[a["slug"]]; del g.VIDEO_UPLOAD[a["yt"]]
-h = g.build_article(a)
+h = g.build_article(a, {a["topic"][0]})
 ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1).replace("<\\/", "</"))["@graph"]
 na = [x for x in ld if x["@type"] == "NewsArticle"][0]; vo = [x for x in ld if x["@type"] == "VideoObject"][0]
 check("unknown dates are left out, not made up", "datePublished" not in na and "dateModified" not in na and "uploadDate" not in vo and "<time" not in h)
@@ -71,7 +71,17 @@ check("hand-made page has no sitemap lastmod", g.art_lastmod("elevenlabs-33b-val
 # landmarks, favicon and badge contrast
 import os as _os, re as _re
 _pg = g.page("https://x/", "T", "d", "H", "l", [], [], "")
-_art = g.build_article(g.ARTICLES[-1])
+_art = g.build_article(g.ARTICLES[-1], set())
+# The article follows the set of hubs emitted by the same build.
+science = next(a for a in g.ARTICLES if a["slug"] == "pkg57-shenzhou-23-return")
+science_html = g.build_article(science, {"tech", "world"})
+def breadcrumbs(h):
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
+    return next(x["itemListElement"] for x in ld["@graph"] if x["@type"] == "BreadcrumbList")
+check("Science label remains plain and the visible home link remains", f'<a href="{g.BASE}">Trend Radar AI</a> / <span>Science</span>' in science_html)
+check("Science breadcrumb goes from home directly to article", [(x["position"], x["item"]) for x in breadcrumbs(science_html)] == [(1, g.BASE), (2, f"{g.BASE}articles/{science['slug']}/")])
+check("a live topic keeps its visible and structured links", f'<a href="{g.BASE}world/">World News</a>' in h and breadcrumbs(h)[1]["item"] == f"{g.BASE}world/")
+check("a configured but empty topic is not linked", f'{g.BASE}world/' not in _art and '<span>World News</span>' in _art and len(breadcrumbs(_art)) == 2)
 check("page template has a main landmark", "<main>" in _pg and "</main>" in _pg)
 check("page template declares a favicon", 'rel="icon"' in _pg)
 check("article template has a main landmark and favicon", "<main>" in _art and 'rel="icon"' in _art)
