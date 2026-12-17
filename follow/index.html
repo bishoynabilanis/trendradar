@@ -57,9 +57,15 @@ footer{text-align:center;color:var(--m);padding:36px 0 30px;font-size:.9rem}
 </header>
 <main class="w">
 <section>
-<h2>Latest videos</h2>
-<p class="sub">Updates itself with every new upload.</p>
-<div class="g" id="vids"></div>
+<h2>Videos from the channel</h2>
+<p class="sub">Tap a card to watch on YouTube.</p>
+<div class="g" id="vids">
+<!-- follow-videos:start -->
+<a class="v" href="https://www.youtube.com/shorts/xHiZwh2L3Kc" rel="noopener"><div class="t" style="background-image:url(https://i.ytimg.com/vi/xHiZwh2L3Kc/hqdefault.jpg)"></div><h3>Senate Passes Stopgap to Avert Shutdown</h3><p>2026-12-12</p></a>
+<a class="v" href="https://www.youtube.com/shorts/211kg8knXbM" rel="noopener"><div class="t" style="background-image:url(https://i.ytimg.com/vi/211kg8knXbM/hqdefault.jpg)"></div><h3>Auto Parts Workers: Hyundai Plans Training</h3><p>2026-12-11</p></a>
+<a class="v" href="https://www.youtube.com/shorts/VfEYCWt7V3g" rel="noopener"><div class="t" style="background-image:url(https://i.ytimg.com/vi/VfEYCWt7V3g/hqdefault.jpg)"></div><h3>Don McLean, American Pie Singer, Dies at 81</h3><p>2026-12-11</p></a>
+<!-- follow-videos:end -->
+</div>
 </section>
 <section>
 <h2>Follow everywhere</h2>
@@ -74,22 +80,25 @@ footer{text-align:center;color:var(--m);padding:36px 0 30px;font-size:.9rem}
 </main>
 <footer><div class="w">Trend Radar AI — world trends, AI first. Free to follow.</div></footer>
 <script>
-var FALLBACK = [{"t": "Taiex Falls Up to 5% on Nvidia Review #Shorts", "u": "https://www.youtube.com/shorts/wuAyKeyKci4", "d": "2026-12-07"}, {"t": "LG Battery Plants Halt After Cyberattack #Shorts", "u": "https://www.youtube.com/shorts/Dc1t0CGUsSo", "d": "2026-12-07"}, {"t": "NSA Eyes Curbs on AI Code-Breaking Research #Shorts", "u": "https://www.youtube.com/shorts/kqayYLoFvRY", "d": "2026-12-07"}, {"t": "Hormuz, OpenAI, Nvidia: The 7 Stories That Moved This Week", "u": "https://www.youtube.com/watch?v=gxXciCCJl0g", "d": "2026-12-05"}, {"t": "TSMC Says Arizona Investment Is Still $265B, Not $365B #Shorts", "u": "https://www.youtube.com/shorts/2XlBHLpc7t4", "d": "2026-12-05"}, {"t": "YouTube Cuts AI-Generated Music From Subscription Payouts #Shorts", "u": "https://www.youtube.com/shorts/JZnn7DIwfro", "d": "2026-12-05"}];
-function vid(u){var p=["/shorts/","/watch?v=","youtu.be/"];for(var i=0;i<p.length;i++){if(u.indexOf(p[i])>-1)return u.split(p[i])[1].split("&")[0].split("?")[0]}return ""}
-function render(items){
-  var g=document.getElementById("vids");g.innerHTML="";
-  items.forEach(function(it){
-    var a=document.createElement("a");a.className="v";a.href=it.u;a.rel="noopener";
-    var t=document.createElement("div");t.className="t";t.style.backgroundImage="url('https://i.ytimg.com/vi/"+vid(it.u)+"/hqdefault.jpg')";
-    var h=document.createElement("h3");h.textContent=it.t;
-    var p=document.createElement("p");p.textContent=it.d||"";
-    a.appendChild(t);a.appendChild(h);a.appendChild(p);g.appendChild(a);
-  });
+function card(it){
+  if(!it || typeof it.title!=="string" || !it.title.trim() || typeof it.url!=="string") return null;
+  var match=/^https:\/\/www\.youtube\.com\/(?:shorts\/|watch\?v=)([A-Za-z0-9_-]{11})$/.exec(it.url);
+  if(!match || match[0]!==it.url) return null;
+  var a=document.createElement("a");a.className="v";a.href=it.url;a.rel="noopener";
+  var t=document.createElement("div");t.className="t";t.style.backgroundImage="url('https://i.ytimg.com/vi/"+match[1]+"/hqdefault.jpg')";
+  var h=document.createElement("h3");h.textContent=it.title;
+  var p=document.createElement("p");var stamp=typeof it.ts==="string"?it.ts:it.date;
+  p.textContent=typeof stamp==="string"?stamp.slice(0,10):"";
+  a.appendChild(t);a.appendChild(h);a.appendChild(p);return a;
 }
-render(FALLBACK);
-fetch("../videos.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-  var items=(d||[]).slice(0,6).map(function(i){return {t:i.title,u:i.url,d:(i.ts||"").slice(0,10)}}).filter(function(i){return i.u});
-  if(items.length)render(items);
+fetch("../videos.json",{cache:"no-store"}).then(function(r){
+  if(!r.ok) return null;
+  return r.json();
+}).then(function(d){
+  if(!Array.isArray(d) || !d.length) return;
+  var cards=d.slice(0,6).map(card);
+  if(cards.some(function(a){return !a;}) || new Set(cards.map(function(a){return a.href;})).size!==cards.length) return;
+  document.getElementById("vids").replaceChildren(...cards);
 }).catch(function(){});
 </script>
 </body></html>
