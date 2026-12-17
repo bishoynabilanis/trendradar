@@ -293,7 +293,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <section><div class="cta"><h2>Never miss a trend</h2><p>{"Follow new videos as they are published." if feed_link else "New videos every day."}</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a>{feed_link}</div></section>
 </div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
-<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
 {STORY_FILTER_SCRIPT if filter_label else ""}</body></html>'''
 
 # ---- per-video article pages: built only from each video's cleared script and sources ----
@@ -1035,7 +1035,7 @@ def build_article(a, live_topics):
 <h2>More from Trend Radar AI</h2>
 <div class="more">{others}</div>
 </article></main>
-<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
 
 def art_lastmod(slug):
@@ -1260,6 +1260,8 @@ def main():
             ap = os.path.join(adir, a, "index.html")
             if os.path.isfile(ap):
                 urls.append((f"{BASE}articles/{a}/", art_lastmod(a)))
+    if os.path.isfile(os.path.join(ROOT, "follow", "index.html")):
+        urls.append((f"{BASE}follow/", None))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
