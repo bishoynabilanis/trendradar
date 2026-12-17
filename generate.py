@@ -234,6 +234,7 @@ STORY_FILTER_SCRIPT = '''<script>
 
 def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html="", desc_cap=158):
     title, desc = fit_title(title), fit_desc(desc, desc_cap)
+    og_image = "tech-section.png" if active == "tech" else "index.png"
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
@@ -267,7 +268,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#050b1a">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
-<meta property="og:image" content="{BASE}og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{BASE}og/{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}{skip_css}{STORY_FILTER_CSS if filter_label else ""}{feed_css}</style></head><body>{skip_link}
 <header{' class="hero"' if hero else ''}><div class="radar"></div><div class="w">
