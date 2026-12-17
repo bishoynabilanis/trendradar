@@ -135,8 +135,10 @@ def trend_desc(base, vs):
     d = f"{base} Latest: {heads}." if heads else base
     return d if len(d) <= 300 else d[:297].rsplit(" ", 1)[0] + "..."
 
+TRENDING_LIMIT = 5
+
 def trending_block(vs):
-    items = "".join(f'<li><a href="{html.escape(v["url"])}"><span>{html.escape(clean(v["title"]))}</span><em>Watch on YouTube</em></a></li>' for v in vs[:5])
+    items = "".join(f'<li><a href="{html.escape(v["url"])}"><span>{html.escape(clean(v["title"]))}</span><em>Watch on YouTube</em></a></li>' for v in vs[:TRENDING_LIMIT])
     return f'<section><h2>Trending now</h2><p class="sub">The newest stories we covered, newest first.</p><ol class="tr">{items}</ol></section>'
 
 def card(v):
@@ -247,6 +249,8 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
         "padding:12px 16px;background:#fff;color:#050b1a;outline:3px solid #2563eb;outline-offset:3px}"
     ) if skip_link else ""
     filter_label = {"ai": "AI stories", "world": "World News stories"}.get(active)
+    # Both lists use the same ordered source; only Trending now is capped.
+    show_trending = active != "weekly-roundup" or len(vs) > TRENDING_LIMIT
     feed_link = (
         f'<p class="video-feed"><a href="{BASE}feed.xml" type="application/atom+xml">'
         'Follow videos in a feed reader (Atom)</a></p>' if url == BASE else ""
@@ -279,7 +283,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 </div></header>
 <nav>{nav(active, slugs)}</nav>
 <main{main_attrs}><div class="w">
-{STORY_FILTER.format(filter_label=filter_label) + '<div id="story-lists">' if filter_label else ""}{trending_block(vs)}
+{STORY_FILTER.format(filter_label=filter_label) + '<div id="story-lists">' if filter_label else ""}{trending_block(vs) if show_trending else ""}
 <section><h2>{"Latest videos" if hero else "Videos"}</h2><p class="sub">Tap a card to watch on YouTube.</p>
 <div class="g">
 {"".join(card(v) for v in vs)}
