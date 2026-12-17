@@ -4,6 +4,7 @@ Keeps every video it has ever seen in videos.json, then writes the home page,
 topic pages, sitemap.xml and robots.txt."""
 import html, json, os, re, sys, urllib.request
 from datetime import date
+from xml.etree import ElementTree
 
 CHANNEL_ID = "UC9d29f-6iINvwI5yzrlgnnQ"
 CH = "https://www.youtube.com/@TrendRadarAI"
@@ -1167,6 +1168,40 @@ def mark_truncated_descs(store):
             v["desc"] = d[:196].rsplit(" ", 1)[0].rstrip(" ,:;-|") + " ..."; n += 1
     return n
 
+def refresh_follow_fallback(atom, path):
+    """Keep the Follow page usable before or without its existing JSON request."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    cards = []
+    seen = set()
+    for entry in ElementTree.fromstring(atom).findall("a:entry", ns):
+        title = (entry.findtext("a:title", "", ns) or "").strip()
+        link = entry.find('a:link[@rel="alternate"]', ns)
+        url = link.get("href", "") if link is not None else ""
+        match = re.fullmatch(r"https://www\.youtube\.com/(?:shorts/|watch\?v=)([A-Za-z0-9_-]{11})", url)
+        if not title or not match or match[1] in seen:
+            continue
+        vid = match[1]
+        seen.add(vid)
+        published = (entry.findtext("a:updated", "", ns) or "")[:10]
+        cards.append(f'<a class="v" href="{html.escape(url)}" rel="noopener">'
+                     f'<div class="t" style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"></div>'
+                     f'<h3>{html.escape(title)}</h3><p>{html.escape(published)}</p></a>')
+        if len(cards) == 3:
+            break
+    if len(cards) != 3:
+        return
+    start, end = "<!-- follow-videos:start -->", "<!-- follow-videos:end -->"
+    with open(path, encoding="utf8") as file:
+        page = file.read()
+    before, found, rest = page.partition(start)
+    _, closed, after = rest.partition(end)
+    if not (found and closed):
+        raise ValueError("Follow video markers missing")
+    updated = before + start + "\n" + "\n".join(cards) + "\n" + end + after
+    if updated != page:
+        with open(path, "w", encoding="utf8") as file:
+            file.write(updated)
+
 def main():
     store = {v["id"]: v for v in load_store()}
     try:
@@ -1234,6 +1269,7 @@ def main():
         f'<subtitle>AI first, world trends. Short videos from Trend Radar AI.</subtitle><link rel="self" href="{BASE}feed.xml"/><link rel="alternate" href="{BASE}"/>'
         f'<id>{BASE}</id><updated>{vids[0]["date"]}T00:00:00Z</updated><author><name>Trend Radar AI</name></author>' + ents + "</feed>\n")
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf8").write(atom)
+    refresh_follow_fallback(atom, os.path.join(ROOT, "follow", "index.html"))
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     print("videos:", len(vids), {s: len(by[s]) for s in by})
 
