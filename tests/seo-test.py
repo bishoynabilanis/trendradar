@@ -100,4 +100,21 @@ for _m in _re.finditer(r"\{([^{}]*)\}", _css):
     if _bg and "color:#fff" in _m.group(1): _pairs.append(_bg.group(1))
 check("every white-on-colour badge is 4.5:1 or better", len(_pairs) >= 3 and all(_ratio(p, "#ffffff") >= 4.5 for p in _pairs))
 check("every generated article has a recorded publish date", BAD or all(x["slug"] in g.ART_PUBLISHED or x is a for x in g.ARTICLES))
+def roundup_page(slug, videos):
+    return g.page(f"{g.BASE}{slug}/", "Title", "Description", "Heading", "Lead", videos, [slug], slug)
+
+fixture = [{"id": f"vid{i}", "url": f"https://www.youtube.com/watch?v=vid{i}",
+            "title": f"Video {i}", "date": "2026-12-17", "desc": ""} for i in range(6)]
+for count in (2, 5, 6):
+    videos = fixture[:count]
+    markup = roundup_page("weekly-roundup", videos)
+    check(f"Weekly roundup with {count} videos keeps Trending now only if the lists differ",
+          ("<h2>Trending now</h2>" in markup) == (count > 5))
+    check(f"Weekly roundup with {count} videos keeps ordered cards and original watch/subscribe targets",
+          re.findall(r'<a class="v" href="([^"]+)">', markup) == [v["url"] for v in videos]
+          and f'<a class="btn gh" href="{videos[0]["url"]}">Watch the latest on YouTube</a>' in markup
+          and f'<a class="btn yt" href="{g.CH}?sub_confirmation=1">Subscribe on YouTube</a>' in markup)
+check("Other hub retains Trending now when the lists are identical",
+      "<h2>Trending now</h2>" in roundup_page("world", fixture[:2]))
+
 sys.exit(1 if fails else 0)
