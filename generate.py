@@ -261,6 +261,15 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
         'padding:3px 0;text-underline-offset:3px}.video-feed a:focus-visible{'
         'outline:2px solid #fff;outline-offset:4px}' if feed_link else ""
     )
+    share_html = ""
+    if url != BASE:
+        import urllib.parse as _up
+        _st = _up.quote(title + ' ' + url, safe='')
+        _su = _up.quote(url, safe='')
+        _sh = _up.quote(title, safe='')
+        share_html = ('<div style="margin:1.4em 0;padding-top:1em;border-top:1px solid #2a3a63;font-size:16px">'
+                      '<b>Share this page:</b> <a href="https://wa.me/?text=' + _st + '" rel="noopener" style="margin:0 12px 0 0">WhatsApp</a>'
+                      '<a href="https://x.com/intent/post?url=' + _su + '&amp;text=' + _sh + '" rel="noopener">X</a></div>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -291,7 +300,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 </div></section>{"</div>" if filter_label else ""}
 {extra_html}
 <section><div class="cta"><h2>Never miss a trend</h2><p>{"Follow new videos as they are published." if feed_link else "New videos every day."}</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a>{feed_link}</div></section>
-</div></main>
+{share_html}</div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
 {STORY_FILTER_SCRIPT if filter_label else ""}</body></html>'''
