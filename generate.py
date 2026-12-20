@@ -1052,6 +1052,35 @@ def art_lastmod(slug):
         if a["slug"] == slug: return art_modified(a) or art_published(a)
     return None  # hand-made page: no recorded date, so no lastmod
 
+def feed_articles():
+    """Every article page on disk as (slug, title, date) for the Atom feed.
+
+    Same source the sitemap and the homepage lists read: the articles/ directory.
+    A page built from ARTICLES takes its title from there and its date from the
+    recorded publish date; a hand-written page takes its <h1> and has no date, so
+    it is left out of a feed that orders by date."""
+    out = []
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return out
+    known = {a["slug"]: a for a in ARTICLES}
+    for d in sorted(os.listdir(adir)):
+        page = os.path.join(adir, d, "index.html")
+        if not os.path.isfile(page):
+            continue
+        date = art_lastmod(d)
+        if not date:
+            continue
+        if d in known:
+            title = known[d]["title"]
+        else:
+            m = re.search(r"<h1>(.*?)</h1>", open(page, encoding="utf8").read(), re.S)
+            if not m:
+                continue
+            title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        out.append((d, title, date))
+    return out
+
 def extra_articles():
     """Article pages that exist on disk but are not built from ARTICLES (written by hand): (slug, title)."""
     out = []
@@ -1274,12 +1303,28 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
-    ents = "".join(
-        f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(fit_words(v.get('desc','')))}</summary></entry>"
-        for v in vids[:30])
+    # The feed is the site's "latest stories", so it carries the articles as well
+    # as the videos: a reader following the feed saw only videos while 46 articles
+    # sat on the site. Newest first, and the sort is total (kind, then id) so a
+    # re-run writes the same bytes and the scheduled refresh commits nothing.
+    feed_rows = [(v["date"], "video", v["id"], v) for v in vids[:30]]
+    feed_rows += [(d, "article", slug, (slug, title)) for slug, title, d in feed_articles()]
+    feed_rows.sort(key=lambda r: (r[0], r[1], r[2]), reverse=True)
+    parts = []
+    for date, kind_row, key, payload in feed_rows:
+        if kind_row == "video":
+            v = payload
+            parts.append(
+                f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(fit_words(v.get('desc','')))}</summary></entry>")
+        else:
+            slug, title = payload
+            url = f"{BASE}articles/{slug}/"
+            parts.append(
+                f"<entry><title>{html.escape(title)}</title><link rel=\"alternate\" href=\"{html.escape(url)}\"/><id>{html.escape(url)}</id><updated>{date}T00:00:00Z</updated></entry>")
+    ents = "".join(parts)
     atom = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Trend Radar AI: latest stories</title>'
         f'<subtitle>AI first, world trends. Short videos from Trend Radar AI.</subtitle><link rel="self" href="{BASE}feed.xml"/><link rel="alternate" href="{BASE}"/>'
-        f'<id>{BASE}</id><updated>{vids[0]["date"]}T00:00:00Z</updated><author><name>Trend Radar AI</name></author>' + ents + "</feed>\n")
+        f'<id>{BASE}</id><updated>{feed_rows[0][0] if feed_rows else vids[0]["date"]}T00:00:00Z</updated><author><name>Trend Radar AI</name></author>' + ents + "</feed>\n")
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf8").write(atom)
     refresh_follow_fallback(atom, os.path.join(ROOT, "follow", "index.html"))
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
