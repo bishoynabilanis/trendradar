@@ -1052,6 +1052,27 @@ def art_lastmod(slug):
         if a["slug"] == slug: return art_modified(a) or art_published(a)
     return None  # hand-made page: no recorded date, so no lastmod
 
+def page_date(slug):
+    """The publish date a page states about itself, as YYYY-MM-DD, or None.
+
+    A page generated from ARTICLES carries its date in the ARTICLES record, but a
+    page written later (pkg79 onward) is not in that list, so art_lastmod() knows
+    no date for it. The page does: its NewsArticle JSON-LD has datePublished and
+    its byline carries <time datetime="...">. Reading it back keeps the feed
+    ordered by the date the page itself claims."""
+    page = os.path.join(ROOT, "articles", slug, "index.html")
+    if not os.path.isfile(page):
+        return None
+    body = open(page, encoding="utf8").read()
+    m = re.search(r'"datePublished"\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})', body)
+    if not m:
+        m = re.search(r'<time[^>]*datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})', body)
+    return m.group(1) if m else None
+
+def feed_date(slug):
+    """The date the feed orders an article by: the recorded one, else the page's."""
+    return art_lastmod(slug) or page_date(slug)
+
 def feed_articles():
     """Every article page on disk as (slug, title, date) for the Atom feed.
 
@@ -1068,7 +1089,7 @@ def feed_articles():
         page = os.path.join(adir, d, "index.html")
         if not os.path.isfile(page):
             continue
-        date = art_lastmod(d)
+        date = feed_date(d)
         if not date:
             continue
         if d in known:
