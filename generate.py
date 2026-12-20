@@ -1211,15 +1211,22 @@ def build_articles(live_topics):
         d = os.path.join(ROOT, "articles", a["slug"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a, live_topics))
-    trim_more_blocks()
+    normalize_more_blocks()
 
-def trim_more_blocks():
-    """Bring the pages the generator does not build onto the same More-from shape.
+MORE_HEADING = "<h2>More from Trend Radar AI</h2>"
+MORE_CSS = ".more a{display:block;padding:10px 0}"
 
-    A page that arrives from the producer keeps its own markup, and the older
-    batch (pkg60..pkg64) still carries 30-plus links in the block. Only that
-    block is rewritten, to the same two same-section links every other article
-    page has; the article itself is left byte for byte."""
+def normalize_more_blocks():
+    """Put every article page on the same More-from shape, whoever built it.
+
+    A page that arrives from the producer keeps its own markup, so two things
+    drift: an older batch (pkg60..pkg64) still carries 30-plus links in the
+    block, and a page written by hand (elevenlabs-33b-valuation) has no block at
+    all. Both are fixed here, and only here, so a page added tomorrow gets the
+    same treatment without anyone remembering to run something else: an existing
+    block with more than two links is rewritten, a missing block is inserted
+    before </article> together with the one CSS rule it needs. The article
+    itself is left byte for byte."""
     adir = os.path.join(ROOT, "articles")
     if not os.path.isdir(adir):
         return
@@ -1228,12 +1235,23 @@ def trim_more_blocks():
         if not os.path.isfile(page):
             continue
         body = open(page, encoding="utf8").read()
-        m = re.search(r'(<div class="more">)(.*?)(</div>)', body, re.S)
-        if not m or len(re.findall(r'<a href="', m.group(2))) <= 2:
-            continue
         links = "".join(f'<a href="{BASE}articles/{slug}/">{html.escape(title)}</a>'
                         for slug, title in more_from({"slug": d, "topic": (None, None)}))
-        open(page, "w", encoding="utf8").write(body[:m.start(2)] + links + body[m.end(2):])
+        if not links:
+            continue
+        m = re.search(r'(<div class="more">)(.*?)(</div>)', body, re.S)
+        if m:
+            if len(re.findall(r'<a href="', m.group(2))) <= 2:
+                continue
+            body = body[:m.start(2)] + links + body[m.end(2):]
+        else:
+            if MORE_HEADING in body or "</article>" not in body:
+                continue
+            block = f'{MORE_HEADING}\n<div class="more">{links}</div>\n'
+            body = body.replace("</article>", block + "</article>", 1)
+            if MORE_CSS not in body:
+                body = body.replace("</style>", MORE_CSS + "</style>", 1)
+        open(page, "w", encoding="utf8").write(body)
 
 def article_sections():
     """Articles grouped by the section their own page links to: {section_slug: [(date, slug, title)]}.
