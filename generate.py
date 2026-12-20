@@ -1211,6 +1211,29 @@ def build_articles(live_topics):
         d = os.path.join(ROOT, "articles", a["slug"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a, live_topics))
+    trim_more_blocks()
+
+def trim_more_blocks():
+    """Bring the pages the generator does not build onto the same More-from shape.
+
+    A page that arrives from the producer keeps its own markup, and the older
+    batch (pkg60..pkg64) still carries 30-plus links in the block. Only that
+    block is rewritten, to the same two same-section links every other article
+    page has; the article itself is left byte for byte."""
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return
+    for d in sorted(os.listdir(adir)):
+        page = os.path.join(adir, d, "index.html")
+        if not os.path.isfile(page):
+            continue
+        body = open(page, encoding="utf8").read()
+        m = re.search(r'(<div class="more">)(.*?)(</div>)', body, re.S)
+        if not m or len(re.findall(r'<a href="', m.group(2))) <= 2:
+            continue
+        links = "".join(f'<a href="{BASE}articles/{slug}/">{html.escape(title)}</a>'
+                        for slug, title in more_from({"slug": d, "topic": (None, None)}))
+        open(page, "w", encoding="utf8").write(body[:m.start(2)] + links + body[m.end(2):])
 
 def article_sections():
     """Articles grouped by the section their own page links to: {section_slug: [(date, slug, title)]}.
