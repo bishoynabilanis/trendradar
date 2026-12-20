@@ -1162,6 +1162,49 @@ def build_articles(live_topics):
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(a, live_topics))
 
+def article_sections():
+    """Articles grouped by the section their own page links to: {section_slug: [(date, slug, title)]}.
+
+    Every article page already links to its section hub (pkg79 -> /ai/), so the
+    grouping comes from the page itself and needs no second source of truth. An
+    article whose page links no section is left out rather than guessed into one."""
+    out = {s: [] for s, *_ in TOPICS}
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return out
+    known = {a["slug"]: a["title"] for a in ARTICLES}
+    known.update(dict(extra_articles()))
+    for d in sorted(os.listdir(adir)):
+        page_path = os.path.join(adir, d, "index.html")
+        if not os.path.isfile(page_path):
+            continue
+        body = open(page_path, encoding="utf8").read()
+        title = known.get(d)
+        if not title:
+            m = re.search(r"<h1>(.*?)</h1>", body, re.S)
+            if not m:
+                continue
+            title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        for slug, *_ in TOPICS:
+            if f'href="{BASE}{slug}/"' in body:
+                out[slug].append((art_lastmod(d) or "", d, title))
+                break
+    for slug in out:
+        out[slug].sort(key=lambda r: (r[0], r[1]), reverse=True)
+    return out
+
+def article_hub_html(arts):
+    """The section's own articles, listed on the section page.
+
+    The homepage listed all of them and the section pages listed none, so a reader
+    on /ai/ could not reach an AI article without going back to the homepage."""
+    if not arts:
+        return ""
+    items = "".join(
+        f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(t)}</b><span>Article &middot; sources</span></a>'
+        for _, d, t in arts)
+    return f'<section id="articles"><h2>Articles in this section</h2><p class="sub">Each story with its sources.</p><div class="steps">{items}</div></section>'
+
 def article_list_html():
     og_cards()
     items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>Article &middot; sources</span></a>' for d, tt in extra_articles())
@@ -1279,6 +1322,7 @@ def main():
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf8").write(home)
 
     urls = [(BASE, vids[0]["date"] if vids else str(date.today()))]
+    arts_by_section = article_sections()
     for slug, label, title, desc, _ in TOPICS:
         d = os.path.join(ROOT, slug)
         if not by[slug]:
@@ -1289,7 +1333,8 @@ def main():
         os.makedirs(d, exist_ok=True)
         u = f"{BASE}{slug}/"
         p = page(u, hub_title(slug, label, by[slug]), trend_desc(desc, by[slug]), f"{label} <span>on Trend Radar</span>", desc, by[slug], live, slug,
-                 extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u}])
+                 extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u}],
+                 extra_html=article_hub_html(arts_by_section.get(slug, [])))
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, by[slug][0]["date"]))
     adir = os.path.join(ROOT, "articles")
