@@ -1324,38 +1324,51 @@ def mark_truncated_descs(store):
     return n
 
 def refresh_follow_fallback(atom, path):
-    """Keep the Follow page usable before or without its existing JSON request."""
+    """Keep the Follow page usable before or without its existing JSON request.
+
+    Two blocks come from the same feed: the video cards from the channel's
+    entries, and the stories list from the article entries. The feed carries both
+    now, so a reader with JavaScript off — or before the fetch lands — sees the
+    stories the site published today, not only the last three videos."""
     ns = {"a": "http://www.w3.org/2005/Atom"}
-    cards = []
+    cards, stories = [], []
     seen = set()
     for entry in ElementTree.fromstring(atom).findall("a:entry", ns):
         title = (entry.findtext("a:title", "", ns) or "").strip()
         link = entry.find('a:link[@rel="alternate"]', ns)
         url = link.get("href", "") if link is not None else ""
-        match = re.fullmatch(r"https://www\.youtube\.com/(?:shorts/|watch\?v=)([A-Za-z0-9_-]{11})", url)
-        if not title or not match or match[1] in seen:
+        if not title or not url:
             continue
-        vid = match[1]
-        seen.add(vid)
         published = (entry.findtext("a:updated", "", ns) or "")[:10]
-        cards.append(f'<a class="v" href="{html.escape(url)}" rel="noopener">'
-                     f'<div class="t" style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"></div>'
-                     f'<h3>{html.escape(title)}</h3><p>{html.escape(published)}</p></a>')
-        if len(cards) == 3:
-            break
-    if len(cards) != 3:
+        match = re.fullmatch(r"https://www\.youtube\.com/(?:shorts/|watch\?v=)([A-Za-z0-9_-]{11})", url)
+        if match:
+            if len(cards) < 3 and match[1] not in seen:
+                vid = match[1]
+                seen.add(vid)
+                cards.append(f'<a class="v" href="{html.escape(url)}" rel="noopener">'
+                             f'<div class="t" style="background-image:url(https://i.ytimg.com/vi/{vid}/hqdefault.jpg)"></div>'
+                             f'<h3>{html.escape(title)}</h3><p>{html.escape(published)}</p></a>')
+        elif url.startswith(f"{BASE}articles/") and url.endswith("/") and len(stories) < 5:
+            stories.append(f'<li><a href="{html.escape(url)}"><b>{html.escape(title)}</b>'
+                           f'<span>{html.escape(published)}</span></a></li>')
+    if not cards and not stories:
         return
-    start, end = "<!-- follow-videos:start -->", "<!-- follow-videos:end -->"
     with open(path, encoding="utf8") as file:
         page = file.read()
-    before, found, rest = page.partition(start)
-    _, closed, after = rest.partition(end)
-    if not (found and closed):
-        raise ValueError("Follow video markers missing")
-    updated = before + start + "\n" + "\n".join(cards) + "\n" + end + after
-    if updated != page:
-        with open(path, "w", encoding="utf8") as file:
-            file.write(updated)
+    for start, end, rows in (
+        ("<!-- follow-videos:start -->", "<!-- follow-videos:end -->", cards),
+        ("<!-- follow-stories:start -->", "<!-- follow-stories:end -->", stories),
+    ):
+        if not rows:
+            continue
+        before, found, rest = page.partition(start)
+        _, closed, after = rest.partition(end)
+        if not (found and closed):
+            raise ValueError(f"Follow markers missing: {start}")
+        page = before + start + "\n" + "\n".join(rows) + "\n" + end + after
+    with open(path, "w", encoding="utf8") as file:
+        file.write(page)
+
 
 def main():
     store = {v["id"]: v for v in load_store()}

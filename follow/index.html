@@ -38,6 +38,11 @@ h2:after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin
 .v .t{position:relative;aspect-ratio:16/9;background:#000 center/cover}
 .v .t:after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,45,45,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6l10 6-10 6z'/%3E%3C/svg%3E") center/60% no-repeat}
 .v h3{font-size:.95rem;margin:0;padding:12px 14px 2px;line-height:1.4}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st a{display:block;background:var(--card);border:1px solid #1b2b4d;border-radius:14px;padding:14px 16px;text-decoration:none;transition:.2s}
+.st a:hover{border-color:var(--c);transform:translateY(-2px)}
+.st b{display:block;font-size:1rem;line-height:1.4;margin-bottom:4px}
+.st span{color:var(--m);font-size:.85rem}
 .v p{margin:0;padding:0 14px 14px;color:var(--g);font-size:.8rem;font-weight:700}
 .f{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
 .f a{display:inline-flex;align-items:center;gap:9px;border:1px solid #1b2b4d;background:var(--card);text-decoration:none;font-weight:800;padding:12px 22px;border-radius:99px;min-height:44px;transition:.2s}
@@ -68,6 +73,19 @@ footer{text-align:center;color:var(--m);padding:36px 0 30px;font-size:.9rem}
 </div>
 </section>
 <section>
+<h2>Latest stories</h2>
+<p class="sub">The written stories on the site, newest first.</p>
+<ul class="st" id="stories">
+<!-- follow-stories:start -->
+<li><a href="https://bishoynabilanis.github.io/trendradar/articles/pkg103-anthropic-blocks-claude-pretraining-research/"><b>Anthropic Blocks Claude Pretraining Research</b><span>2026-12-20</span></a></li>
+<li><a href="https://bishoynabilanis.github.io/trendradar/articles/pkg102-houthis-hit-saudi-power-station-again/"><b>Houthis Hit Saudi Power Station a Second Time</b><span>2026-12-20</span></a></li>
+<li><a href="https://bishoynabilanis.github.io/trendradar/articles/pkg101-bangladesh-clashes-kill-seven/"><b>Bangladesh Clashes Kill at Least Seven</b><span>2026-12-20</span></a></li>
+<li><a href="https://bishoynabilanis.github.io/trendradar/articles/pkg100-israel-government-mass-protests/"><b>Israel’s New Government Hit by Mass Protests</b><span>2026-12-20</span></a></li>
+<li><a href="https://bishoynabilanis.github.io/trendradar/articles/pkg99-two-tankers-on-fire-strait-of-hormuz/"><b>Two Tankers on Fire in the Strait of Hormuz</b><span>2026-12-19</span></a></li>
+<!-- follow-stories:end -->
+</ul>
+</section>
+<section>
 <h2>Follow everywhere</h2>
 <p class="sub">Same radar on every platform, pick yours.</p>
 <div class="f">
@@ -91,6 +109,32 @@ function card(it){
   p.textContent=typeof stamp==="string"?stamp.slice(0,10):"";
   a.appendChild(t);a.appendChild(h);a.appendChild(p);return a;
 }
+function story(it){
+  if(!it || typeof it.title!=="string" || !it.title.trim()) return null;
+  if(!/^https:\/\/bishoynabilanis\.github\.io\/trendradar\/articles\/[^/]+\/$/.test(it.url)) return null;
+  var li=document.createElement("li");var a=document.createElement("a");a.href=it.url;
+  var b=document.createElement("b");b.textContent=it.title;
+  var s=document.createElement("span");s.textContent=it.date||"";
+  a.appendChild(b);a.appendChild(s);li.appendChild(a);return li;
+}
+fetch("../feed.xml",{cache:"no-store"}).then(function(r){
+  if(!r.ok) return null;
+  return r.text();
+}).then(function(t){
+  if(!t) return;
+  var doc=new DOMParser().parseFromString(t,"application/xml");
+  var list=document.getElementById("stories");
+  if(!doc||!list) return;
+  var items=[].slice.call(doc.getElementsByTagName("entry")).map(function(e){
+    var link=e.getElementsByTagName("link")[0];
+    var up=e.getElementsByTagName("updated")[0];
+    var ti=e.getElementsByTagName("title")[0];
+    return {url:link?link.getAttribute("href"):"",title:ti?ti.textContent:"",date:up?up.textContent.slice(0,10):""};
+  });
+  var rows=items.filter(function(it){return /\/articles\//.test(it.url);}).slice(0,5).map(story);
+  if(!rows.length || rows.some(function(a){return !a;})) return;
+  list.replaceChildren.apply(list, rows);
+}).catch(function(){});
 fetch("../videos.json",{cache:"no-store"}).then(function(r){
   if(!r.ok) return null;
   return r.json();
