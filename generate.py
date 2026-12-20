@@ -964,7 +964,10 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg75-trump-denies-hegseth-replacement": "2026-12-03",
     "pkg76-iran-says-more-tankers-hit-mines-hormuz": "2026-12-04",
     "pkg77-trump-63-pardons-commutations": "2026-12-04",
-    "pkg78-venezuela-gonzalez-returns-exile": "2026-12-04"}
+    "pkg78-venezuela-gonzalez-returns-exile": "2026-12-04",
+    # These three pages state no date of their own; the date is the one the repo
+    # first recorded them at (each added by its own commit on 2026-12-02).
+    "pkg62-warren-buffett-dies": "2026-12-02", "pkg63-turkey-f35": "2026-12-02", "pkg64-michael-caine": "2026-12-02"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg78-venezuela-gonzalez-returns-exile": "Venezuela's Edmundo González Returns From Exile",
@@ -1050,7 +1053,9 @@ def build_article(a, live_topics):
 def art_lastmod(slug):
     for a in ARTICLES:
         if a["slug"] == slug: return art_modified(a) or art_published(a)
-    return None  # hand-made page: no recorded date, so no lastmod
+    # A page can be on disk without an ARTICLES record (pkg62 onward) and still
+    # record its date in ART_PUBLISHED; that date is as good as any other.
+    return ART_PUBLISHED.get(slug)  # hand-made page: no recorded date, so no lastmod
 
 def page_date(slug):
     """The publish date a page states about itself, as YYYY-MM-DD, or None.
