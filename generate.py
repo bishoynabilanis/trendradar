@@ -1018,7 +1018,7 @@ def build_article(a, live_topics):
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
-    others = "".join(f'<a href="{BASE}articles/{b["slug"]}/">{E(b["title"])}</a>' for b in ARTICLES if b is not a) + "".join(f'<a href="{BASE}articles/{d}/">{E(tt)}</a>' for d, tt in extra_articles())
+    others = "".join(f'<a href="{BASE}articles/{d}/">{E(tt)}</a>' for d, tt in more_from(a))
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1049,6 +1049,30 @@ def build_article(a, live_topics):
 </article></main>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
+
+def more_from(a):
+    """Two more articles from the same section, newest first.
+
+    The block used to carry every article on the site: 69 links and 18 KB on each
+    page the generator rewrote, while the pages the producer ships carry one or
+    two related links and stay at 7 KB. Two is what the producer's own pages do,
+    so the block looks the same whichever tool wrote the page.
+
+    Nothing drops out of reach: every article page links its section hub in the
+    breadcrumb, and the hub lists all of the section's articles."""
+    rows, sec_of = [], {}
+    for sec, lst in article_sections().items():
+        for date, slug, title in lst:
+            rows.append((date, slug, title))
+            sec_of[slug] = sec
+    sec = sec_of.get(a["slug"]) or a["topic"][0]
+    same = sorted((r for r in rows if r[1] != a["slug"] and sec_of[r[1]] == sec),
+                  key=lambda r: (r[0], r[1]), reverse=True)
+    picks = same[:2]
+    if not picks:
+        picks = sorted((r for r in rows if r[1] != a["slug"]),
+                       key=lambda r: (r[0], r[1]), reverse=True)[:2]
+    return [(slug, title) for _date, slug, title in picks]
 
 def art_lastmod(slug):
     for a in ARTICLES:
