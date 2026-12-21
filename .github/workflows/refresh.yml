@@ -4,9 +4,16 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - generate.py
       - style.css
+      # A new article package is a page plus its OG image and nothing else, so the
+      # rebuild has to fire on the article tree: without this the sitemap, the feed
+      # and the topic hubs stayed frozen at whatever the last manual run produced
+      # (pkg99 on 2026-12-04 while pkg100+ were live).
+      - articles/**
+      - og/**
 permissions:
   contents: write
 jobs:
