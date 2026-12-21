@@ -841,6 +841,10 @@ ARTICLES = [
   'yt': "UCr7S8cknGA",
   'topic': ("world", "World News"),
   'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 66",
+  # The date this page's copy was corrected. It is deliberately not ART_MODIFIED:
+  # that table feeds art_lastmod(), which orders the More-from blocks and the hubs,
+  # and a correction must not push the page to the top of the site.
+  'updated': "2026-12-21",
   'videoTitle': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
   'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in early media reports; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video below still shows and says 65.",
   'closing': "The script, voice and slides of the video are AI-generated. No real footage or people are shown. This page carries the corrected age and the sources behind it; the video below still carries the earlier figure.",
@@ -989,8 +993,7 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     # These three pages state no date of their own; the date is the one the repo
     # first recorded them at (each added by its own commit on 2026-12-02).
     "pkg62-warren-buffett-dies": "2026-12-02", "pkg63-turkey-f35": "2026-12-02", "pkg64-michael-caine": "2026-12-02"}
-ART_MODIFIED = {
-    "pkg72-chi-mcbride-dies-at-65": "2026-12-21",}
+ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
 ART_TAGS = {"pkg78-venezuela-gonzalez-returns-exile": "Venezuela's Edmundo González Returns From Exile",
     "pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
@@ -1027,7 +1030,7 @@ def build_article(a, live_topics):
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": t, "item": u})
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
-         **({"datePublished": PUB} if PUB else {}), **({"dateModified": MOD} if MOD else {}), "inLanguage": "en",
+         **({"datePublished": PUB} if PUB else {}), **({"dateModified": a["updated"]} if a.get("updated") else ({"dateModified": MOD} if MOD else {})), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
@@ -1051,6 +1054,9 @@ def build_article(a, live_topics):
     # A held page is built like any other - same canonical markup, same feed and
     # sitemap records - but the hold is on this one tag, so it is left out here.
     og_article = "" if a["slug"] in OG_HELD_PAGES else f'<meta property="article:section" content="{E(tp_label)}">'
+    # A correction is a block of its own, newline included, so a page without one
+    # keeps exactly the markup it had before this option existed.
+    correction_html = ('<p class="note">' + a["correction"] + '</p>' + chr(10)) if a.get("correction") else ""
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
@@ -1070,9 +1076,8 @@ def build_article(a, live_topics):
 <style>{ART_CSS}</style></head><body>
 <main><p><a href="{BASE}">Trend Radar AI</a> / {topic_html}</p>
 <article><h1>{E(t)}</h1>
-{f'<p><time datetime="{PUB}">{long_date(PUB)}</time>' + (f' &middot; Updated <time datetime="{MOD}">{long_date(MOD)}</time>' if MOD else '') + '</p>' if PUB else ""}
-{f'<p class="note">{a["correction"]}</p>' if a.get("correction") else ""}
-<p class="note">{AI_NOTE}</p>
+{f'<p><time datetime="{PUB}">{long_date(PUB)}</time>' + (f' &middot; Updated <time datetime="{a["updated"]}">{long_date(a["updated"])}</time>' if a.get("updated") else '') + '</p>' if PUB else ""}
+{correction_html}<p class="note">{AI_NOTE}</p>
 {paras}
 <div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(a.get("videoTitle") or t)}" loading="lazy" allowfullscreen></iframe></div>
 <p>{'Watch the original video on YouTube' if a.get("videoTitle") else 'Watch on YouTube'}: <a href="{yt}">{E(a.get("videoTitle") or t)}</a></p>
