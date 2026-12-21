@@ -1022,14 +1022,13 @@ def build_article(a, live_topics):
         {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     E = html.escape
-    # og:type=article says the page is a story, but not when it published or which
-    # section it sits in, so a link preview on Facebook, X or LinkedIn has to guess
-    # the date and drop the section. The Open Graph article namespace carries both,
-    # from values the page already states: datePublished, and the section the
-    # breadcrumb and the visible line above the headline name.
-    og_pub = UP or (PUB + "T00:00:00+00:00" if PUB else None)
-    og_article = (f'<meta property="article:published_time" content="{E(og_pub)}">' if og_pub else "")
-    og_article += f'<meta property="article:section" content="{E(tp_label)}">'
+    # og:type=article says the page is a story, but not which section it sits in, so
+    # a link preview drops it. The section comes from what the page already states:
+    # the label the breadcrumb and the visible line above the headline print.
+    # No article:published_time here: Open Graph wants a date and time, and this
+    # page knows only the day it covers (datePublished). The video's own time is
+    # the video's, not the article's, so it is not borrowed for this field.
+    og_article = f'<meta property="article:section" content="{E(tp_label)}">'
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
@@ -1290,27 +1289,39 @@ def ensure_package_videos():
 
 
 
+# Headlines that assert a death. They stay out of the Open Graph pass until an
+# editor has checked the source behind the headline: widening how a page is
+# previewed is a distribution decision, not a metadata one.
+OG_HELD_PAGES = {
+    "pkg62-warren-buffett-dies",
+    "pkg64-michael-caine",
+    "pkg93-don-mclean-dies-at-81",
+}
+
+
 def ensure_article_og():
     """Give every article page the Open Graph article tags it is missing.
 
-    og:type=article says the page is a story but not when it published or which
-    section it sits in, so a link preview on Facebook, X or LinkedIn has to guess
-    the date and drop the section. Built pages get both tags from build_article().
-    A hand-written package page carries og:type=article and its datePublished
-    already, so the same two tags are added from what it states: the time its
-    video published when that is recorded, otherwise its datePublished, and the
-    section its breadcrumb names. A page with no recorded date still gets its
-    section. Idempotent; returns how many pages changed."""
+    og:type=article says the page is a story but not which section it sits in, so a
+    link preview drops it. Built pages get the tag from build_article(); a
+    hand-written package page states its section in its breadcrumb, so the same tag
+    is added from that. No article:published_time is added: these pages record the
+    day they cover, not a clock time, and Open Graph wants both. Idempotent;
+    returns how many pages changed.
+
+    A headline that asserts a death is held out of this pass and left exactly as it
+    is, for editorial review: the tag would widen how the page is previewed, and
+    that is not a call this change should make."""
     changed = 0
     adir = os.path.join(ROOT, "articles")
     for d in sorted(os.listdir(adir)):
         page = os.path.join(adir, d, "index.html")
         if not os.path.isfile(page):
             continue
+        if d in OG_HELD_PAGES:
+            continue
         body = open(page, encoding="utf8").read()
-        need_pub = "article:published_time" not in body
-        need_sec = "article:section" not in body
-        if not (need_pub or need_sec):
+        if "article:section" in body:
             continue
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
         if not m:
@@ -1319,15 +1330,6 @@ def ensure_article_og():
             graph = json.loads(m.group(1)).get("@graph") or []
         except ValueError:
             continue
-        news = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "NewsArticle"), None)
-        video = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "VideoObject"), None)
-        pub = (video or {}).get("uploadDate") or (news or {}).get("datePublished")
-        if not pub:
-            # A page too old to carry datePublished still prints the day it covers.
-            seen = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})', body)
-            pub = seen.group(1) if seen else None
-        if isinstance(pub, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub):
-            pub += "T00:00:00+00:00"
         section = None
         for crumb in graph:
             if isinstance(crumb, dict) and crumb.get("@type") == "BreadcrumbList":
@@ -1335,13 +1337,9 @@ def ensure_article_og():
                 if len(items) > 1 and isinstance(items[1], dict):
                     section = items[1].get("name")
                 break
-        tags = ""
-        if need_pub and pub:
-            tags += f'<meta property="article:published_time" content="{html.escape(pub)}">'
-        if need_sec and section:
-            tags += f'<meta property="article:section" content="{html.escape(section)}">'
-        if not tags:
+        if not section:
             continue
+        tags = f'<meta property="article:section" content="{html.escape(section)}">'
         anchor_tag = '<meta name="twitter:card"' if '<meta name="twitter:card"' in body else "</head>"
         body = body.replace(anchor_tag, tags + anchor_tag, 1)
         open(page, "w", encoding="utf8").write(body)
@@ -1720,7 +1718,7 @@ def main():
         if kind_row == "video":
             v = payload
             parts.append(
-                f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v.get('ts') or v['date'] + 'T00:00:00Z'}</updated><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
+                f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
         else:
             slug, title = payload
             url = f"{BASE}articles/{slug}/"
