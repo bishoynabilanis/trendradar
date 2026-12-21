@@ -842,7 +842,7 @@ ARTICLES = [
   'topic': ("world", "World News"),
   'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 66",
   'videoTitle': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
-  'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in the first announcement of his death; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video below still shows and says 65; a replacement is being made.",
+  'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in early media reports; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video below still shows and says 65.",
   'closing': "The script, voice and slides of the video are AI-generated. No real footage or people are shown. This page carries the corrected age and the sources behind it; the video below still carries the earlier figure.",
   'script': [
    "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at 66 (People; Variety).",
@@ -1075,7 +1075,7 @@ def build_article(a, live_topics):
 <p class="note">{AI_NOTE}</p>
 {paras}
 <div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(a.get("videoTitle") or t)}" loading="lazy" allowfullscreen></iframe></div>
-<p>Watch on YouTube: <a href="{yt}">{E(t)}</a></p>
+<p>{'Watch the original video on YouTube' if a.get("videoTitle") else 'Watch on YouTube'}: <a href="{yt}">{E(a.get("videoTitle") or t)}</a></p>
 <h2>Sources</h2>
 <ul>{srcs}</ul>
 <p class="note">{E(a["closing"]) if a.get("closing") else AI_NOTE + " This page repeats what the video says and links the sources it used."}</p>
