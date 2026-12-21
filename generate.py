@@ -1244,7 +1244,10 @@ def ensure_package_video(page, entry):
         graph.append(vo)
         changed = True
     else:
-        if up and not vo.get("uploadDate"):
+        # A recorded time wins over the midnight the page date gives: the page
+        # already has a VideoObject from an earlier pass, and the producer's
+        # readback is the better answer.
+        if up and vo.get("uploadDate") != up and (entry.get("upload_date") or not vo.get("uploadDate")):
             vo["uploadDate"] = up
             changed = True
         if entry.get("duration") and not vo.get("duration"):
