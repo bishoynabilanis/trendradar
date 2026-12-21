@@ -1675,6 +1675,46 @@ def refresh_follow_fallback(atom, path):
         file.write(page)
 
 
+E_ = html.escape
+
+
+def build_404():
+    """A missing path lands on the site, not on GitHub's generic page.
+
+    GitHub Pages serves 404.html for any path it cannot match, and it keeps the
+    404 status, so this is not a soft-404: it is the same answer with a way back.
+    The sections and the latest stories come from the same data the hubs use, so a
+    reader who follows an old link still has somewhere to go. English, like the
+    rest of the site.
+    """
+    sections = "".join(
+        f'<li><a href="{BASE}{slug}/">{E_(label)}</a></li>'
+        for slug, label in [(t[0], t[1]) for t in TOPICS])
+    latest = "".join(
+        f'<li><a href="{BASE}articles/{slug}/">{E_(title)}</a></li>'
+        for _date, slug, title in sorted(
+            [r for rows in article_sections().values() for r in rows],
+            key=lambda r: (r[0], r[1]), reverse=True)[:3])
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Trend Radar AI</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
+<style>{ART_CSS}</style></head><body>
+<main><h1>That page isn't here</h1>
+<p>The link may be old, or the story may have moved. Everything we publish is one click away:</p>
+<p><a href="{BASE}">Trend Radar AI home</a></p>
+<h2>Sections</h2>
+<ul>{sections}</ul>
+<h2>Latest stories</h2>
+<ul>{latest}</ul>
+<p>More trends daily: <a href="{CH}">Trend Radar AI on YouTube</a> and on X: <a href="{X_URL}" rel="noopener">{X_URL}</a></p>
+</main>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a></footer>
+</body></html>'''
+
+
 def main():
     store = {v["id"]: v for v in load_store()}
     try:
@@ -1773,6 +1813,7 @@ def main():
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf8").write(atom)
     refresh_follow_fallback(atom, os.path.join(ROOT, "follow", "index.html"))
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+    open(os.path.join(ROOT, "404.html"), "w", encoding="utf8").write(build_404())
     print("videos:", len(vids), {s: len(by[s]) for s in by})
 
 if __name__ == "__main__":
