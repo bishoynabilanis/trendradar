@@ -66,8 +66,38 @@ h = g.build_article(a, {a["topic"][0]})
 ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1).replace("<\\/", "</"))["@graph"]
 na = [x for x in ld if x["@type"] == "NewsArticle"][0]; vo = [x for x in ld if x["@type"] == "VideoObject"][0]
 check("unknown dates are left out, not made up", "datePublished" not in na and "dateModified" not in na and "uploadDate" not in vo and "<time" not in h)
-check("unknown article has no sitemap lastmod", g.art_lastmod(a["slug"]) is None)
-check("hand-made page has no sitemap lastmod", g.art_lastmod("elevenlabs-33b-valuation") is None)
+# A page on disk states its own date, so the sitemap takes it from the page
+# instead of a second hand-maintained table; only a page that states nothing is
+# left without a lastmod.
+check("a slug with no page and no recorded date has no sitemap lastmod", g.art_lastmod("no-such-article-slug") is None)
+check("hand-made page takes its lastmod from the page itself", g.art_lastmod("elevenlabs-33b-valuation") == g.page_date("elevenlabs-33b-valuation"))
+check("hand-made page states a real date", g.page_date("elevenlabs-33b-valuation") is not None)
+
+# a package page gains the player and the VideoObject the built pages carry
+import tempfile
+FIX = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>T</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "T", "description": "D"}]}</script>
+</head><body><main><article><h1>T</h1>
+<p class="note">The video for this story is publishing today on the Trend Radar AI channel.</p>
+<p>Body.</p>
+<h2>Sources</h2><ul></ul>
+</article></main></body></html>"""
+def fixture():
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "index.html")
+    open(p, "w", encoding="utf8").write(FIX)
+    return p
+check("an empty or short video id is never used", all(re.fullmatch(r"[A-Za-z0-9_-]{11}", v) for v in g.package_videos().values()))
+pg = fixture()
+check("package page gains the player and VideoObject", g.ensure_package_video(pg, "dQw4w9WgXcQ"))
+_b = open(pg, encoding="utf8").read()
+check("the player sits above Sources", '<iframe' in _b and _b.index("<iframe") < _b.index("<h2>Sources</h2>"))
+check("the player is the lazy nocookie one", "youtube-nocookie.com/embed/dQw4w9WgXcQ" in _b and 'loading="lazy"' in _b)
+check("VideoObject reaches @graph", "VideoObject" in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', _b, re.S).group(1))["@graph"][1]["@type"])
+check("the publishing-today line goes once the video is there", "publishing today" not in _b)
+check("a second pass changes nothing", not g.ensure_package_video(pg, "dQw4w9WgXcQ"))
 # landmarks, favicon and badge contrast
 import os as _os, re as _re
 _pg = g.page("https://x/", "T", "d", "H", "l", [], [], "")

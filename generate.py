@@ -1076,10 +1076,11 @@ def more_from(a):
 
 def art_lastmod(slug):
     for a in ARTICLES:
-        if a["slug"] == slug: return art_modified(a) or art_published(a)
-    # A page can be on disk without an ARTICLES record (pkg62 onward) and still
-    # record its date in ART_PUBLISHED; that date is as good as any other.
-    return ART_PUBLISHED.get(slug)  # hand-made page: no recorded date, so no lastmod
+        if a["slug"] == slug: return art_modified(a) or art_published(a) or page_date(slug)
+    # A hand-made page (pkg62 onward) states its own date in its JSON-LD, so read
+    # it back instead of keeping a second hand-maintained table in step: every new
+    # package used to land in the sitemap with no lastmod at all.
+    return page_date(slug) or ART_PUBLISHED.get(slug)
 
 def page_date(slug):
     """The publish date a page states about itself, as YYYY-MM-DD, or None.
@@ -1098,9 +1099,140 @@ def page_date(slug):
         m = re.search(r'<time[^>]*datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})', body)
     return m.group(1) if m else None
 
+SECTION_LABEL = {slug: label for slug, label, _t, _d, _k in TOPICS}
+
+def ensure_article_breadcrumb():
+    """Give a hand-made article page the same BreadcrumbList the built pages carry.
+
+    Pages written by hand from a producer package (pkg79 onward) ship their own
+    JSON-LD with a single NewsArticle node and no BreadcrumbList, while the page
+    shows the trail "Trend Radar AI / <section>" to the reader. This adds the
+    matching node to @graph, derived from that visible trail, and leaves every
+    other byte of the page alone. Idempotent: a page that already has one is
+    skipped, so running the build twice changes nothing.
+    """
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return 0
+    changed = 0
+    for slug in sorted(os.listdir(adir)):
+        page = os.path.join(adir, slug, "index.html")
+        if not os.path.isfile(page):
+            continue
+        body = open(page, encoding="utf8").read()
+        if "BreadcrumbList" in body:
+            continue
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+        if not m:
+            continue
+        try:
+            ld = json.loads(m.group(1))
+        except ValueError:
+            continue
+        graph = ld.get("@graph")
+        if not isinstance(graph, list):
+            continue
+        sec = re.search(r'trendradar/([a-z-]+)/">', body)
+        section = sec.group(1) if sec else None
+        if not section or section not in SECTION_LABEL:
+            continue
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
+        crumbs.append({"@type": "ListItem", "position": 2, "name": SECTION_LABEL[section],
+                       "item": f"{BASE}{section}/"})
+        crumbs.append({"@type": "ListItem", "position": 3,
+                       "name": (re.search(r"<h1>(.*?)</h1>", body, re.S).group(1).strip()
+                                if re.search(r"<h1>(.*?)</h1>", body, re.S) else slug),
+                       "item": f"{BASE}articles/{slug}/"})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+        new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+        body = body[:m.start(1)] + new_ld + body[m.end(1):]
+        open(page, "w", encoding="utf8").write(body)
+        changed += 1
+    return changed
+
 def feed_date(slug):
     """The date the feed orders an article by: the recorded one, else the page's."""
     return art_lastmod(slug) or page_date(slug)
+
+PACKAGE_VIDEO_FILE = os.path.join(ROOT, "packages-video.json")
+
+
+def package_videos():
+    """slug -> YouTube id for the article packages that were written by hand.
+
+    A package arrives as a finished page plus an OG image, so nothing in the
+    build knows which video belongs to it. The producer reports the confirmed id
+    once the video is live; it lands in packages-video.json and the build fills
+    the page in. An empty or malformed entry is skipped, never guessed."""
+    try:
+        with open(PACKAGE_VIDEO_FILE, encoding="utf8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items()
+            if isinstance(k, str) and isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_-]{11}", v)}
+
+
+def ensure_package_video(page, yt):
+    """Give a hand-made article page the player and VideoObject the built pages carry.
+
+    Built pages put a lazy youtube-nocookie player after the story and describe
+    the video in @graph. A package page has neither, so a reader who arrives from
+    the video description gets text only and the page never says which video it
+    is. This adds both, using the headline and description the page already
+    states, and drops the producer's "publishing today" line, which stops being
+    true once the player is there. Idempotent: a page that already has a player
+    is left alone. Returns True when the page changed."""
+    body = open(page, encoding="utf8").read()
+    if "youtube-nocookie.com/embed/" in body:
+        return False
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+    if not m:
+        return False
+    try:
+        ld = json.loads(m.group(1))
+    except ValueError:
+        return False
+    graph = ld.get("@graph")
+    if not isinstance(graph, list):
+        return False
+    news = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "NewsArticle"), None)
+    if not news:
+        return False
+    h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
+    title = html.unescape(h1.group(1).strip()) if h1 else news.get("headline", "")
+    desc = news.get("description", "")
+    E = html.escape
+    player = (f'<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{yt}" '
+              f'title="{E(title)}" loading="lazy" allowfullscreen></iframe></div>\n'
+              f'<p>Watch on YouTube: <a href="https://www.youtube.com/shorts/{yt}">{E(title)}</a></p>\n')
+    if "<h2>Sources</h2>" in body:
+        body = body.replace("<h2>Sources</h2>", player + "<h2>Sources</h2>", 1)
+    else:
+        body = body.replace("</article>", player + "</article>", 1)
+    body = re.sub(r'<p class="note">The video for this story is publishing today[^<]*</p>\n?', "", body)
+    graph.append({"@type": "VideoObject", "name": title, "description": desc,
+                  "thumbnailUrl": f"https://img.youtube.com/vi/{yt}/hqdefault.jpg",
+                  "contentUrl": f"https://www.youtube.com/shorts/{yt}",
+                  "embedUrl": f"https://www.youtube.com/embed/{yt}"})
+    new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    body = body[:m.start(1)] + new_ld + body[m.end(1):]
+    open(page, "w", encoding="utf8").write(body)
+    return True
+
+
+def ensure_package_videos():
+    """Fill in the player for every package that has a confirmed video id."""
+    changed = 0
+    for slug, yt in sorted(package_videos().items()):
+        page = os.path.join(ROOT, "articles", slug, "index.html")
+        if os.path.isfile(page) and ensure_package_video(page, yt):
+            changed += 1
+    return changed
+
+
 
 def feed_articles():
     """Every article page on disk as (slug, title, date) for the Atom feed.
@@ -1441,6 +1573,8 @@ def main():
                  extra_html=article_hub_html(arts_by_section.get(slug, [])))
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, by[slug][0]["date"]))
+    ensure_article_breadcrumb()
+    ensure_package_videos()
     adir = os.path.join(ROOT, "articles")
     if os.path.isdir(adir):
         for a in sorted(os.listdir(adir)):
