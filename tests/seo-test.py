@@ -106,6 +106,27 @@ _b2 = open(pg, encoding="utf8").read()
 check("duration reaches @graph", '"duration": "PT37S"' in _b2)
 check("the top-up is idempotent too", not g.ensure_package_video(pg, {"id": "dQw4w9WgXcQ", "duration": "PT37S"}))
 check("one player only after the top-up", _b2.count("<iframe") == 1)
+# Open Graph article tags: a built page states when it published and its section,
+# and the package pass fills both in on a hand-made page from what it states.
+_art_og = next(a for a in g.ARTICLES if a["slug"] == "pkg57-shenzhou-23-return")
+_keep = g.VIDEO_UPLOAD.get(_art_og["yt"])
+g.VIDEO_UPLOAD[_art_og["yt"]] = "2026-12-01T12:27:30+00:00"
+_h_og = g.build_article(_art_og, {"tech", "world"})
+check("a built article states its section", f'property="article:section" content="{_art_og["topic"][1]}"' in _h_og)
+check("a built article invents no publish time", "article:published_time" not in _h_og)
+g.VIDEO_UPLOAD[_art_og["yt"]] = _keep
+_ogdir = tempfile.mkdtemp()
+os.makedirs(os.path.join(_ogdir, "articles", "p1"))
+_p1 = os.path.join(_ogdir, "articles", "p1", "index.html")
+open(_p1, "w", encoding="utf8").write(open(pg, encoding="utf8").read())
+_root = g.ROOT
+g.ROOT = _ogdir
+check("a package page with no section is left alone", g.ensure_article_og() == 0)
+check("no invented publish time reaches the page", "article:published_time" not in open(_p1, encoding="utf8").read())
+g.ROOT = _root
+check("feed text keeps an apostrophe literal", g.xml_escape("Iran's navy") == "Iran's navy")
+check("feed text escapes an ampersand exactly once", g.xml_escape("Qwen4-Max & More") == "Qwen4-Max &amp; More")
+check("a feed href escapes only what an attribute needs", g.xml_attr('https://x/?a=1&b="2"') == "https://x/?a=1&amp;b=&quot;2&quot;")
 # landmarks, favicon and badge contrast
 import os as _os, re as _re
 _pg = g.page("https://x/", "T", "d", "H", "l", [], [], "")

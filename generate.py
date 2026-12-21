@@ -3,6 +3,13 @@
 Keeps every video it has ever seen in videos.json, then writes the home page,
 topic pages, sitemap.xml and robots.txt."""
 import html, json, os, re, sys, urllib.request
+from xml.sax.saxutils import escape as xml_escape
+
+
+def xml_attr(value):
+    """Escape a value for an XML attribute: element text never needs a quote escape,
+    but a href in double quotes does, and an ampersand always does."""
+    return xml_escape(str(value), {'"': "&quot;"})
 from datetime import date
 from xml.etree import ElementTree
 
@@ -1015,6 +1022,13 @@ def build_article(a, live_topics):
         {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     E = html.escape
+    # og:type=article says the page is a story, but not which section it sits in, so
+    # a link preview drops it. The section comes from what the page already states:
+    # the label the breadcrumb and the visible line above the headline print.
+    # No article:published_time here: Open Graph wants a date and time, and this
+    # page knows only the day it covers (datePublished). The video's own time is
+    # the video's, not the article's, so it is not borrowed for this field.
+    og_article = f'<meta property="article:section" content="{E(tp_label)}">'
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
@@ -1026,7 +1040,7 @@ def build_article(a, live_topics):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{u}">
 <link rel="alternate" type="application/atom+xml" title="Trend Radar AI: latest stories" href="{BASE}feed.xml">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{og_article}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
@@ -1118,6 +1132,11 @@ def ensure_article_breadcrumb():
     for slug in sorted(os.listdir(adir)):
         page = os.path.join(adir, slug, "index.html")
         if not os.path.isfile(page):
+            continue
+        # A held page keeps every byte it has until an editor clears it: a new
+        # structured-data node changes how the page is read out, which is the same
+        # distribution question the Open Graph hold answers.
+        if slug in OG_HELD_PAGES:
             continue
         body = open(page, encoding="utf8").read()
         if "BreadcrumbList" in body:
@@ -1256,6 +1275,9 @@ def ensure_package_video(page, entry):
     if not changed:
         return False
     new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    # Re-find the block: the edits above (player, meta tags) move every offset after
+    # them, so the match taken before those edits no longer points at the script.
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
     body = body[:m.start(1)] + new_ld + body[m.end(1):]
     open(page, "w", encoding="utf8").write(body)
     return True
@@ -1270,6 +1292,69 @@ def ensure_package_videos():
             changed += 1
     return changed
 
+
+
+# Named-person obituary headlines. These four stay out of the Open Graph pass until
+# an editor has verified the source behind the headline: a wider preview is a
+# distribution decision, not a metadata one. This guard is for named-person
+# obituaries only, not for casualty or disaster articles, which this pass covers
+# like any other story.
+OG_HELD_PAGES = {
+    "pkg62-warren-buffett-dies",
+    "pkg64-michael-caine",
+    "pkg72-chi-mcbride-dies-at-65",
+    "pkg93-don-mclean-dies-at-81",
+}
+
+
+def ensure_article_og(only=None):
+    """Give every article page the Open Graph article tags it is missing.
+
+    og:type=article says the page is a story but not which section it sits in, so a
+    link preview drops it. Built pages get the tag from build_article(); a
+    hand-written package page states its section in its breadcrumb, so the same tag
+    is added from that. No article:published_time is added: these pages record the
+    day they cover, not a clock time, and Open Graph wants both. Idempotent;
+    returns how many pages changed.
+
+    A headline that asserts a death is held out of this pass and left exactly as it
+    is, for editorial review: the tag would widen how the page is previewed, and
+    that is not a call this change should make."""
+    changed = 0
+    adir = os.path.join(ROOT, "articles")
+    for d in sorted(os.listdir(adir)):
+        page = os.path.join(adir, d, "index.html")
+        if not os.path.isfile(page):
+            continue
+        if d in OG_HELD_PAGES:
+            continue
+        if only is not None and d not in only:
+            continue
+        body = open(page, encoding="utf8").read()
+        if "article:section" in body:
+            continue
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+        if not m:
+            continue
+        try:
+            graph = json.loads(m.group(1)).get("@graph") or []
+        except ValueError:
+            continue
+        section = None
+        for crumb in graph:
+            if isinstance(crumb, dict) and crumb.get("@type") == "BreadcrumbList":
+                items = crumb.get("itemListElement") or []
+                if len(items) > 1 and isinstance(items[1], dict):
+                    section = items[1].get("name")
+                break
+        if not section:
+            continue
+        tags = f'<meta property="article:section" content="{html.escape(section)}">'
+        anchor_tag = '<meta name="twitter:card"' if '<meta name="twitter:card"' in body else "</head>"
+        body = body.replace(anchor_tag, tags + anchor_tag, 1)
+        open(page, "w", encoding="utf8").write(body)
+        changed += 1
+    return changed
 
 
 def feed_articles():
@@ -1613,6 +1698,7 @@ def main():
         urls.append((u, by[slug][0]["date"]))
     ensure_article_breadcrumb()
     ensure_package_videos()
+    ensure_article_og()
     adir = os.path.join(ROOT, "articles")
     if os.path.isdir(adir):
         for a in sorted(os.listdir(adir)):
@@ -1642,12 +1728,12 @@ def main():
         if kind_row == "video":
             v = payload
             parts.append(
-                f"<entry><title>{html.escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{html.escape(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{html.escape(fit_words(v.get('desc','')))}</summary></entry>")
+                f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
         else:
             slug, title = payload
             url = f"{BASE}articles/{slug}/"
             parts.append(
-                f"<entry><title>{html.escape(title)}</title><link rel=\"alternate\" href=\"{html.escape(url)}\"/><id>{html.escape(url)}</id><updated>{_ts}</updated></entry>")
+                f"<entry><title>{xml_escape(title)}</title><link rel=\"alternate\" href=\"{xml_attr(url)}\"/><id>{xml_escape(url)}</id><updated>{_ts}</updated></entry>")
     ents = "".join(parts)
     atom = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Trend Radar AI: latest stories</title>'
         f'<subtitle>AI first, world trends. Short videos from Trend Radar AI.</subtitle><link rel="self" href="{BASE}feed.xml"/><link rel="alternate" href="{BASE}"/>'
