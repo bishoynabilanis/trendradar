@@ -832,23 +832,41 @@ ARTICLES = [
    ('The Guardian (Dec 2, 2026)', 'https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general')]
  },
  {
+  # Corrected 2026-12-21: the age in the first announcement was 65; the death
+  # certificate reported on 18 December gives 66. The page and its metadata carry
+  # 66, the embedded video still shows and says 65, and the page says so above the
+  # player. The slug keeps 65 so the URL, the OG image and mainEntityOfPage stay
+  # where they are.
   'slug': "pkg72-chi-mcbride-dies-at-65",
   'yt': "UCr7S8cknGA",
   'topic': ("world", "World News"),
-  'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
+  'title': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 66",
+  # The date this page's copy was corrected. It is deliberately not ART_MODIFIED:
+  # that table feeds art_lastmod(), which orders the More-from blocks and the hubs,
+  # and a correction must not push the page to the top of the site.
+  'updated': "2026-12-21",
+  'videoTitle': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
+  'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in early media reports; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video below still shows and says 65.",
+  'closing': "The script, voice and slides of the video are AI-generated. No real footage or people are shown. This page carries the corrected age and the sources behind it; the video below still carries the earlier figure.",
   'script': [
-   "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at the age of 65 (BBC; Variety).",
+   "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at 66 (People; Variety).",
+   "His death certificate, obtained by People and reported on 18 December, gives his age as 66. Earlier reports, including ours on 3 December, said 65.",
    "His son Courtney McBride confirmed the death to CBS News (BBC) and told TMZ it was \"very unexpected\" (Variety).",
-   "No cause of death has been given (Guardian).",
+   "The death certificate, reported on 18 December, recorded a natural manner of death (People; Deadline).",
    "McBride played principal Steven Harper on Boston Public from 2000 to 2004, and private investigator Emerson Cod on Pushing Daisies, before joining Hawaii Five-0 in 2013 until the show ended in 2020 (BBC).",
    "His film roles included Gone in 60 Seconds, The Terminal and I, Robot, and he appeared this year in the Netflix drama I Will Find You (BBC; Variety).",
    "Pushing Daisies creator Bryan Fuller led tributes, calling McBride the \"epitome of professionalism and comedic genius\" (BBC).",
-   "Sources were checked on December 3, 2026 at 17:06 Dubai time."
+   "Sources were checked on December 3, 2026 at 17:06 Dubai time.",
+   "Sources were checked again on December 21, 2026 at 17:55 Dubai time."
    ],
   'sources': [
    ("BBC News (Dec 3, 2026)", "https://www.bbc.com/news/articles/cr3wgzeq9pzeo"),
    ("Variety (Dec 2, 2026)", "https://variety.com/2026/tv/news/chi-mcbride-dead-hawaii-five-o-1236963635/"),
-   ("The Guardian (Dec 3, 2026)", "https://www.theguardian.com/tv-and-radio/2026/dec/03/chi-mcbride-dies-aged-65-actor-in-pushing-daisies-house-and-hawaii-five-o")
+   ("The Guardian (Dec 3, 2026)", "https://www.theguardian.com/tv-and-radio/2026/dec/03/chi-mcbride-dies-aged-65-actor-in-pushing-daisies-house-and-hawaii-five-o"),
+   ("People (Dec 18, 2026)", "https://people.com/chi-mcbride-cause-of-death-revealed-12300392"),
+   ("Variety (Dec 18, 2026)", "https://variety.com/2026/tv/news/chi-mcbride-cause-of-death-hawaii-five-o-1236963939/"),
+   ("Los Angeles Times (Dec 18, 2026)", "https://www.latimes.com/entertainment-arts/story/2026-12-18/chi-mcbride-cause-of-death-revealed-hawaii-five-0-actor"),
+   ("Deadline (Dec 18, 2026)", "https://deadline.com/2026/12/chi-mcbride-cause-of-death-hawaii-five-o-1237254744/")
    ]
  },
 {
@@ -1012,12 +1030,17 @@ def build_article(a, live_topics):
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": t, "item": u})
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
-         **({"datePublished": PUB} if PUB else {}), **({"dateModified": MOD} if MOD else {}), "inLanguage": "en",
+         **({"datePublished": PUB} if PUB else {}), **({"dateModified": a["updated"]} if a.get("updated") else ({"dateModified": MOD} if MOD else {})), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "citation": [s[1] for s in a["sources"]]},
-        {"@type": "VideoObject", "name": t, "description": desc, "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
+        # The player on the page is the upload it embeds, so the VideoObject names
+        # that upload. When a page's copy has moved past the video (a correction),
+        # the schema keeps the video's real title and drops the description rather
+        # than describing a cut that is not there.
+        {"@type": "VideoObject", "name": a.get("videoTitle") or t,
+         **({} if a.get("videoTitle") else {"description": desc}), "thumbnailUrl": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "contentUrl": yt, "embedUrl": f"https://www.youtube.com/embed/{a['yt']}", **({"uploadDate": UP} if UP else {})},
         {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
@@ -1031,6 +1054,9 @@ def build_article(a, live_topics):
     # A held page is built like any other - same canonical markup, same feed and
     # sitemap records - but the hold is on this one tag, so it is left out here.
     og_article = "" if a["slug"] in OG_HELD_PAGES else f'<meta property="article:section" content="{E(tp_label)}">'
+    # A correction is a block of its own, newline included, so a page without one
+    # keeps exactly the markup it had before this option existed.
+    correction_html = ('<p class="note">' + a["correction"] + '</p>' + chr(10)) if a.get("correction") else ""
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
@@ -1050,14 +1076,14 @@ def build_article(a, live_topics):
 <style>{ART_CSS}</style></head><body>
 <main><p><a href="{BASE}">Trend Radar AI</a> / {topic_html}</p>
 <article><h1>{E(t)}</h1>
-{f'<p><time datetime="{PUB}">{long_date(PUB)}</time></p>' if PUB else ""}
-<p class="note">{AI_NOTE}</p>
+{f'<p><time datetime="{PUB}">{long_date(PUB)}</time>' + (f' &middot; Updated <time datetime="{a["updated"]}">{long_date(a["updated"])}</time>' if a.get("updated") else '') + '</p>' if PUB else ""}
+{correction_html}<p class="note">{AI_NOTE}</p>
 {paras}
-<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(t)}" loading="lazy" allowfullscreen></iframe></div>
-<p>Watch on YouTube: <a href="{yt}">{E(t)}</a></p>
+<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{a['yt']}" title="{E(a.get("videoTitle") or t)}" loading="lazy" allowfullscreen></iframe></div>
+<p>{'Watch the original video on YouTube' if a.get("videoTitle") else 'Watch on YouTube'}: <a href="{yt}">{E(a.get("videoTitle") or t)}</a></p>
 <h2>Sources</h2>
 <ul>{srcs}</ul>
-<p class="note">{AI_NOTE} This page repeats what the video says and links the sources it used.</p>
+<p class="note">{E(a["closing"]) if a.get("closing") else AI_NOTE + " This page repeats what the video says and links the sources it used."}</p>
 <p>More trends daily: <a href="{CH}">Trend Radar AI on YouTube</a> and on X: <a href="{X_URL}" rel="noopener">{X_URL}</a></p>
 <p>Which trend should we cover next? Tell us in the comments on YouTube.</p>
 <h2>More from Trend Radar AI</h2>
