@@ -1028,7 +1028,9 @@ def build_article(a, live_topics):
     # No article:published_time here: Open Graph wants a date and time, and this
     # page knows only the day it covers (datePublished). The video's own time is
     # the video's, not the article's, so it is not borrowed for this field.
-    og_article = f'<meta property="article:section" content="{E(tp_label)}">'
+    # A held page is built like any other - same canonical markup, same feed and
+    # sitemap records - but the hold is on this one tag, so it is left out here.
+    og_article = "" if a["slug"] in OG_HELD_PAGES else f'<meta property="article:section" content="{E(tp_label)}">'
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
