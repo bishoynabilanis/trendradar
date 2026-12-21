@@ -1133,6 +1133,11 @@ def ensure_article_breadcrumb():
         page = os.path.join(adir, slug, "index.html")
         if not os.path.isfile(page):
             continue
+        # A held page keeps every byte it has until an editor clears it: a new
+        # structured-data node changes how the page is read out, which is the same
+        # distribution question the Open Graph hold answers.
+        if slug in OG_HELD_PAGES:
+            continue
         body = open(page, encoding="utf8").read()
         if "BreadcrumbList" in body:
             continue
@@ -1289,12 +1294,15 @@ def ensure_package_videos():
 
 
 
-# Headlines that assert a death. They stay out of the Open Graph pass until an
-# editor has checked the source behind the headline: widening how a page is
-# previewed is a distribution decision, not a metadata one.
+# Named-person obituary headlines. These four stay out of the Open Graph pass until
+# an editor has verified the source behind the headline: a wider preview is a
+# distribution decision, not a metadata one. This guard is for named-person
+# obituaries only, not for casualty or disaster articles, which this pass covers
+# like any other story.
 OG_HELD_PAGES = {
     "pkg62-warren-buffett-dies",
     "pkg64-michael-caine",
+    "pkg72-chi-mcbride-dies-at-65",
     "pkg93-don-mclean-dies-at-81",
 }
 
