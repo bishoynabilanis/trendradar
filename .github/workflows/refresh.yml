@@ -4,6 +4,7 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - generate.py
       - style.css
