@@ -1171,23 +1171,35 @@ def package_videos():
         return {}
     if not isinstance(data, dict):
         return {}
-    return {k: v for k, v in data.items()
-            if isinstance(k, str) and isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_-]{11}", v)}
+    out = {}
+    for slug, v in data.items():
+        if not isinstance(slug, str):
+            continue
+        # A bare string is the id alone; the object form carries the extras a
+        # VideoObject wants (the confirmed duration, a publish time).
+        entry = {"id": v} if isinstance(v, str) else dict(v or {})
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(entry.get("id", ""))):
+            continue
+        out[slug] = entry
+    return out
 
 
-def ensure_package_video(page, yt):
+def ensure_package_video(page, entry):
     """Give a hand-made article page the player and VideoObject the built pages carry.
 
     Built pages put a lazy youtube-nocookie player after the story and describe
-    the video in @graph. A package page has neither, so a reader who arrives from
-    the video description gets text only and the page never says which video it
-    is. This adds both, using the headline and description the page already
-    states, and drops the producer's "publishing today" line, which stops being
-    true once the player is there. Idempotent: a page that already has a player
-    is left alone. Returns True when the page changed."""
+    the video in @graph, including the uploadDate Google wants. A package page
+    has neither, so a reader who arrives from the video description gets text
+    only and the page never says which video it is. This adds both, using the
+    headline and description the page already states, and drops the producer's
+    "publishing today" line, which stops being true once the player is there.
+
+    Idempotent, and it also tops up a page that already got a player from an
+    earlier pass: a VideoObject without uploadDate is completed in place, and a
+    duration the producer confirmed is added if it is missing. Returns True when
+    the page changed."""
+    yt = entry["id"]
     body = open(page, encoding="utf8").read()
-    if "youtube-nocookie.com/embed/" in body:
-        return False
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
     if not m:
         return False
@@ -1204,19 +1216,42 @@ def ensure_package_video(page, yt):
     h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
     title = html.unescape(h1.group(1).strip()) if h1 else news.get("headline", "")
     desc = news.get("description", "")
-    E = html.escape
-    player = (f'<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{yt}" '
-              f'title="{E(title)}" loading="lazy" allowfullscreen></iframe></div>\n'
-              f'<p>Watch on YouTube: <a href="https://www.youtube.com/shorts/{yt}">{E(title)}</a></p>\n')
-    if "<h2>Sources</h2>" in body:
-        body = body.replace("<h2>Sources</h2>", player + "<h2>Sources</h2>", 1)
+    # The page states the day it covers; that is the publish day of its video.
+    day = entry.get("upload_date") or news.get("datePublished")
+    up = entry.get("upload_date") or (day + "T00:00:00+00:00" if day else None)
+    changed = False
+    if "youtube-nocookie.com/embed/" not in body:
+        E = html.escape
+        player = (f'<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/{yt}" '
+                  f'title="{E(title)}" loading="lazy" allowfullscreen></iframe></div>\n'
+                  f'<p>Watch on YouTube: <a href="https://www.youtube.com/shorts/{yt}">{E(title)}</a></p>\n')
+        if "<h2>Sources</h2>" in body:
+            body = body.replace("<h2>Sources</h2>", player + "<h2>Sources</h2>", 1)
+        else:
+            body = body.replace("</article>", player + "</article>", 1)
+        body = re.sub(r'<p class="note">The video for this story is publishing today[^<]*</p>\n?', "", body)
+        changed = True
+    vo = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "VideoObject"), None)
+    if vo is None:
+        vo = {"@type": "VideoObject", "name": title, "description": desc,
+              "thumbnailUrl": f"https://img.youtube.com/vi/{yt}/hqdefault.jpg",
+              "contentUrl": f"https://www.youtube.com/shorts/{yt}",
+              "embedUrl": f"https://www.youtube.com/embed/{yt}"}
+        if up:
+            vo["uploadDate"] = up
+        if entry.get("duration"):
+            vo["duration"] = entry["duration"]
+        graph.append(vo)
+        changed = True
     else:
-        body = body.replace("</article>", player + "</article>", 1)
-    body = re.sub(r'<p class="note">The video for this story is publishing today[^<]*</p>\n?', "", body)
-    graph.append({"@type": "VideoObject", "name": title, "description": desc,
-                  "thumbnailUrl": f"https://img.youtube.com/vi/{yt}/hqdefault.jpg",
-                  "contentUrl": f"https://www.youtube.com/shorts/{yt}",
-                  "embedUrl": f"https://www.youtube.com/embed/{yt}"})
+        if up and not vo.get("uploadDate"):
+            vo["uploadDate"] = up
+            changed = True
+        if entry.get("duration") and not vo.get("duration"):
+            vo["duration"] = entry["duration"]
+            changed = True
+    if not changed:
+        return False
     new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     body = body[:m.start(1)] + new_ld + body[m.end(1):]
     open(page, "w", encoding="utf8").write(body)
@@ -1226,9 +1261,9 @@ def ensure_package_video(page, yt):
 def ensure_package_videos():
     """Fill in the player for every package that has a confirmed video id."""
     changed = 0
-    for slug, yt in sorted(package_videos().items()):
+    for slug, entry in sorted(package_videos().items()):
         page = os.path.join(ROOT, "articles", slug, "index.html")
-        if os.path.isfile(page) and ensure_package_video(page, yt):
+        if os.path.isfile(page) and ensure_package_video(page, entry):
             changed += 1
     return changed
 

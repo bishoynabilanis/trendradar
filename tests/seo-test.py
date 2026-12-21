@@ -78,7 +78,7 @@ import tempfile
 FIX = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>T</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "T", "description": "D"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "T", "description": "D", "datePublished": "2026-12-21"}]}</script>
 </head><body><main><article><h1>T</h1>
 <p class="note">The video for this story is publishing today on the Trend Radar AI channel.</p>
 <p>Body.</p>
@@ -89,15 +89,23 @@ def fixture():
     p = os.path.join(d, "index.html")
     open(p, "w", encoding="utf8").write(FIX)
     return p
-check("an empty or short video id is never used", all(re.fullmatch(r"[A-Za-z0-9_-]{11}", v) for v in g.package_videos().values()))
+check("an empty or short video id is never used", all(re.fullmatch(r"[A-Za-z0-9_-]{11}", v["id"]) for v in g.package_videos().values()))
 pg = fixture()
-check("package page gains the player and VideoObject", g.ensure_package_video(pg, "dQw4w9WgXcQ"))
+check("package page gains the player and VideoObject", g.ensure_package_video(pg, {"id": "dQw4w9WgXcQ"}))
 _b = open(pg, encoding="utf8").read()
 check("the player sits above Sources", '<iframe' in _b and _b.index("<iframe") < _b.index("<h2>Sources</h2>"))
 check("the player is the lazy nocookie one", "youtube-nocookie.com/embed/dQw4w9WgXcQ" in _b and 'loading="lazy"' in _b)
 check("VideoObject reaches @graph", "VideoObject" in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', _b, re.S).group(1))["@graph"][1]["@type"])
 check("the publishing-today line goes once the video is there", "publishing today" not in _b)
-check("a second pass changes nothing", not g.ensure_package_video(pg, "dQw4w9WgXcQ"))
+_vo = [n for n in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', _b, re.S).group(1))["@graph"] if n["@type"] == "VideoObject"][0]
+check("VideoObject carries an uploadDate from the page date", _vo.get("uploadDate") == "2026-12-21T00:00:00+00:00")
+check("a second pass changes nothing", not g.ensure_package_video(pg, {"id": "dQw4w9WgXcQ"}))
+# a page that already has a player from an earlier pass is topped up, not skipped
+check("a duration the producer confirmed is added", g.ensure_package_video(pg, {"id": "dQw4w9WgXcQ", "duration": "PT37S"}))
+_b2 = open(pg, encoding="utf8").read()
+check("duration reaches @graph", '"duration": "PT37S"' in _b2)
+check("the top-up is idempotent too", not g.ensure_package_video(pg, {"id": "dQw4w9WgXcQ", "duration": "PT37S"}))
+check("one player only after the top-up", _b2.count("<iframe") == 1)
 # landmarks, favicon and badge contrast
 import os as _os, re as _re
 _pg = g.page("https://x/", "T", "d", "H", "l", [], [], "")
