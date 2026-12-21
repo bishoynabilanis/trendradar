@@ -1307,7 +1307,7 @@ OG_HELD_PAGES = {
 }
 
 
-def ensure_article_og():
+def ensure_article_og(only=None):
     """Give every article page the Open Graph article tags it is missing.
 
     og:type=article says the page is a story but not which section it sits in, so a
@@ -1327,6 +1327,8 @@ def ensure_article_og():
         if not os.path.isfile(page):
             continue
         if d in OG_HELD_PAGES:
+            continue
+        if only is not None and d not in only:
             continue
         body = open(page, encoding="utf8").read()
         if "article:section" in body:
