@@ -1276,7 +1276,11 @@ def ensure_package_video(page, entry):
             body = body.replace("<h2>Sources</h2>", player + "<h2>Sources</h2>", 1)
         else:
             body = body.replace("</article>", player + "</article>", 1)
-        body = re.sub(r'<p class="note">The video for this story is publishing today[^<]*</p>\n?', "", body)
+        # Either wording of the availability note goes once the player is there:
+        # the producer's "publishing today" line, and the neutral "not yet
+        # available" line a held story carries, which stops being true the moment
+        # the video is added.
+        body = re.sub(r'<p class="note">(?:The video for this story is publishing today|A short video for this story is not yet available)[^<]*</p>\n?', "", body)
         changed = True
     vo = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "VideoObject"), None)
     if vo is None:
