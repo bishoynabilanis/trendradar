@@ -833,10 +833,10 @@ ARTICLES = [
  },
  {
   # Corrected 2026-12-21: the age in the first announcement was 65; the death
-  # certificate reported on 18 December gives 66. The page and its metadata carry
-  # 66, the embedded video still shows and says 65, and the page says so above the
-  # player. The slug keeps 65 so the URL, the OG image and mainEntityOfPage stay
-  # where they are.
+  # certificate reported on 18 December gives 66. The page, its metadata and the
+  # embedded player's title carry 66; the video's own narration and slides still
+  # say 65, and the page says so above the player. The slug keeps 65 so the URL,
+  # the OG image and mainEntityOfPage stay where they are.
   'slug': "pkg72-chi-mcbride-dies-at-65",
   'yt': "UCr7S8cknGA",
   'topic': ("world", "World News"),
@@ -845,9 +845,9 @@ ARTICLES = [
   # that table feeds art_lastmod(), which orders the More-from blocks and the hubs,
   # and a correction must not push the page to the top of the site.
   'updated': "2026-12-21",
-  'videoTitle': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 65",
-  'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in early media reports; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video below still shows and says 65.",
-  'closing': "The script, voice and slides of the video are AI-generated. No real footage or people are shown. This page carries the corrected age and the sources behind it; the video below still carries the earlier figure.",
+  'videoTitle': "Chi McBride, Hawaii Five-0 and Boston Public Star, Dies at 66",
+  'correction': "<strong>Correction, 21 December 2026:</strong> Chi McBride was 66, not 65. Our report used the age given in early media reports; his death certificate, reported by People on 18 December and confirmed by Variety and the Los Angeles Times, gives 66. The headline and this page are corrected. The video's narration and slides still say 65.",
+  'closing': "The script, voice and slides of the video are AI-generated. No real footage or people are shown. This page carries the corrected age and the sources behind it; the video's narration still carries the earlier figure.",
   'script': [
    "Actor Chi McBride, best known as Captain Lou Grover on Hawaii Five-0, has died at 66 (People; Variety).",
    "His death certificate, obtained by People and reported on 18 December, gives his age as 66. Earlier reports, including ours on 3 December, said 65.",
