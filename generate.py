@@ -1032,7 +1032,8 @@ def build_article(a, live_topics):
         {"@type": "NewsArticle", "headline": t, "description": desc, "mainEntityOfPage": u,
          **({"datePublished": PUB} if PUB else {}), **({"dateModified": a["updated"]} if a.get("updated") else ({"dateModified": MOD} if MOD else {})), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
-         "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE},
+         "publisher": {"@type": "Organization", "name": "Trend Radar AI", "url": BASE,
+                       "logo": {"@type": "ImageObject", "url": f"{BASE.rstrip('/')}/og/index.png", "width": 1200, "height": 630}},
          "image": f"https://img.youtube.com/vi/{a['yt']}/hqdefault.jpg",
          "citation": [s[1] for s in a["sources"]]},
         # The player on the page is the upload it embeds, so the VideoObject names
@@ -1198,6 +1199,46 @@ def ensure_article_breadcrumb():
                                 if re.search(r"<h1>(.*?)</h1>", body, re.S) else slug),
                        "item": f"{BASE}articles/{slug}/"})
         graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+        new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+        body = body[:m.start(1)] + new_ld + body[m.end(1):]
+        open(page, "w", encoding="utf8").write(body)
+        changed += 1
+    return changed
+
+def ensure_article_publisher_logo():
+    """Give every article page the publisher logo Article structured data expects.
+
+    Google's Article guidance makes publisher.logo a required property, and the
+    pages carry a publisher with only a name and a url. Pages built by this file
+    already emit the logo; the hand-made ones (pkg79 onward) do not, so this adds
+    it in place and leaves every other byte alone. Held pages keep their bytes.
+    Idempotent: a publisher that already has a logo is skipped.
+    """
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return 0
+    logo = {"@type": "ImageObject", "url": f"{BASE.rstrip('/')}/og/index.png", "width": 1200, "height": 630}
+    changed = 0
+    for slug in sorted(os.listdir(adir)):
+        page = os.path.join(adir, slug, "index.html")
+        if not os.path.isfile(page) or slug in OG_HELD_PAGES:
+            continue
+        body = open(page, encoding="utf8").read()
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+        if not m:
+            continue
+        try:
+            ld = json.loads(m.group(1))
+        except ValueError:
+            continue
+        nodes = ld.get("@graph") if isinstance(ld.get("@graph"), list) else [ld]
+        art = next((n for n in nodes if isinstance(n, dict) and n.get("@type") == "NewsArticle"), None)
+        if not art:
+            continue
+        pub = art.get("publisher")
+        if not isinstance(pub, dict) or "logo" in pub:
+            continue
+        pub["logo"] = dict(logo)
         new_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
         body = body[:m.start(1)] + new_ld + body[m.end(1):]
         open(page, "w", encoding="utf8").write(body)
@@ -1776,6 +1817,7 @@ def main():
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, by[slug][0]["date"]))
     ensure_article_breadcrumb()
+    ensure_article_publisher_logo()
     ensure_package_videos()
     ensure_article_og()
     adir = os.path.join(ROOT, "articles")
