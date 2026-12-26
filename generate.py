@@ -1806,8 +1806,12 @@ def main():
     for _ts, kind_row, _key, payload in feed_rows:
         if kind_row == "video":
             v = payload
+            # The channel feed gives each video's exact publish time; videos.json keeps it as
+            # "ts". Emitting the day alone put up to twelve entries on the same midnight
+            # timestamp, which leaves a reader no way to order them.
+            v_ts = v.get("ts") or (v["date"] + "T00:00:00Z")
             parts.append(
-                f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v['date']}T00:00:00Z</updated><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
+                f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v_ts}</updated><published>{v_ts}</published><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
         else:
             slug, title = payload
             url = f"{BASE}articles/{slug}/"
