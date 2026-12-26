@@ -1178,7 +1178,14 @@ def ensure_article_breadcrumb():
             continue
         graph = ld.get("@graph")
         if not isinstance(graph, list):
-            continue
+            # A hand-written page can carry a single node instead of a @graph
+            # (elevenlabs-33b-valuation does). Wrapping it keeps the node's own
+            # fields byte for byte and gives the page the same graph shape the
+            # built pages have, so the breadcrumb has somewhere to go.
+            if not isinstance(ld.get("@type"), str):
+                continue
+            ld = {"@context": ld.get("@context", "https://schema.org"), "@graph": [ld]}
+            graph = ld["@graph"]
         sec = re.search(r'trendradar/([a-z-]+)/">', body)
         section = sec.group(1) if sec else None
         if not section or section not in SECTION_LABEL:
