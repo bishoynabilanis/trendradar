@@ -1790,6 +1790,32 @@ def refresh_follow_fallback(atom, path):
         file.write(page)
 
 
+def refresh_follow_topics(path, live):
+    """Put the site's topic hubs on the Follow page.
+
+    The Follow page is where the bio links land, and it listed five stories, the
+    roundup and the platforms - but no way into a topic, so a reader arriving from a
+    bio had to go back to the homepage to pick one. The links are written from TOPICS,
+    the same list the homepage block uses, so a renamed or dropped section cannot
+    leave a dead link behind."""
+    if not os.path.isfile(path):
+        return
+    # The roundup is linked from the block right above this one, so it is not repeated here.
+    links = "".join(f'<a href="{BASE}{s}/">{html.escape(l)}</a>'
+                    for s, l, *_ in TOPICS if s in live and s != ROUNDUP_SLUG)
+    with open(path, encoding="utf8") as file:
+        page = file.read()
+    start, end = "<!-- follow-topics:start -->", "<!-- follow-topics:end -->"
+    before, found, rest = page.partition(start)
+    _, closed, after = rest.partition(end)
+    if not (found and closed):
+        raise ValueError(f"Follow markers missing: {start}")
+    new = before + start + "\n" + links + "\n" + end + after
+    if new != page:
+        with open(path, "w", encoding="utf8") as file:
+            file.write(new)
+
+
 E_ = html.escape
 
 
@@ -1946,6 +1972,7 @@ def main():
         f'<id>{BASE}</id><updated>{feed_rows[0][0] if feed_rows else vids[0]["date"] + "T00:00:00Z"}</updated><author><name>Trend Radar AI</name></author>' + ents + "</feed>\n")
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf8").write(atom)
     refresh_follow_fallback(atom, os.path.join(ROOT, "follow", "index.html"))
+    refresh_follow_topics(os.path.join(ROOT, "follow", "index.html"), live)
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf8").write(build_404())
     print("videos:", len(vids), {s: len(by[s]) for s in by})
