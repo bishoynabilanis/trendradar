@@ -22,6 +22,9 @@ BASE = "https://bishoynabilanis.github.io/trendradar/"
 ROUNDUP_SLUG = "weekly-roundup"
 ROUNDUP_FROM = "2026-12-05"
 ROUNDUP_TITLE = "Weekly AI and Tech Roundup"
+# The roundup is linked from the home page and from every section hub, and from no
+# article: a reader who arrived on a story had no way to reach the week it belongs to.
+ROUNDUP_LINK = f'<p class="more-roundup"><a href="{BASE}weekly-roundup/">The weekly roundup</a></p>'
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -1094,6 +1097,7 @@ def build_article(a, live_topics):
 <p>Which trend should we cover next? Tell us in the comments on YouTube.</p>
 <h2>More from Trend Radar AI</h2>
 <div class="more">{others}</div>
+{ROUNDUP_LINK}
 </article></main>
 <footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
@@ -1350,6 +1354,33 @@ OG_HELD_PAGES = {
     "pkg72-chi-mcbride-dies-at-65",
     "pkg93-don-mclean-dies-at-81",
 }
+
+
+def ensure_roundup_link():
+    """Give a hand-made article page the roundup link the built pages carry.
+
+    Pages written by hand from a producer package have the same
+    <h2>More from Trend Radar AI</h2><div class="more"> block, so the link goes in
+    there, last, exactly as the template writes it. A page that already carries it is
+    skipped, so running the build twice changes nothing."""
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return 0
+    changed = 0
+    for slug in sorted(os.listdir(adir)):
+        page = os.path.join(adir, slug, "index.html")
+        if not os.path.isfile(page):
+            continue
+        body = open(page, encoding="utf8").read()
+        if f"{BASE}weekly-roundup/" in body:
+            continue
+        m = re.search(r'<div class="more">[\s\S]*?</div>', body)
+        if not m:
+            continue
+        body = body[:m.end()] + chr(10) + ROUNDUP_LINK + body[m.end():]
+        open(page, "w", encoding="utf8").write(body)
+        changed += 1
+    return changed
 
 
 def ensure_article_og(only=None):
@@ -1823,6 +1854,7 @@ def main():
     ensure_article_breadcrumb()
     ensure_package_videos()
     ensure_article_og()
+    ensure_roundup_link()
     adir = os.path.join(ROOT, "articles")
     if os.path.isdir(adir):
         for a in sorted(os.listdir(adir)):
