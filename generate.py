@@ -1634,7 +1634,7 @@ def article_sections():
             title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
         for slug, *_ in TOPICS:
             if f'href="{BASE}{slug}/"' in body:
-                out[slug].append((art_lastmod(d) or "", d, title))
+                out[slug].append((card_date(d), d, title))
                 break
     for slug in out:
         out[slug].sort(key=lambda r: (r[0], r[1]), reverse=True)
@@ -1693,7 +1693,14 @@ def article_hub_html(arts):
 
 def article_list_html():
     og_cards()
-    items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>{card_date(a["slug"])} &middot; Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>{card_date(d)} &middot; Article &middot; sources</span></a>' for d, tt in extra_articles())
+    rows = [(card_date(a["slug"]), a["slug"], html.escape(a["title"])) for a in ARTICLES]
+    rows += [(card_date(d), d, html.escape(tt)) for d, tt in extra_articles()]
+    # The section hubs list their stories newest first; the home page listed them in the
+    # order of the ARTICLES source, so the same story sat at a different place depending
+    # on which page you were on. Same key as article_sections(), so the two agree.
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    items = "".join(f'<a class="s" href="{BASE}articles/{s}/"><b>{t}</b><span>{d} &middot; Article &middot; sources</span></a>'
+                    for d, s, t in rows)
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
 

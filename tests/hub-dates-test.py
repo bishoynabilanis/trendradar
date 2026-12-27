@@ -100,12 +100,10 @@ for rel in pages:
             want = feed_date(slug)
             chk(want is not None, rel + ": " + slug + " has a date in the feed")
         chk(got == want, rel + ": card " + slug + " shows the article's own date (" + got + " vs " + str(want) + ")")
-    # The section hubs list their articles newest first, so their cards must be too. The
-    # home page's Articles section is built from the ARTICLES list in its own order, which
-    # is not a date order - that is a separate question from the date on the card, so it
-    # is not asserted here.
-    if rel != "index.html":
-        chk(seen_dates == sorted(seen_dates, reverse=True), rel + ": cards are listed newest first")
+    # The section hubs list their articles newest first, and the home page lists every
+    # article the site has, so it must be newest first too: the same story used to sit at
+    # a different place on the home page than on its own section.
+    chk(seen_dates == sorted(seen_dates, reverse=True), rel + ": cards are listed newest first")
 
 chk(total > 0, "the site lists article cards at all (%d)" % total)
 print("hub-dates-test " + ("FAIL %d of %d" % (fails, checks) if fails else "PASS %d checks" % checks))
