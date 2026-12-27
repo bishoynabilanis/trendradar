@@ -192,6 +192,36 @@ def fit_title(t, n=60):
     cut = body[:67].rsplit(" ", 1)[0].rstrip(" ,:;-|.")
     return cut + "..."
 
+ART_BRAND = " | Trend Radar AI"
+TITLE_STOP_WORDS = {"a", "an", "the", "in", "on", "at", "of", "for", "to", "with",
+                    "from", "as", "by", "and", "or", "but", "its", "his", "her",
+                    "their", "our", "is", "are", "was", "were", "be", "been",
+                    "after", "before", "over", "into", "than", "that", "this", "s"}
+
+
+def fit_article_title(t):
+    """The article page's title: the headline, then the site name.
+
+    fit_title() drops the brand to keep the tag short, which left 91 of the 96
+    article pages with no site name in the tab, the search result or a shared
+    link - while the home page, every hub and even the 404 carry it. Here the brand
+    stays and the headline gives way: cut at a word boundary to at most 45
+    characters, so headline plus brand never runs past 62."""
+    t = (t or "").strip()
+    if t.endswith(ART_BRAND):
+        t = t[:-len(ART_BRAND)].strip()
+    if len(t) <= 45:
+        return t + ART_BRAND
+    cut = t[:45].rsplit(" ", 1)[0]
+    while True:
+        trimmed = cut.rstrip(" ,:;-|.")
+        words = trimmed.split()
+        if len(words) > 1 and words[-1].lower() in TITLE_STOP_WORDS:
+            cut = " ".join(words[:-1])
+            continue
+        return (trimmed or t[:45]) + ART_BRAND
+
+
 def fit_desc(d, n=158):
     if len(d) <= n: return d
     return d[:n - 1].rsplit(" ", 1)[0].rstrip(" ,:;-|") + "."
@@ -1004,16 +1034,54 @@ ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-ms
     "pkg62-warren-buffett-dies": "2026-12-02", "pkg63-turkey-f35": "2026-12-02", "pkg64-michael-caine": "2026-12-02"}
 ART_MODIFIED = {}
 # Title-tag text for an article whose headline is longer than 70 characters (the headline itself stays in the h1).
-ART_TAGS = {"pkg78-venezuela-gonzalez-returns-exile": "Venezuela's Edmundo González Returns From Exile",
-    "pkg43-taiwan-local-elections-dpp-kmt": "Taiwan Local Elections (Preliminary): DPP 10, KMT 11 of 22",
-    "pkg47-indonesia-prabowo-ex-police-chief": "Indonesia's Prabowo Accuses Ex-Police Chief of Treason Plot",
-    "pkg51-trump-film-tv-production-legislation": "Trump: Legislation to Bring Film and TV Production Back to US",
-    "pkg53-caribbean-boat-strike": "SOUTHCOM: US Strike on Suspected Drug Boat in Caribbean Kills Six",
-    "pkg55-duterte-icc": "Duterte Pleads Not Guilty as ICC Crimes Against Humanity Trial Opens",
-    "pkg56-california-storm-flooding": "Southern California Braces for 'Life-Threatening' Flash Flooding",
-    "pkg58-davis-cup": "Italy Win Fourth Straight Davis Cup, Beating Spain in Bologna",
-    "pkg59-tpnw-nuclear-ban": "Nuclear Ban Treaty Holds First Review Conference at the UN",
-    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "Iran Says More Tankers Hit Sea Mines in Hormuz as US Blockade Goes On"}
+ART_TAGS = {
+    "pkg78-venezuela-gonzalez-returns-exile": "Venezuela's González returns from exile",
+    "pkg43-taiwan-local-elections-dpp-kmt": "Taiwan vote: DPP 10, KMT 11 (preliminary)",
+    "pkg47-indonesia-prabowo-ex-police-chief": "Prabowo accuses ex-police chief of treason",
+    "pkg51-trump-film-tv-production-legislation": "Trump: bill to bring film and TV back to US",
+    "pkg53-caribbean-boat-strike": "SOUTHCOM: US strike on suspected drug boat",
+    "pkg55-duterte-icc": "Duterte pleads not guilty at ICC trial",
+    "pkg56-california-storm-flooding": "California braces for flash flooding",
+    "pkg58-davis-cup": "Italy win fourth straight Davis Cup",
+    "pkg59-tpnw-nuclear-ban": "Nuclear ban treaty: first review conference",
+    "pkg76-iran-says-more-tankers-hit-mines-hormuz": "Iran says more tankers hit mines in Hormuz",
+    "pkg27-msf-gaza-clinic-strike": "Israeli strike kills MSF staff; army disputes",
+    "pkg29-uswnt-qualifies-2027-world-cup": "USWNT qualifies for 2027 World Cup",
+    "pkg31-hera-crater-asteroid-dimorphos": "Hera finds crater on asteroid Dimorphos",
+    "pkg32-argentina-central-bank-printing-money": "Argentina bans central bank money printing",
+    "pkg34-uganda-mrna-ebola-vaccine-trial": "Uganda starts Africa's first mRNA Ebola trial",
+    "pkg35-peru-mi17-helicopter-crash": "Peru military helicopter crash kills eight",
+    "pkg40-tirana-protest-clashes": "Tirana: 35 hospital visits, ministry says",
+    "pkg44-pakistan-troops-saudi-arabia": "Pakistan sends troops to Saudi, military says",
+    "pkg45-spain-election-right-wins-majority": "Spain: right wins majority, Sanchez concedes",
+    "pkg46-alaska-aleutian-quake-no-tsunami": "Alaska quake: tsunami warning, no tsunami",
+    "pkg48-hormuz-tanker-mine-strikes": "Iran says 3 tankers hit mines in Hormuz",
+    "pkg49-iran-rial-3-million-per-dollar": "Iran's rial hits record 3 million per dollar",
+    "pkg50-israel-death-penalty-first-case": "Israel: first death penalty for Palestinian",
+    "pkg52-kim-china-state-visit": "Kim Jong Un in first China visit since 1982",
+    "pkg57-shenzhou-23-return": "Pakistan's first astronaut on Shenzhou-23",
+    "pkg66-un-lebanon-war-crimes": "UN finds grounds Israel committed war crimes",
+    "pkg67-russia-strikes-ukraine-german-embassy": "Russian strikes kill at least 25 in Ukraine",
+    "pkg69-nvidia-lawyer-contradicts-huang": "Nvidia lawyer contradicts CEO, lawmakers say",
+    "pkg70-gaza-storm-kills-child-floods-tents": "Gaza storm kills 5-year-old, floods tents",
+    "pkg72-chi-mcbride-dies-at-65": "Chi McBride, Hawaii Five-0 star, dies at 66",
+    "pkg73-nepal-declares-3915-missing-dead": "Nepal declares 3,915 missing people dead",
+    "pkg75-trump-denies-hegseth-replacement": "Trump denies plan to replace Hegseth",
+    "pkg77-trump-63-pardons-commutations": "Trump signs 63 pardons and commutations",
+    "pkg114-iran-claims-patriot-hit-kuwait-base": "Iran says it hit Patriot battery in Kuwait",
+    "pkg221-kyiv-missile-strike-truce-expires": "Kyiv strike kills 1, hurts 14 as truce ends",
+    "pkg222-miami-flights-rerouted-cuba-special-operations": "Miami flights rerouted over Cuba operations",
+    "pkg223-finland-second-airspace-breach-porvoo": "Finland probes suspected Russian breach",
+    "pkg60-california-storm-deadly": "California storm: man, 72, presumed dead",
+    "pkg61-eurozone-inflation": "Euro zone inflation eases to 3.7%",
+    "pkg62-warren-buffett-dies": "Warren Buffett, 'Oracle of Omaha', dies at 96",
+    "pkg63-turkey-f35": "Trump: Turkey will get F-35s after S-400",
+    "pkg64-michael-caine": "Two-time Oscar winner Michael Caine dies, 93",
+    "pkg81-first-resources-no-buy-list": "Nestle, Bunge: First Resources on no-buy list",
+    "pkg83-thyssenkrupp-cash-burn-warning": "Thyssenkrupp falls 10% on cash burn warning",
+    "pkg84-nhn-payco-data-breach": "NHN Payco breach hits about 6 million users",
+    "pkg89-fed-raises-rates-2027-hikes": "Fed raises rates, signals more hikes in 2027"
+}
 
 def art_published(a): return ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
@@ -1029,7 +1097,11 @@ def build_article(a, live_topics):
     u = f"{BASE}articles/{a['slug']}/"
     yt = f"https://www.youtube.com/shorts/{a['yt']}"
     t = a["title"]
-    title = fit_title(ART_TAGS.get(a["slug"], t) + " | Trend Radar AI")
+    # The <title> tag carries the site name; the share tags do not. og:title and
+    # twitter:title already sit on a surface that names the site through og:site_name,
+    # the same reason the feed's entries keep the clean headline.
+    head = ART_TAGS.get(a["slug"], t)
+    title = fit_article_title(head)
     desc = art_desc(a)
     tp_slug, tp_label = a["topic"]
     topic_url = f"{BASE}{tp_slug}/" if tp_slug in live_topics else None
@@ -1077,8 +1149,8 @@ def build_article(a, live_topics):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{u}">
 <link rel="alternate" type="application/atom+xml" title="Trend Radar AI: latest stories" href="{BASE}feed.xml">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{og_article}
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">
+<meta property="og:title" content="{E(head)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{og_article}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(head)}"><meta name="twitter:description" content="{E(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{ldj}</script>
@@ -1152,6 +1224,41 @@ def page_date(slug):
     return m.group(1) if m else None
 
 SECTION_LABEL = {slug: label for slug, label, _t, _d, _k in TOPICS}
+
+def ensure_article_titles():
+    """Every article page says the site's name in its title.
+
+    Pages built from ARTICLES get it in the builder. The pages written by hand outside
+    that list did not, which is how 55 of the 96 ended up without it. A page that
+    already carries the brand is left exactly as it is - that title was written on
+    purpose. A page that does not gets fit_article_title(): the headline shortened at a
+    word boundary, or the short headline written for it in ART_TAGS where a cut would
+    lose the story."""
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return 0
+    changed = 0
+    for d in sorted(os.listdir(adir)):
+        p = os.path.join(adir, d, "index.html")
+        if not os.path.isfile(p):
+            continue
+        body = open(p, encoding="utf8").read()
+        m = re.search(r"<title>([^<]*)</title>", body)
+        if not m:
+            continue
+        cur = html.unescape(m.group(1))
+        if d not in ART_TAGS and cur.endswith(ART_BRAND):
+            # A page whose title was written with the brand already: leave it exactly
+            # as it is. A curated headline in ART_TAGS stays authoritative, so a fix
+            # to one reaches the page even after the first build gave it a title.
+            continue
+        new = fit_article_title(ART_TAGS.get(d, cur))
+        if new == cur:
+            continue
+        open(p, "w", encoding="utf8").write(body[:m.start(1)] + html.escape(new) + body[m.end(1):])
+        changed += 1
+    return changed
+
 
 def ensure_article_breadcrumb():
     """Give a hand-made article page the same BreadcrumbList the built pages carry.
@@ -1910,6 +2017,7 @@ def main():
                  extra_html=extra)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, roundup_updated() if slug == ROUNDUP_SLUG else by[slug][0]["date"]))
+    ensure_article_titles()
     ensure_article_breadcrumb()
     ensure_package_videos()
     ensure_article_og()
