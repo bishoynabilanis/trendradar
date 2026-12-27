@@ -1462,6 +1462,23 @@ def feed_articles():
         out.append((d, title, date))
     return out
 
+def article_summary(slug):
+    """The description the page itself carries, for the feed entry's <summary>.
+
+    Every article page states one in its meta description, written when the page was
+    built or shipped, so the feed repeats what the page already says instead of a
+    summary invented here. Empty when the page has none: an entry without a summary is
+    better than one with a sentence nobody approved."""
+    if slug == ROUNDUP_SLUG:
+        page = os.path.join(ROOT, ROUNDUP_SLUG, "index.html")
+    else:
+        page = os.path.join(ROOT, "articles", slug, "index.html")
+    if not os.path.isfile(page):
+        return ""
+    m = re.search(r'<meta name="description" content="([^"]*)"', open(page, encoding="utf8").read())
+    return re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
+
+
 def extra_articles():
     """Article pages that exist on disk but are not built from ARTICLES (written by hand): (slug, title)."""
     out = []
@@ -1900,8 +1917,13 @@ def main():
         else:
             slug, title = payload
             url = f"{BASE}{slug}/" if slug == ROUNDUP_SLUG else f"{BASE}articles/{slug}/"
+            # The video entries carry a summary and the article entries did not, so a
+            # reader following the feed saw headlines with nothing under them. The
+            # summary is the page's own description, not one written for the feed.
+            summary = article_summary(slug)
+            summary_tag = f"<summary>{xml_escape(summary)}</summary>" if summary else ""
             parts.append(
-                f"<entry><title>{xml_escape(title)}</title><link rel=\"alternate\" href=\"{xml_attr(url)}\"/><id>{xml_escape(url)}</id><updated>{_ts}</updated></entry>")
+                f"<entry><title>{xml_escape(title)}</title><link rel=\"alternate\" href=\"{xml_attr(url)}\"/><id>{xml_escape(url)}</id><updated>{_ts}</updated>{summary_tag}</entry>")
     ents = "".join(parts)
     atom = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Trend Radar AI: latest stories</title>'
         f'<subtitle>AI first, world trends. Short videos from Trend Radar AI.</subtitle><link rel="self" href="{BASE}feed.xml"/><link rel="alternate" href="{BASE}"/>'
