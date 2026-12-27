@@ -1701,7 +1701,7 @@ def article_list_html():
     rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
     items = "".join(f'<a class="s" href="{BASE}articles/{s}/"><b>{t}</b><span>{d} &middot; Article &middot; sources</span></a>'
                     for d, s, t in rows)
-    return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
+    return f'<section id="articles"><h2>Articles</h2><p class="sub">Each story with its sources.</p><div class="steps">{items}</div></section>'
 
 
 # Hand-written video descriptions for a package whose script opener is a single sentence
