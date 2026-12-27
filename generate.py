@@ -1214,6 +1214,14 @@ def ensure_article_breadcrumb():
         changed += 1
     return changed
 
+def card_date(slug):
+    """The date an article card shows: the same one the feed and the sitemap order by.
+
+    A card that says only "Article" makes a hub of fifty-five stories look undated, and
+    a reader cannot tell what is new. The date is the page's own, never a second table."""
+    return feed_date(slug) or ""
+
+
 def feed_date(slug):
     """The date the feed orders an article by: the recorded one, else the page's."""
     return art_lastmod(slug) or page_date(slug)
@@ -1678,13 +1686,14 @@ def article_hub_html(arts):
     if not arts:
         return ""
     items = "".join(
-        f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(t)}</b><span>Article &middot; sources</span></a>'
-        for _, d, t in arts)
+        f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(t)}</b>'
+        f'<span>{d_date} &middot; Article &middot; sources</span></a>'
+        for d_date, d, t in arts)
     return f'<section id="articles"><h2>Articles in this section</h2><p class="sub">Each story with its sources.</p><div class="steps">{items}</div></section>'
 
 def article_list_html():
     og_cards()
-    items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>Article &middot; sources</span></a>' for d, tt in extra_articles())
+    items = "".join(f'<a class="s" href="{BASE}articles/{a["slug"]}/"><b>{html.escape(a["title"])}</b><span>{card_date(a["slug"])} &middot; Article &middot; sources</span></a>' for a in ARTICLES) + "".join(f'<a class="s" href="{BASE}articles/{d}/"><b>{html.escape(tt)}</b><span>{card_date(d)} &middot; Article &middot; sources</span></a>' for d, tt in extra_articles())
     return f'<section id="articles"><h2>Articles</h2><p class="sub">Each video with its sources.</p><div class="steps">{items}</div></section>'
 
 
