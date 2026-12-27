@@ -1830,7 +1830,12 @@ def main():
             if os.path.isfile(ap):
                 urls.append((f"{BASE}articles/{a}/", art_lastmod(a)))
     if os.path.isfile(os.path.join(ROOT, "follow", "index.html")):
-        urls.append((f"{BASE}follow/", None))
+        # The Follow page is the one page with no date of its own: its two blocks are the
+        # newest three videos and the newest five stories, rebuilt from the feed. Its last
+        # change is therefore the newest thing it shows, taken from the same lists rather
+        # than assumed - a date written by hand here went stale the first time it moved.
+        follow_dates = [v["date"] for v in vids[:3]] + [d for _, _, d in feed_articles()]
+        urls.append((f"{BASE}follow/", max(follow_dates) if follow_dates else None))
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
