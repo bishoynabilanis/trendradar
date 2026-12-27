@@ -10,12 +10,18 @@ def xml_attr(value):
     """Escape a value for an XML attribute: element text never needs a quote escape,
     but a href in double quotes does, and an ampersand always does."""
     return xml_escape(str(value), {'"': "&quot;"})
-from datetime import date
+from datetime import date, timedelta
 from xml.etree import ElementTree
 
 CHANNEL_ID = "UC9d29f-6iINvwI5yzrlgnnQ"
 CH = "https://www.youtube.com/@TrendRadarAI"
 BASE = "https://bishoynabilanis.github.io/trendradar/"
+# The weekly roundup is the site's recurring "come back" page. Its video list stops at
+# the last roundup video; everything published after that date belongs on the page, and
+# the page belongs in the feed, so a reader following the feed learns it was updated.
+ROUNDUP_SLUG = "weekly-roundup"
+ROUNDUP_FROM = "2026-12-05"
+ROUNDUP_TITLE = "Weekly AI and Tech Roundup"
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -1578,6 +1584,44 @@ def article_sections():
         out[slug].sort(key=lambda r: (r[0], r[1]), reverse=True)
     return out
 
+def roundup_stories():
+    """Every article on the site published after the last roundup: (date, slug, title), newest first.
+
+    The source is the same one the feed and the sitemap read - the articles/ directory -
+    so the page cannot list a story the site does not have."""
+    rows = [(d, slug, title) for slug, title, d in feed_articles() if d > ROUNDUP_FROM]
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    return rows
+
+
+def roundup_updated():
+    """The day the roundup now covers up to: its newest story, or the last roundup video."""
+    rows = roundup_stories()
+    return rows[0][0] if rows else ROUNDUP_FROM
+
+
+def roundup_html():
+    """The stories since the last roundup, grouped by the week they were published in."""
+    rows = roundup_stories()
+    if not rows:
+        return ""
+    weeks = {}
+    for d, slug, title in rows:
+        day = date.fromisoformat(d)
+        start = (day - timedelta(days=day.weekday())).isoformat()
+        weeks.setdefault(start, []).append((d, slug, title))
+    blocks = []
+    for start in sorted(weeks, reverse=True):
+        items = "".join(
+            f'<a class="s" href="{BASE}articles/{slug}/"><b>{html.escape(title)}</b>'
+            f'<span>{d} &middot; Article &middot; sources</span></a>'
+            for d, slug, title in weeks[start])
+        blocks.append(f'<h3>Week of {start}</h3><div class="steps">{items}</div>')
+    return ('<section id="stories"><h2>Stories since the last roundup</h2>'
+            f'<p class="sub">Every story published on the site since {ROUNDUP_FROM}, newest first.</p>'
+            + "".join(blocks) + "</section>")
+
+
 def article_hub_html(arts):
     """The section's own articles, listed on the section page.
 
@@ -1770,11 +1814,12 @@ def main():
             continue
         os.makedirs(d, exist_ok=True)
         u = f"{BASE}{slug}/"
+        extra = roundup_html() if slug == ROUNDUP_SLUG else article_hub_html(arts_by_section.get(slug, []))
         p = page(u, hub_title(slug, label, by[slug]), trend_desc(desc, by[slug]), f"{label} <span>on Trend Radar</span>", desc, by[slug], live, slug,
                  extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u}],
-                 extra_html=article_hub_html(arts_by_section.get(slug, [])))
+                 extra_html=extra)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
-        urls.append((u, by[slug][0]["date"]))
+        urls.append((u, roundup_updated() if slug == ROUNDUP_SLUG else by[slug][0]["date"]))
     ensure_article_breadcrumb()
     ensure_package_videos()
     ensure_article_og()
@@ -1801,6 +1846,9 @@ def main():
     # bytes and the scheduled refresh commits nothing.
     feed_rows = [(v.get("ts") or v["date"] + "T00:00:00Z", "video", v["id"], v) for v in vids[:30]]
     feed_rows += [(d + "T00:00:00Z", "article", slug, (slug, title)) for slug, title, d in feed_articles()]
+    # The roundup is a page, not an article, and it is rewritten as stories land. It goes
+    # in like an article, dated the newest story it carries, so a feed reader sees it.
+    feed_rows.append((roundup_updated() + "T00:00:00Z", "article", ROUNDUP_SLUG, (ROUNDUP_SLUG, ROUNDUP_TITLE)))
     feed_rows.sort(key=lambda r: (r[0], r[1], r[2]), reverse=True)
     parts = []
     for _ts, kind_row, _key, payload in feed_rows:
@@ -1814,7 +1862,7 @@ def main():
                 f"<entry><title>{xml_escape(clean(v['title']))}</title><link rel=\"alternate\" href=\"{xml_attr(v['url'])}\"/><id>yt:video:{v['id']}</id><updated>{v_ts}</updated><published>{v_ts}</published><summary>{xml_escape(fit_words(v.get('desc','')))}</summary></entry>")
         else:
             slug, title = payload
-            url = f"{BASE}articles/{slug}/"
+            url = f"{BASE}{slug}/" if slug == ROUNDUP_SLUG else f"{BASE}articles/{slug}/"
             parts.append(
                 f"<entry><title>{xml_escape(title)}</title><link rel=\"alternate\" href=\"{xml_attr(url)}\"/><id>{xml_escape(url)}</id><updated>{_ts}</updated></entry>")
     ents = "".join(parts)
