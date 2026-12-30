@@ -14,6 +14,10 @@ on:
       # (pkg99 on 2026-12-04 while pkg100+ were live).
       - articles/**
       - og/**
+      # articles_videos.txt is the staged-article switch: adding one line publishes one
+      # article. Without it here, that line waited for the next 6-hourly cron instead of
+      # rebuilding, which is the whole point of the switch.
+      - articles_videos.txt
       # A change to this workflow must validate itself on the same run.
       - .github/workflows/refresh.yml
 permissions:
@@ -23,6 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Tests
+        # A green run has to mean the gate held, not only that the build finished.
+        run: |
+          set -e
+          for t in tests/*.py; do echo "== $t"; python3 "$t"; done
       - name: Build pages
         run: python3 generate.py
       - name: Commit changes
