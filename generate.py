@@ -1547,10 +1547,16 @@ def ensure_blog_footer():
     """Put the blog link in the footer of every page that is missing it.
 
     The home, the hubs and the built articles get it from their templates; the
-    hand-written package pages are patched here, before </footer>. A page that
-    already carries the link is skipped, so running the build twice changes
-    nothing. Returns how many pages changed."""
+    hand-written package pages are patched here. The position is fixed: right
+    after the YouTube channel link, the same place the template writes it, so
+    every footer reads the same whichever tool wrote the page. A page that
+    already carries the link in that position is skipped, and a page that carries
+    it anywhere else is moved, so running the build twice changes nothing.
+    Returns how many pages changed."""
     changed = 0
+    link = f'<a href="{BLOG_URL}">Blog</a>'
+    misplaced = f' &middot; {link}</footer>'
+    yt = f'<a href="{CH}">YouTube channel</a>'
     for root, _dirs, files in os.walk(ROOT):
         if os.sep + ".git" in root or os.sep + "og" in root:
             continue
@@ -1559,13 +1565,21 @@ def ensure_blog_footer():
                 continue
             page = os.path.join(root, name)
             body = open(page, encoding="utf8").read()
-            # the per-article line also contains BLOG_URL, so look for the footer
-            # link itself or those pages would be skipped
-            if f'<a href="{BLOG_URL}">Blog</a>' in body or "</footer>" not in body:
+            if "</footer>" not in body:
                 continue
-            body = body.replace("</footer>", f' &middot; <a href="{BLOG_URL}">Blog</a></footer>', 1)
-            open(page, "w", encoding="utf8").write(body)
-            changed += 1
+            before = body
+            # an earlier pass appended it at the end of the footer; move it
+            body = body.replace(misplaced, "</footer>", 1)
+            if f'{yt} &middot; {link}' not in body:
+                if yt in body:
+                    body = body.replace(yt, f'{yt} &middot; {link}', 1)
+                else:
+                    # a footer with no links at all (the follow page): the blog is the
+                    # only link there, so it cannot sit in the wrong place
+                    body = body.replace("</footer>", f' &middot; {link}</footer>', 1)
+            if body != before:
+                open(page, "w", encoding="utf8").write(body)
+                changed += 1
     return changed
 
 
