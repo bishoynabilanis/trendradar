@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  # A pull request has to prove the staged-article gate still holds before it can merge:
+  # the test job runs there, the build and commit job stays on main.
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -23,7 +27,7 @@ on:
 permissions:
   contents: write
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +36,12 @@ jobs:
         run: |
           set -e
           for t in tests/*.py; do echo "== $t"; python3 "$t"; done
+  build:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Build pages
         run: python3 generate.py
       - name: Commit changes
