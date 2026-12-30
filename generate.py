@@ -16,6 +16,23 @@ from xml.etree import ElementTree
 CHANNEL_ID = "UC9d29f-6iINvwI5yzrlgnnQ"
 CH = "https://www.youtube.com/@TrendRadarAI"
 BASE = "https://bishoynabilanis.github.io/trendradar/"
+
+def png_size(path, default=(1200, 630)):
+    """The card's real pixel size, read from its PNG header.
+
+    ogp.me makes og:image:width and og:image:height official, and a preview that
+    is told the size can lay the card out before downloading it (idea 264). The
+    numbers come from the file, not from a constant, so a card that is redrawn at
+    another size cannot ship a lie."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(24)
+        if head[:8] == b"\x89PNG\r\n\x1a\n" and head[12:16] == b"IHDR":
+            return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    except OSError:
+        pass
+    return default
+
 # The weekly roundup is the site's recurring "come back" page. Its video list stops at
 # the last roundup video; everything published after that date belongs on the page, and
 # the page belongs in the feed, so a reader following the feed learns it was updated.
@@ -284,6 +301,7 @@ STORY_FILTER_SCRIPT = '''<script>
 def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=None, extra_html="", desc_cap=158):
     title, desc = fit_title(title), fit_desc(desc, desc_cap)
     og_image = "tech-section.png" if active == "tech" else "index.png"
+    og_w, og_h = png_size("og/" + og_image)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Trend Radar AI", "item": BASE}]
     if url != BASE: crumbs.append({"@type": "ListItem", "position": 2, "name": h1_plain(h1), "item": url})
     ld = jsonld(vs, (extra_ld or []) + [{"@type": "BreadcrumbList", "itemListElement": crumbs}])
@@ -328,7 +346,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="theme-color" content="#050b1a">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
-<meta property="og:image" content="{BASE}og/{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{BASE}og/{og_image}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}"><meta property="og:image:alt" content="{html.escape(title)}">
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}{skip_css}{STORY_FILTER_CSS if filter_label else ""}{feed_css}</style></head><body>{skip_link}
 <header{' class="hero"' if hero else ''}><div class="radar"></div><div class="w">
@@ -1135,6 +1153,7 @@ def build_article(a, live_topics):
     # A held page is built like any other - same canonical markup, same feed and
     # sitemap records - but the hold is on this one tag, so it is left out here.
     og_article = "" if a["slug"] in OG_HELD_PAGES else f'<meta property="article:section" content="{E(tp_label)}">'
+    og_w, og_h = png_size("og/" + a["slug"] + ".png")
     # A correction is a block of its own, newline included, so a page without one
     # keeps exactly the markup it had before this option existed.
     correction_html = ('<p class="note">' + a["correction"] + '</p>' + chr(10)) if a.get("correction") else ""
@@ -1149,7 +1168,7 @@ def build_article(a, live_topics):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{u}">
 <link rel="alternate" type="application/atom+xml" title="Trend Radar AI: latest stories" href="{BASE}feed.xml">
-<meta property="og:title" content="{E(head)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{og_article}
+<meta property="og:title" content="{E(head)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Trend Radar AI"><meta property="og:image" content="{BASE}og/{a['slug']}.png"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}"><meta property="og:image:alt" content="{E(head)}">{og_article}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(head)}"><meta name="twitter:description" content="{E(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
@@ -2085,5 +2104,60 @@ def main():
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf8").write(build_404())
     print("videos:", len(vids), {s: len(by[s]) for s in by})
 
+
+
+def normalize_og_pages():
+    """Give every page's link preview the picture's size and alt text.
+
+    The article pages are published by another process, not by this generator, so
+    they cannot be fixed in a template. This runs on every refresh and repairs the
+    head in place: og:image:width and og:image:height come from the card's own PNG
+    header (or YouTube's 480x360 for the older video-era pages), og:image:alt is the
+    page's own og:title, duplicates are removed and a tag fragment left as text is
+    cleaned. It is idempotent: a second run changes nothing (idea 264)."""
+    import re as _re
+    changed = 0
+    for dirpath, _dirs, files in os.walk(ROOT):
+        if "index.html" not in files:
+            continue
+        path = os.path.join(dirpath, "index.html")
+        try:
+            html = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        m = _re.search(r'<meta property="og:image" content="([^"]+)"\s*(/?)>', html)
+        if not m:
+            continue
+        url, slash = m.group(1), m.group(2)
+        close = " />" if slash else ">"
+        title = _re.search(r'<meta property="og:title" content="([^"]*)"', html)
+        alt = title.group(1) if title else ""
+        if url.startswith(BASE + "og/"):
+            w, h = png_size(os.path.join(ROOT, url[len(BASE):]))
+        elif "ytimg.com" in url or "img.youtube.com" in url:
+            w, h = 480, 360
+        else:
+            continue
+        block = (f'<meta property="og:image" content="{url}"{close}'
+                 f'<meta property="og:image:width" content="{w}"{close}'
+                 f'<meta property="og:image:height" content="{h}"{close}'
+                 f'<meta property="og:image:alt" content="{alt}"{close}')
+        # Values, not one exact string: a page that already says the right thing in
+        # its own line layout is left byte-identical (a second run changes nothing).
+        have_w = _re.findall(r'<meta property="og:image:width" content="(\d+)"', html)
+        have_h = _re.findall(r'<meta property="og:image:height" content="(\d+)"', html)
+        have_a = _re.findall(r'<meta property="og:image:alt" content="([^"]*)"', html)
+        if have_w == [str(w)] and have_h == [str(h)] and have_a == [alt]:
+            continue
+        new = _re.sub(r'<meta property="og:image:(?:width|height|alt)"[^>]*>\s*', "", html)
+        new = _re.sub(r'<meta property="og:image" content="' + _re.escape(url) + r'"\s*/?>', block, new, count=1)
+        new = _re.sub(r'(<meta property="og:image:alt"[^>]*>)\s*/?>\s*', r"\1", new)
+        if new != html:
+            open(path, "w", encoding="utf-8").write(new)
+            changed += 1
+    print(f"og image: {changed} page(s) updated")
+
+
 if __name__ == "__main__":
     main()
+    normalize_og_pages()
