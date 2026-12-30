@@ -1782,6 +1782,16 @@ def roundup_updated():
     return rows[0][0] if rows else ROUNDUP_FROM
 
 
+def stamp(d):
+    """A date the reader sees and a machine can read: the same day inside <time datetime>.
+
+    The roundup printed its dates as plain text, so nothing in the markup said "this is
+    when the story was published" - the one thing Google's byline-date guidance asks a
+    collection page to state (idea 266). A story with no date gets no <time> rather than
+    a guessed one."""
+    return f'<time datetime="{d}">{d}</time>' if d else ""
+
+
 def roundup_html():
     """The stories since the last roundup, grouped by the week they were published in."""
     rows = roundup_stories()
@@ -1796,9 +1806,9 @@ def roundup_html():
     for start in sorted(weeks, reverse=True):
         items = "".join(
             f'<a class="s" href="{BASE}articles/{slug}/"><b>{html.escape(title)}</b>'
-            f'<span>{d} &middot; Article &middot; sources</span></a>'
+            f'<span>{stamp(d)} &middot; Article &middot; sources</span></a>'
             for d, slug, title in weeks[start])
-        blocks.append(f'<h3>Week of {start}</h3><div class="steps">{items}</div>')
+        blocks.append(f'<h3>Week of {stamp(start)}</h3><div class="steps">{items}</div>')
     return ('<section id="stories"><h2>Stories since the last roundup</h2>'
             f'<p class="sub">Every story published on the site since {ROUNDUP_FROM}, newest first.</p>'
             + "".join(blocks) + "</section>")
@@ -2032,7 +2042,9 @@ def main():
         u = f"{BASE}{slug}/"
         extra = roundup_html() if slug == ROUNDUP_SLUG else article_hub_html(arts_by_section.get(slug, []))
         p = page(u, hub_title(slug, label, by[slug]), trend_desc(desc, by[slug]), f"{label} <span>on Trend Radar</span>", desc, by[slug], live, slug,
-                 extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u}],
+                 extra_ld=org + [{"@type": "CollectionPage", "name": title, "url": u,
+                                   **({"dateModified": roundup_updated(), "datePublished": ROUNDUP_FROM}
+                                      if slug == ROUNDUP_SLUG else {})}],
                  extra_html=extra)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(p)
         urls.append((u, roundup_updated() if slug == ROUNDUP_SLUG else by[slug][0]["date"]))

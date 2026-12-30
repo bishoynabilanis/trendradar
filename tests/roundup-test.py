@@ -37,12 +37,14 @@ page_path = os.path.join(ROOT, "weekly-roundup", "index.html")
 chk(os.path.isfile(page_path), "the roundup page exists")
 page = open(page_path, encoding="utf8").read()
 if bad == "1":
-    page = page.replace('<span>2026-12-26 &middot;', '<span>2026-12-01 &middot;', 1)
+    page = page.replace('<span><time datetime="2026-12-26">2026-12-26</time> &middot;',
+                        '<span><time datetime="2026-12-01">2026-12-01</time> &middot;', 1)
 if bad == "2":
     page = page.replace(f'href="{BASE}articles/pkg224-sheikh-hasina-return-benapole-dec-28/"',
                         f'href="{BASE}articles/pkg999-not-a-real-page/"', 1)
 if bad == "5":
-    page = page.replace("<h3>Week of 2026-12-21</h3>", "<h3>Week of 2026-12-23</h3>", 1)
+    page = page.replace('<h3>Week of <time datetime="2026-12-21">2026-12-21</time></h3>',
+                        '<h3>Week of <time datetime="2026-12-23">2026-12-23</time></h3>', 1)
 
 feed_path = os.path.join(ROOT, "feed.xml")
 chk(os.path.isfile(feed_path), "the feed exists")
@@ -59,7 +61,7 @@ chk(start > 0, "the page carries the stories section")
 section = page[start:] if start > 0 else ""
 stories = re.findall(
     r'<a class="s" href="' + re.escape(BASE) + r'articles/([a-z0-9-]+)/"><b>([^<]*)</b>'
-    r'<span>(\d{4}-\d{2}-\d{2})', section)
+    r'<span><time datetime="(\d{4}-\d{2}-\d{2})">', section)
 chk(len(stories) > 0, "the section lists stories (found %d)" % len(stories))
 chk("since " + FROM in section, "the section names the date it starts from")
 
@@ -79,14 +81,14 @@ slugs = [s for s, _, _ in stories]
 chk(len(set(slugs)) == len(slugs), "no story is listed twice")
 
 # 3. weeks: Monday starts, in order, and each story sits inside its own week
-weeks = re.findall(r"<h3>Week of (\d{4}-\d{2}-\d{2})</h3>", section)
+weeks = re.findall(r'<h3>Week of <time datetime="(\d{4}-\d{2}-\d{2})">', section)
 chk(len(weeks) > 0, "the section is grouped by week")
 chk(all(date.fromisoformat(w).weekday() == 0 for w in weeks), "every week starts on a Monday")
 chk(weeks == sorted(weeks, reverse=True), "weeks are listed newest first")
-blocks = re.split(r"<h3>Week of (\d{4}-\d{2}-\d{2})</h3>", section)[1:]
+blocks = re.split(r'<h3>Week of <time datetime="(\d{4}-\d{2}-\d{2})">', section)[1:]
 for i in range(0, len(blocks) - 1, 2):
     week = date.fromisoformat(blocks[i])
-    in_week = re.findall(r"<span>(\d{4}-\d{2}-\d{2})", blocks[i + 1])
+    in_week = re.findall(r'<span><time datetime="(\d{4}-\d{2}-\d{2})">', blocks[i + 1])
     chk(all(week <= date.fromisoformat(d) <= week + timedelta(days=6) for d in in_week),
         "every story in the week of %s is dated inside it" % blocks[i])
 
