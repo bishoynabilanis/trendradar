@@ -1482,7 +1482,10 @@ def art_videos():
             parts = [x.strip() for x in line.split("\t")]
             ok = len(parts) in (2, 3) and parts[0] and parts[1]
             if ok and len(parts) == 3:
-                ok = bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", parts[2]))
+                try:
+                    date.fromisoformat(parts[2])  # a real date, not just the shape of one
+                except ValueError:
+                    ok = False
             if not ok:
                 # A line the build cannot read would silently publish nothing, so it stops the build.
                 raise SystemExit("articles_videos.txt line %d is not slug<TAB>video_id[<TAB>YYYY-MM-DD]: %r"

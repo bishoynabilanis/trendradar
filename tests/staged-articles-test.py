@@ -62,6 +62,14 @@ else:
 chk(STAGED[1] in broken and "articles_videos.txt" in broken,
     "a line without a tab stops the build and names itself, instead of publishing nothing in silence")
 
+try:
+    with_videos("%s\t%s\t2027-02-30\n" % (SAMPLE, SAMPLE_ID), generate.art_videos)
+except SystemExit as e:
+    bad_date = str(e)
+else:
+    bad_date = ""
+chk("2027-02-30" in bad_date, "a date column that is not a real date stops the build")
+
 # 1b. a third column carries the date the article really went live, and wins over the plan.
 got = with_videos("%s\t%s\t2027-01-09\n" % (SAMPLE, SAMPLE_ID), generate.art_videos)
 chk(got == {SAMPLE: (SAMPLE_ID, "2027-01-09")}, "an optional third column carries the real publish date")
