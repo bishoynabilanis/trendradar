@@ -1,0 +1,3 @@
+# Live articles: one line per article, slug<TAB>video_id[<TAB>YYYY-MM-DD].
+# A slug that is not here has no page and is listed nowhere until its line is added.
+# The optional third column is the date the article really went live; it wins over the planned date.
