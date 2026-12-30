@@ -371,7 +371,7 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 <section><div class="cta"><h2>Never miss a trend</h2><p>{"Follow new videos as they are published." if feed_link else "New videos every day."}</p><a class="btn yt" href="{CH}?sub_confirmation=1">Subscribe free</a>{feed_link}</div></section>
 {share_html}</div></main>
 <a class="bar" href="{CH}?sub_confirmation=1">Subscribe to Trend Radar AI</a>
-<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BLOG_URL}">Blog</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="https://x.com/TrendRadarAIHQ" rel="noopener">https://x.com/TrendRadarAIHQ</a></footer>
 {STORY_FILTER_SCRIPT if filter_label else ""}</body></html>'''
 
 # ---- per-video article pages: built only from each video's cleared script and sources ----
@@ -1115,6 +1115,23 @@ def long_date(d):
 
 VIDEO_UPLOAD = {}  # video id -> upload time from the channel feed
 
+# The written blog is where the same daily story is also published as a post.
+# The site never linked it: a reader who arrived on a story could not reach the
+# blog, and the blog never reached the site. BLOG_URL is the footer line; the
+# map holds only the articles whose post embeds the very same upload, so a
+# per-article link is never a guess.
+BLOG_URL = "https://trendradarai-news.blogspot.com/"
+BLOG_POSTS = {
+ "pkg221-kyiv-missile-strike-truce-expires": ("https://trendradarai-news.blogspot.com/2026/12/kyiv-strike-1-killed-14-hurt-after.html", "Kyiv Strike: 1 Killed, 14 Hurt After Truce Ends"),
+ "pkg222-miami-flights-rerouted-cuba-special-operations": ("https://trendradarai-news.blogspot.com/2026/12/miami-flights-rerouted-as-us-cites-cuba.html", "Miami Flights Rerouted as US Cites Cuba Operations"),
+ "pkg223-finland-second-airspace-breach-porvoo": ("https://trendradarai-news.blogspot.com/2026/12/finland-probes-second-suspected-russian.html", "Finland Probes Second Suspected Russian Airspace Breach"),
+ "pkg224-sheikh-hasina-return-benapole-dec-28": ("https://trendradarai-news.blogspot.com/2026/12/hasina-plans-return-to-bangladesh-on.html", "Hasina Plans Return to Bangladesh on Dec 28"),
+ "pkg301-cuba-havana-naval-base-strike": ("https://trendradarai-news.blogspot.com/2026/12/32-bombs-hit-havana-base.html", "32 Bombs Hit Havana Base"),
+ "pkg302-houthi-four-attacks-saudi-energy-abha": ("https://trendradarai-news.blogspot.com/2026/12/4-houthi-attacks-on-saudi.html", "4 Houthi Attacks on Saudi"),
+ "pkg303-kyiv-strikes-before-new-year-truce": ("https://trendradarai-news.blogspot.com/2026/12/kyiv-hit-before-new-truce.html", "Kyiv Hit Before New Truce"),
+ "pkg304-hormuz-two-tankers-explosions-irgc": ("https://trendradarai-news.blogspot.com/2026/12/2-tankers-ablaze-in-hormuz.html", "2 Tankers Ablaze in Hormuz"),
+}
+
 def build_article(a, live_topics):
     PUB, MOD, UP = art_published(a), art_modified(a), VIDEO_UPLOAD.get(a["yt"])
     u = f"{BASE}articles/{a['slug']}/"
@@ -1162,6 +1179,9 @@ def build_article(a, live_topics):
     # A correction is a block of its own, newline included, so a page without one
     # keeps exactly the markup it had before this option existed.
     correction_html = ('<p class="note">' + a["correction"] + '</p>' + chr(10)) if a.get("correction") else ""
+    # Same upload on both properties: the post is the written twin of this page.
+    blog_html = ('<p>Read this story on the blog: <a href="' + BLOG_POSTS[a["slug"]][0] + '">'
+                 + E(BLOG_POSTS[a["slug"]][1]) + '</a></p>') if a["slug"] in BLOG_POSTS else ""
     topic_html = f'<a href="{E(topic_url)}">{E(tp_label)}</a>' if topic_url else f'<span>{E(tp_label)}</span>'
     paras = "".join(f"<p>{E(s)}</p>" for s in a["script"])
     srcs = "".join(f'<li><a href="{E(h)}" rel="noopener">{E(n)}</a></li>' for n, h in a["sources"])
@@ -1190,12 +1210,13 @@ def build_article(a, live_topics):
 <ul>{srcs}</ul>
 <p class="note">{E(a["closing"]) if a.get("closing") else AI_NOTE + " This page repeats what the video says and links the sources it used."}</p>
 <p>More trends daily: <a href="{CH}">Trend Radar AI on YouTube</a> and on X: <a href="{X_URL}" rel="noopener">{X_URL}</a></p>
+{blog_html}
 <p>Which trend should we cover next? Tell us in the comments on YouTube.</p>
 <h2>More from Trend Radar AI</h2>
 <div class="more">{others}</div>
 {ROUNDUP_LINK}
 </article></main>
-<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BLOG_URL}">Blog</a> &middot; <a href="{BASE}follow/">Follow</a> &middot; X: <a href="{X_URL}" rel="noopener">{X_URL}</a></footer>
 </body></html>'''
 
 def more_from(a):
@@ -1517,6 +1538,74 @@ def ensure_roundup_link():
         if not m:
             continue
         body = body[:m.end()] + chr(10) + ROUNDUP_LINK + body[m.end():]
+        open(page, "w", encoding="utf8").write(body)
+        changed += 1
+    return changed
+
+
+def ensure_blog_footer():
+    """Put the blog link in the footer of every page that is missing it.
+
+    The home, the hubs and the built articles get it from their templates; the
+    hand-written package pages are patched here. The position is fixed: right
+    after the YouTube channel link, the same place the template writes it, so
+    every footer reads the same whichever tool wrote the page. A page that
+    already carries the link in that position is skipped, and a page that carries
+    it anywhere else is moved, so running the build twice changes nothing.
+    Returns how many pages changed."""
+    changed = 0
+    link = f'<a href="{BLOG_URL}">Blog</a>'
+    misplaced = f' &middot; {link}</footer>'
+    yt = f'<a href="{CH}">YouTube channel</a>'
+    for root, _dirs, files in os.walk(ROOT):
+        if os.sep + ".git" in root or os.sep + "og" in root:
+            continue
+        for name in files:
+            if name != "index.html":
+                continue
+            page = os.path.join(root, name)
+            body = open(page, encoding="utf8").read()
+            if "</footer>" not in body:
+                continue
+            before = body
+            # an earlier pass appended it at the end of the footer; move it
+            body = body.replace(misplaced, "</footer>", 1)
+            if f'{yt} &middot; {link}' not in body:
+                if yt in body:
+                    body = body.replace(yt, f'{yt} &middot; {link}', 1)
+                else:
+                    # a footer with no links at all (the follow page): the blog is the
+                    # only link there, so it cannot sit in the wrong place
+                    body = body.replace("</footer>", f' &middot; {link}</footer>', 1)
+            if body != before:
+                open(page, "w", encoding="utf8").write(body)
+                changed += 1
+    return changed
+
+
+def ensure_article_blog_link():
+    """Give a hand-written article page the link to its own blog post.
+
+    Built pages get the line from build_article(); a package page written by hand
+    gets it here, right after the "More trends daily" line, which every article
+    page carries. Only the slugs in BLOG_POSTS are touched - those are the posts
+    that embed the very same upload. Idempotent; returns how many pages changed."""
+    changed = 0
+    adir = os.path.join(ROOT, "articles")
+    if not os.path.isdir(adir):
+        return 0
+    for slug, (url, title) in sorted(BLOG_POSTS.items()):
+        page = os.path.join(adir, slug, "index.html")
+        if not os.path.isfile(page):
+            continue
+        body = open(page, encoding="utf8").read()
+        if url in body:
+            continue
+        line = f'<p>Read this story on the blog: <a href="{url}">{html.escape(title)}</a></p>'
+        m = re.search(r"<p>More trends daily:[\s\S]*?</p>", body)
+        if not m:
+            continue
+        body = body[:m.end()] + chr(10) + line + body[m.end():]
         open(page, "w", encoding="utf8").write(body)
         changed += 1
     return changed
@@ -1993,7 +2082,7 @@ def build_404():
 <ul>{latest}</ul>
 <p>More trends daily: <a href="{CH}">Trend Radar AI on YouTube</a> and on X: <a href="{X_URL}" rel="noopener">{X_URL}</a></p>
 </main>
-<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BASE}follow/">Follow</a></footer>
+<footer>Trend Radar AI &middot; <a href="{CH}">YouTube channel</a> &middot; <a href="{BLOG_URL}">Blog</a> &middot; <a href="{BASE}follow/">Follow</a></footer>
 </body></html>'''
 
 
@@ -2058,6 +2147,8 @@ def main():
     ensure_package_videos()
     ensure_article_og()
     ensure_roundup_link()
+    ensure_article_blog_link()
+    ensure_blog_footer()
     adir = os.path.join(ROOT, "articles")
     if os.path.isdir(adir):
         for a in sorted(os.listdir(adir)):
