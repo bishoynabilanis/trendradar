@@ -378,6 +378,43 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg301-cuba-havana-naval-base-strike", "yt": "sGFY4IqdnMM", "topic": ('world', 'World News'),
+  "title": "32 Bombs Hit Havana Base",
+  "script": ["US F-35 fighter jets bombed a Cuban naval base in the port of Havana in the early hours of 28 December, in what President Donald Trump called a \"precision strike\" on a military facility in a naval shipyard, USA Today and the BBC reported.",
+   "US officials said the operation began at 02:00 EST (07:00 GMT) and was launched from outside Cuban airspace. Trump said the jets dropped 32 bombs and that all hit their intended targets, and that the strike was carried out at night to minimise the risk of casualties.",
+   "According to Trump and senior administration officials, the target was a budding Cuban drone programme that threatened the United States. Cuba's President Miguel Diaz-Canel said one person had been injured in a strike he called \"limited but completely unjustified\".",
+   "At an emergency meeting of the UN Security Council on 29 December, Cuba's ambassador disputed the US position, and China and Russia condemned the attack, USA Today and Kyodo reported. Trump defended the operation at a meeting with Latin American leaders at Mar-a-Lago."],
+  "sources": [("BBC", "https://www.bbc.com/news/articles/ckg55yr1yv29o"),
+   ("AP", "https://apnews.com/live/cuba-us-strike-attack-trump-protests-12-29-2026"),
+   ("USA Today", "https://www.usatoday.com/story/news/world/2026/12/29/us-strikes-cuba-what-to-know/93410966007/"),
+   ("Kyodo News", "https://english.kyodonews.net/articles/-/95871")]},
+{"slug": "pkg302-houthi-four-attacks-saudi-energy-abha", "yt": "5fs7J8UedAg", "topic": ('middle-east', 'Middle East'),
+  "title": "4 Houthi Attacks on Saudi",
+  "script": ["Yemen's Houthis claimed four attacks on energy facilities and an airport in Saudi Arabia, and warned that all Saudi ports along the Red Sea should be evacuated immediately, Al Jazeera and Anadolu reported.",
+   "Houthi military spokesman Yahya Saree said the group targeted an energy storage facility in Najran in southern Saudi Arabia, causing a \"massive fire\", and another storage facility in Al-Madaya in south-western Jazan province, which also caught fire.",
+   "The group said it also hit a Saudi Aramco pumping station east of Yanbu and Abha International Airport, alleging the airport attack disrupted air traffic, according to a statement carried by Saba, the Houthi-run news agency.",
+   "There was no Saudi confirmation of the claimed attacks. Saudi Arabia's civil defence issued an all-clear in Jazan province after warning residents of a potential danger, and the Saudi-led coalition said it had destroyed facilities the Houthis used to assemble missile and drone components."],
+  "sources": [("Al Jazeera", "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports"),
+   ("Anadolu Agency", "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126"),
+   ("Saba (Houthi-run)", "https://www.saba.ye/en/news3871811.htm")]},
+{"slug": "pkg303-kyiv-strikes-before-new-year-truce", "yt": "mZwWJxc6vmA", "topic": ('world', 'World News'),
+  "title": "Kyiv Hit Before New Truce",
+  "script": ["Russia launched a new air attack on Kyiv shortly after midnight on 30 December, hours before a US-brokered two-day New Year truce was due to start, DW and RFE/RL reported.",
+   "At least four loud explosions were heard in the city minutes after Ukraine's air force warned that ballistic missiles were heading for the capital. Mayor Vitali Klitschko said hits were recorded at two sites on the eastern bank of the Dnipro, including a social services building, and that falling drone debris hit a garage complex.",
+   "At least three people were hurt in Kyiv, according to DW. In Boryspil, in the Kyiv region, at least one person was killed and another injured in a Russian strike, the head of the regional military administration, Tymur Tkachenko, said.",
+   "President Volodymyr Zelensky had warned that Russia would strike before the pause. A prisoner-of-war exchange between the two countries was also scheduled, RFE/RL reported."],
+  "sources": [("DW", "https://www.dw.com/en/russia-attacks-kyiv-ahead-of-new-year-ceasefire/a-80318087"),
+   ("RFE/RL", "https://www.rferl.org/a/russia-attacks-ukraine-ahead-of-ceasefire-and-pow-exchange/33930537.html"),
+   ("The Guardian", "https://www.theguardian.com/world/2026/dec/30/ukraine-war-briefing-russian-air-strikes-hit-kyiv-ahead-of-new-year-ceasefire")]},
+{"slug": "pkg304-hormuz-two-tankers-explosions-irgc", "yt": "2GPDSYVFD10", "topic": ('middle-east', 'Middle East'),
+  "title": "2 Tankers Ablaze in Hormuz",
+  "script": ["Iran's Islamic Revolutionary Guard Corps said two oil tankers exploded and caught fire in waters east and west of the Strait of Hormuz after smuggling oil through unauthorised and fabricated routes south of the waterway, IRNA and Iran International reported.",
+   "One tanker exploded near the Musandam Peninsula in Oman, east of the strait, and the second caught fire west of it, according to an IRGC navy statement. The IRGC did not identify the vessels, say what caused the explosions or give details on the safety of their crews.",
+   "The IRGC navy warned tanker owners, operators and shipping companies against cooperating with the United States in oil-smuggling operations through the Strait of Hormuz, saying the consequences would go beyond the site of the violation, IRNA reported.",
+   "Separately, US President Donald Trump said Iran is \"desperate to make a Deal\" but is \"holding out\" because of Democratic threats of \"retribution\" once the party takes control of Congress on 3 January, Al Jazeera reported."],
+  "sources": [("IRNA", "https://www2.irna.ir/en/news/86363221/"),
+   ("Iran International", "https://www.iranintl.com/en/202612300580"),
+   ("Al Jazeera", "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages")]},
  {"slug": "pkg26-us-disables-ship-iran-blockade", "yt": "HTWeyfD2sAk", "topic": ("middle-east", "Middle East"),
   "title": "CENTCOM: US disables ship over Iran blockade",
   "script": ["CENTCOM said Friday, November 27, a US military aircraft disabled a commercial ship Thursday, November 26, that it says tried to run the naval blockade of Iran.",
@@ -1012,7 +1049,11 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
            ".more a{display:block;padding:10px 0}footer{margin:2em 0 1em;color:#b9c7ea;font-size:15px}")
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
-ART_DESCS = {"pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe).",
+ART_DESCS = {
+    "pkg301-cuba-havana-naval-base-strike": "Cuba strike: US F-35s dropped 32 bombs on a naval base at the port of Havana, a strike Cuba's president called limited but completely unjustified.",
+    "pkg302-houthi-four-attacks-saudi-energy-abha": "Yemen's Houthis say they carried out four attacks on Saudi energy facilities and Abha airport, and warned all Saudi Red Sea ports should be evacuated.",
+    "pkg303-kyiv-strikes-before-new-year-truce": "Ukraine: Russia struck Kyiv with ballistic missiles hours before a two-day New Year truce, hurting at least three people and killing one in Boryspil.",
+    "pkg304-hormuz-two-tankers-explosions-irgc": "Strait of Hormuz: Iran's Revolutionary Guard says two oil tankers exploded and caught fire after smuggling oil through unauthorised routes.","pkg47-indonesia-prabowo-ex-police-chief": "President Prabowo accused ex-police chief Listyo Sigit Prabowo of a treason plot to remove him and of wanting to kill him (AP, Straits Times, Jakarta Globe).",
     "pkg50-israel-death-penalty-first-case": "Israeli military prosecutors will seek the death penalty for a Palestinian prisoner, the first case under an amended law (Al Jazeera, Telegraph, Anadolu).",
     "pkg51-trump-film-tv-production-legislation": "President Trump says he is working on legislation to bring film and TV production back to the United States (Deadline, Reuters via CNBC TV18).",
     "pkg55-duterte-icc": "Former Philippine president Rodrigo Duterte pleaded not guilty to crimes against humanity as his ICC trial opened in The Hague (ICC).",
@@ -1030,7 +1071,11 @@ def art_desc(a):
 
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
-ART_PUBLISHED = {"pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-msf-gaza-clinic-strike": "2026-11-28",
+ART_PUBLISHED = {
+    "pkg301-cuba-havana-naval-base-strike": "2026-12-30",
+    "pkg302-houthi-four-attacks-saudi-energy-abha": "2026-12-30",
+    "pkg303-kyiv-strikes-before-new-year-truce": "2026-12-30",
+    "pkg304-hormuz-two-tankers-explosions-irgc": "2026-12-30","pkg26-us-disables-ship-iran-blockade": "2026-11-28", "pkg27-msf-gaza-clinic-strike": "2026-11-28",
     "pkg28-ai-labs-encryption-rumors": "2026-11-28", "pkg29-uswnt-qualifies-2027-world-cup": "2026-11-28",
     "pkg30-el-nino-floods-peru-ecuador": "2026-11-28", "pkg31-hera-crater-asteroid-dimorphos": "2026-11-28",
     "pkg32-argentina-central-bank-printing-money": "2026-11-28", "pkg33-openai-countersues-apple-trade-secrets": "2026-11-28",
