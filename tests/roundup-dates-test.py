@@ -21,6 +21,12 @@ BAD = os.environ.get("ROUNDUP_DATES_BAD") == "1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://bishoynabilanis.github.io/trendradar/"
 
+spec = importlib.util.spec_from_file_location("gen", os.path.join(ROOT, "generate.py"))
+g = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(g)
+ROUNDUP_PUBLISHED = g.ROUNDUP_PUBLISHED
+ROUNDUP_FROM = g.ROUNDUP_FROM
+
 fails = 0
 checks = 0
 
@@ -66,6 +72,14 @@ chk(ld is not None, "the page carries a CollectionPage node")
 if ld:
     chk('"dateModified"' in ld.group(0), "the CollectionPage carries dateModified")
     chk('"datePublished"' in ld.group(0), "the CollectionPage carries datePublished")
+    # The publication date is the page's own first day, not the window it lists: the
+    # window moves every cycle and would re-date the page's birthday each time.
+    m = re.search(r'"datePublished": "([0-9-]+)"', ld.group(0))
+    chk(m is not None and m.group(1) == ROUNDUP_PUBLISHED,
+        f"the CollectionPage's datePublished is the page's first day ({ROUNDUP_PUBLISHED}), not the window start")
+    m = re.search(r'"dateModified": "([0-9-]+)"', ld.group(0))
+    newest = max((d for _s, d in stamped), default=None)
+    chk(m is not None and m.group(1) == newest, f"the CollectionPage's dateModified is its newest story ({newest})")
 
 print(f"roundup dates: {'FAIL ' + str(fails) + ' of ' + str(checks) if fails else 'ok (' + str(checks) + ' checks)'}")
 sys.exit(1 if fails else 0)
