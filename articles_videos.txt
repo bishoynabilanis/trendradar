@@ -1,0 +1,2 @@
+# Live articles: one line per article, slug<TAB>video_id.
+# A slug that is not here has no page and is listed nowhere until its line is added.
