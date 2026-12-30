@@ -1475,13 +1475,19 @@ def art_videos():
     so a page can never appear before its video is public."""
     out = {}
     if os.path.isfile(ART_VIDEOS_FILE):
-        for line in open(ART_VIDEOS_FILE, encoding="utf8"):
+        for n, line in enumerate(open(ART_VIDEOS_FILE, encoding="utf8"), 1):
             line = line.rstrip("\n")
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
-            parts = line.split("\t")
-            if len(parts) == 2 and parts[0].strip() and parts[1].strip():
-                out[parts[0].strip()] = parts[1].strip()
+            parts = [x.strip() for x in line.split("\t")]
+            ok = len(parts) in (2, 3) and parts[0] and parts[1]
+            if ok and len(parts) == 3:
+                ok = bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", parts[2]))
+            if not ok:
+                # A line the build cannot read would silently publish nothing, so it stops the build.
+                raise SystemExit("articles_videos.txt line %d is not slug<TAB>video_id[<TAB>YYYY-MM-DD]: %r"
+                                 % (n, line))
+            out[parts[0]] = (parts[1], parts[2] if len(parts) == 3 else None)
     return out
 
 
@@ -1506,7 +1512,65 @@ def art_is_live(slug):
     return slug not in ART_STAGED or slug in art_videos()
 
 
-def art_published(a): return ART_PUBLISHED.get(a["slug"])
+def art_video_id(slug):
+    got = art_videos().get(slug)
+    return got[0] if got else None
+
+
+def art_live_date(slug):
+    """The date an activated article really went live, when its line carries one."""
+    got = art_videos().get(slug)
+    return got[1] if got else None
+
+
+def articles_to_build(articles=None):
+    """The ARTICLES entries the site should have a page for, each with its video id."""
+    articles = ARTICLES if articles is None else articles
+    vids = art_videos()
+    out = []
+    for a in articles:
+        if a["slug"] in ART_STAGED and not vids.get(a["slug"]):
+            if a.get("yt"):
+                raise SystemExit("staged article %s carries its own video id but has no line in "
+                                 "articles_videos.txt; the file is the switch - add the line or drop the id"
+                                 % a["slug"])
+            continue
+        vid = (vids.get(a["slug"]) or (None,))[0] or a.get("yt")
+        if vid:
+            out.append((a, vid))
+    return out
+
+
+def check_staged_state(articles=None, root=None):
+    """Stop the build when the staged list and the pages on disk disagree.
+
+    A staged article whose line left articles_videos.txt but whose page is still on
+    disk is the dangerous case: the page stays reachable and the feed, the sitemap and
+    the section hubs keep pointing at it. Deleting it automatically would be worse - a
+    line lost in a bad merge would delete a live page - so the build refuses to run and
+    says which slugs are in that state."""
+    articles = ARTICLES if articles is None else articles
+    root = ROOT if root is None else root
+    vids = art_videos()
+    orphans, undated = [], []
+    for a in articles:
+        slug = a["slug"]
+        page = os.path.join(root, "articles", slug, "index.html")
+        if slug in ART_STAGED and not vids.get(slug) and os.path.isfile(page):
+            orphans.append(slug)
+        if slug not in ART_STAGED and not vids.get(slug) and not a.get("yt"):
+            dt = ART_PUBLISHED.get(slug, "")
+            if dt and dt > date.today().isoformat():
+                undated.append(slug)
+    if orphans:
+        raise SystemExit("staged article(s) have a page on disk but no line in articles_videos.txt: "
+                         + ", ".join(orphans)
+                         + " - restore the slug<TAB>video_id line, or delete the page by hand if it should be gone")
+    if undated:
+        raise SystemExit("future-dated article(s) are neither staged nor given a video id: " + ", ".join(undated))
+
+
+def art_published(a): return art_live_date(a["slug"]) or ART_PUBLISHED.get(a["slug"])
 def art_modified(a): return ART_MODIFIED.get(a["slug"])
 
 def long_date(d):
@@ -2167,10 +2231,13 @@ def og_cards():
         d.text((70, 588), 'bishoynabilanis.github.io/trendradar', font=f_s, fill=SUB)
         im.save(os.path.join(ROOT, 'og', slug + '.png'))
     os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
+    live = art_videos()
     for a in ARTICLES:
         p = os.path.join(ROOT, 'og', a['slug'] + '.png')
-        if not os.path.exists(p):
-            dt = ART_PUBLISHED.get(a['slug'], '')
+        # A staged article draws its card when it is activated, and redraws it if the real
+        # publish date differs from the planned one, so the card never carries a stale date.
+        if not os.path.exists(p) or (a['slug'] in ART_STAGED and a['slug'] in live):
+            dt = art_published(a) or '' 
             draw(a['slug'], a['title'], a['topic'][1], dt or art_lastmod(a['slug']) or '')
     for slug, tt in extra_articles():
         p = os.path.join(ROOT, 'og', slug + '.png')
@@ -2183,11 +2250,8 @@ def og_cards():
 
 
 def build_articles(live_topics):
-    vids = art_videos()
-    for a in ARTICLES:
-        vid = vids.get(a["slug"]) or a.get("yt")
-        if not art_is_live(a["slug"]) or not vid:
-            continue  # staged, not published: no page until its line lands in articles_videos.txt
+    check_staged_state()
+    for a, vid in articles_to_build():
         d = os.path.join(ROOT, "articles", a["slug"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(build_article(dict(a, yt=vid), live_topics))
