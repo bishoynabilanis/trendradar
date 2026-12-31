@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A staged article has no page and no mention until its line in articles_videos.txt.
+"""A staged article has no page and no mention until its line in articles_videos.txt,
+and has both once the line is there.
 
 Run: python3 tests/staged-articles-test.py
 
@@ -125,9 +126,19 @@ msg, kept = orphan_check()
 chk(SAMPLE in msg and "articles_videos.txt" in msg, "a page without its line fails the build and names the slug")
 chk(kept, "the page is left alone for a person to decide, never deleted by the build")
 
-# 5. the real repo: staged articles have no page and are mentioned nowhere.
-staged_pages = [s for s in STAGED if os.path.isfile(os.path.join(ROOT, "articles", s, "index.html"))]
-chk(staged_pages == [], "no staged article has a page on disk: %r" % (staged_pages,))
+# 5. the real repo: a staged article without a line has no page and is mentioned nowhere;
+#    one whose line is in articles_videos.txt is live, and its page carries that video id.
+#    Activation is the line alone, so the stock leaves ART_STAGED one slot at a time and this
+#    test has to read the switch, not assume the whole stock is still dark.
+live = {s: v for s, (v, _d) in generate.art_videos().items() if s in set(STAGED)}
+pending = [s for s in STAGED if s not in live]
+staged_pages = [s for s in pending if os.path.isfile(os.path.join(ROOT, "articles", s, "index.html"))]
+chk(staged_pages == [], "no staged article without a line has a page on disk: %r" % (staged_pages,))
+for slug, vid in sorted(live.items()):
+    page = os.path.join(ROOT, "articles", slug, "index.html")
+    chk(os.path.isfile(page), "activated staged article %s has a page" % slug)
+    body = open(page, encoding="utf8", errors="ignore").read() if os.path.isfile(page) else ""
+    chk(vid in body, "activated staged article %s carries its video id %s" % (slug, vid))
 
 
 def mentioned(slug):
@@ -143,9 +154,9 @@ def mentioned(slug):
     return hits
 
 
-leaks = {s: mentioned(s) for s in STAGED}
+leaks = {s: mentioned(s) for s in pending}
 leaks = {s: h for s, h in leaks.items() if h}
-chk(not leaks, "no staged slug appears in the home page, the feed, the sitemap or a section hub: %r" % (leaks,))
+chk(not leaks, "no staged slug without a line appears in the home page, the feed, the sitemap or a hub: %r" % (leaks,))
 
 # 6. the repo itself passes the build-time state check.
 try:
