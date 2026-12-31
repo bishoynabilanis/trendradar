@@ -2,3 +2,4 @@
 # A slug that is not here has no page and is listed nowhere until its line is added.
 # The optional third column is the date the article really went live; it wins over the planned date.
 pkge01-five-oil-chokepoints	HeaK47m0Azg
+pkge02-suez-vs-the-cape	QWRcQTuwErE
