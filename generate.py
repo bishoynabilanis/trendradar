@@ -416,7 +416,7 @@ ARTICLES = [
    "The pipelines that could move oil around the strait are far smaller. Saudi Aramco's East-West crude oil pipeline and Abu Dhabi's pipeline together could provide about 4.7 million barrels a day of bypass capacity in a disruption, the EIA estimates.",
    "Two more lines are meant to narrow the gap. The UAE plans to build another 1.5 million barrels a day pipeline from the Jebel Dhanna export terminal to Fujairah by 2027. Iran's Goreh-Jask pipeline and the Jask export terminal, opened in 2021, have an effective capacity of around 0.3 million barrels a day.",
    "LNG has no bypass at all: 11.4 billion cubic feet a day, more than 20% of global LNG trade, transited Hormuz in 1H25, mostly from Qatar, and China was the largest destination.",
-   "Sources were checked on 20:35 Dubai, 30 December 2026."]
+   "Sources were checked on 20:35 Dubai, 30 December 2026."],
   "sources": [("US EIA, World Oil Transit Chokepoints", "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints/"),
    ("US EIA, Today in Energy", "https://www.eia.gov/TODAYinEnergy/detail.php?id=68485"),
    ("IEA, Middle East Maritime Chokepoints Shipping Monitor", "https://www.iea.org/data-and-statistics/data-tools/middle-east-maritime-chokepoints-shipping-monitor")]},
@@ -426,7 +426,7 @@ ARTICLES = [
    "No government publishes an exact count. The UK government put the fleet at more than 700 vessels in June 2026, and the EU keeps adding ships to its sanctions list: its 20th package added 46 tankers, taking the listed total past 600.",
    "Enforcement is moving from lists to boardings. European countries have seized more than a dozen suspected shadow-fleet tankers since the start of 2026, and a ministerial meeting co-chaired by France and Britain in December considered stepping up boarding operations and inspections at sea.",
    "The fleet matters beyond oil revenue: its old, poorly insured ships sail past European coasts and over the undersea cables that link allied countries.",
-   "Sources were checked on 20:40 Dubai, 30 December 2026."]
+   "Sources were checked on 20:40 Dubai, 30 December 2026."],
   "sources": [("Reuters, allies weigh more ship boardings", "https://www.reuters.com/5f374b32b07b/world/europe/western-allies-weigh-more-ship-boardings-disrupt-russias-shadow-fleet-2026-12-01/"),
    ("The Defense Post, how big is Russia's shadow fleet", "https://thedefensepost.com/2026/12/25/how-big-is-russias-shadow-fleet/"),
    ("Baird Maritime, EU 20th sanctions package in detail", "https://www.bairdmaritime.com/security/incidents/piracy/factbox-the-eus-20th-package-of-russia-sanctions-in-detail")]},
@@ -436,7 +436,7 @@ ARTICLES = [
    "The cap began at 60 dollars a barrel. Under the EU's 18th sanctions package it was cut to 47.60 dollars and tied to an automatic formula: the cap is set 15% below the average market price for Urals crude over the previous 22 weeks, according to the European Commission.",
    "The formula was applied for the first time on 15 January 2026, putting the cap at 44.10 dollars a barrel from 1 February 2026. Contracts concluded under the previous cap could still be executed for 90 days.",
    "The Commission reviews the cap every six months, with extraordinary reviews possible if oil markets move sharply. Above the cap, Western operators must walk away; below it, Russian crude keeps moving with Western services.",
-   "Sources were checked on 20:40 Dubai, 30 December 2026."]
+   "Sources were checked on 20:40 Dubai, 30 December 2026."],
   "sources": [("European Commission, new dynamic mechanism lowers the price cap", "https://finance.ec.europa.eu/news/new-dynamic-mechanism-lower-price-cap-russian-crude-oil-4410-barrel-2026-01-15_en"),
    ("European Commission, oil price cap guidance and FAQ", "https://finance.ec.europa.eu/document/download/a4ae6bb7-538b-4b54-ad21-f22c4412ddb5_en?filename=guidance-russian-oil-price-cap_en.pdf"),
    ("Baird Maritime, EU 20th sanctions package in detail", "https://www.bairdmaritime.com/security/incidents/piracy/factbox-the-eus-20th-package-of-russia-sanctions-in-detail")]},
@@ -446,7 +446,7 @@ ARTICLES = [
    "The seven met virtually on 1 November 2026 and decided to maintain September 2026 required production for December 2026, according to OPEC's own press release. They also reiterated their collective commitment to full conformity with the Declaration of Cooperation, the agreement that underpins OPEC+ production policy.",
    "The group said it would continue to hold monthly meetings to review market conditions; its next meeting was set for 29 November 2026.",
    "What these decisions land on is large: world petroleum liquids supply was about 104.4 million barrels a day in the first half of 2025, of which roughly 79.8 million moved by sea, according to the US Energy Information Administration.",
-   "Sources were checked on 20:45 Dubai, 30 December 2026."]
+   "Sources were checked on 20:45 Dubai, 30 December 2026."],
   "sources": [("OPEC press release, 1 November 2026", "https://www.opec.org/pr-detail/620-1-november-2026.html"),
    ("Saudi Press Agency, the seven reaffirm commitment to market stability", "https://www.spa.gov.sa/en/N2715373"),
    ("US EIA, World Oil Transit Chokepoints (supply and seaborne volumes)", "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints/")]},
@@ -456,7 +456,7 @@ ARTICLES = [
    "That assistance may or may not involve the use of armed force: each ally decides what action it deems necessary to restore and maintain the security of the North Atlantic area. Article 5 is consistent with Article 51 of the UN Charter, which recognises the right of individual or collective self-defence.",
    "The treaty was signed in Washington on 4 April 1949 by 12 founding members. It runs to 14 articles and just over 1,000 words. Article 5 has been invoked once in NATO's history, after the September 11 attacks on the United States in 2001.",
    "Even without invocation, the pledge underpins NATO's deterrence: exercises, standing forces and deployments are built around it.",
-   "Sources were checked on 20:45 Dubai, 30 December 2026."]
+   "Sources were checked on 20:45 Dubai, 30 December 2026."],
   "sources": [("NATO, collective defence and Article 5", "https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5/"),
    ("NATO, the North Atlantic Treaty (official text)", "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty"),
    ("NATO, founding treaty", "https://www.nato.int/en/about-us/organization/founding-treaty/")]},
@@ -466,7 +466,7 @@ ARTICLES = [
    "Observers record violations and report them, and the mission's credibility depends on being seen as unbiased. The UN says monitoring can no longer be just about being present: capabilities such as drones and radar let missions observe large and complex areas in real time, beyond traditional demilitarised zones.",
    "In Lebanon, UNIFIL's head of mission said technology could address surveillance gaps such as detecting low-flying drones or air strikes that evade radar. In the Democratic Republic of the Congo, MONUSCO already uses unmanned aerial vehicles and ground radar.",
    "The limit is political. The UN's peace operations chief said the success of any ceasefire remains the sole responsibility of the parties, and that monitoring must also contend with influence operations, cyberattacks and hybrid threats.",
-   "Sources were checked on 20:45 Dubai, 30 December 2026."]
+   "Sources were checked on 20:45 Dubai, 30 December 2026."],
   "sources": [("UN Meetings Coverage, ceasefire monitoring in the Security Council", "https://press.un.org/en/2025/sc16039.doc.htm"),
    ("UN DPO, guidelines on UN military observers", "https://pcrs.un.org/sites/default/files/2026-08/2016.25_guidelines_un_military_observers_in_pko.pdf"),
    ("UNTSO, monitoring the armistice agreements", "https://untso.unmissions.org/en/monitoring-armistice-agreements")]},
@@ -476,7 +476,7 @@ ARTICLES = [
    "Verification mixes nuclear material accountancy with containment and surveillance: tamper-proof seals and cameras installed at facilities, plus on-site inspections and visits.",
    "Inspections come in types. Ad hoc inspections verify a state's initial report or transfers; routine inspections, the most frequent, follow a schedule or come unannounced or at short notice, limited to strategic points where nuclear material is expected to flow; special inspections can follow when a state's explanations are not adequate.",
    "An Additional Protocol adds measures that let the IAEA give assurances not only that declared material is not diverted, but that there is no undeclared nuclear material or activity in the country.",
-   "Sources were checked on 20:45 Dubai, 30 December 2026."]
+   "Sources were checked on 20:45 Dubai, 30 December 2026."],
   "sources": [("IAEA, safeguards overview", "https://www.iaea.org/publications/factsheets/iaea-safeguards-overview"),
    ("IAEA, verification and other safeguards activities", "https://www.iaea.org/topics/verification-and-other-safeguards-activities"),
    ("IAEA, Safeguards Implementation Report 2025", "https://www.iaea.org/sites/default/files/sir-2025.pdf")]},
@@ -486,7 +486,7 @@ ARTICLES = [
    "Enforcing one is almost always a 24/7 operation. It requires surveillance, intelligence, tactical aircraft for air-to-air and possibly air-to-ground missions, bases that may include aircraft carriers, command and control, and air-to-air refuelling to keep fighters on task.",
    "NATO air power enforced no-fly zones over Bosnia and Herzegovina in the 1990s and over Libya in 2011. The mission is backed by rules of engagement and the threat of force against aircraft that violate the ban.",
    "Because enforcing it means being ready to shoot down violators, and because it requires consent or at least acquiescence from the parties, governments weigh it as a step short of war rather than a routine patrol.",
-   "Sources were checked on 20:50 Dubai, 30 December 2026."]
+   "Sources were checked on 20:50 Dubai, 30 December 2026."],
   "sources": [("NATO, no-fly zones explained", "https://www.nato.int/en/news-and-events/articles/news/2011/04/01/no-fly-zones-explained"),
    ("US Congressional Research Service, what is a no-fly zone", "https://www.congress.gov/crs-product/IF12059"),
    ("Reuters, risks keep talk of a Ukraine no-fly zone grounded", "https://www.reuters.com/world/europe/massive-risks-keep-talk-ukraine-no-fly-zone-firmly-grounded-2022-03-09/")]},
@@ -496,7 +496,7 @@ ARTICLES = [
    "A commentary by King's College London professor Robyn Klingler-Vidra puts TSMC's share of the most advanced chips above 90% as well. Across all kinds of chips, Taiwan's share is much smaller.",
    "Older chips, the ones in cars, appliances and factory equipment, are made on cheaper processes where mainland China is a large and growing producer. China's share of global output of 22- to 40-nanometre chips is set to rise from 37% in 2026 to 42% by 2028, the head of industry group SEMI's China arm told Reuters.",
    "The concentration is why export controls and plant-building incentives focus on leading-edge capacity rather than chip totals.",
-   "Sources were checked on 20:50 Dubai, 30 December 2026."]
+   "Sources were checked on 20:50 Dubai, 30 December 2026."],
   "sources": [("Nacionale, Taiwan makes 90%+ of advanced chips, not all chips", "https://www.nacionale.com/en/articles/are-almost-all-chips-made-in-taiwan-trump-claim-tsmc-share-what-numbers-show"),
    ("Chosun Biz, Taiwan chip concentration stokes global risk", "https://biz.chosun.com/en/en-it/2026/03/16/5RDWPO24JJFEXDB6YU7XJ5RKM4/"),
    ("Yole Group, misconceptions about the foundry industry", "https://www.yolegroup.com/strategy-insights/three-misconceptions-about-the-402b-semiconductor-foundry-industry/")]},
@@ -506,7 +506,7 @@ ARTICLES = [
    "Inside a data centre, servers account for around 60% of electricity demand on average. Cooling ranges from about 7% in efficient hyperscale facilities to more than 30% in less-efficient enterprise ones.",
    "The IEA's base case projects data-centre consumption doubling to around 945 terawatt hours by 2030, just under 3% of total global electricity, growing about 15% a year, more than four times faster than electricity demand from all other sectors.",
    "The agency notes substantial uncertainty around both current and future figures, which is why it models scenarios: a data centre can be built in two to three years, while the power infrastructure behind it takes far longer.",
-   "Sources were checked on 20:50 Dubai, 30 December 2026."]
+   "Sources were checked on 20:50 Dubai, 30 December 2026."],
   "sources": [("IEA, Energy and AI: energy demand from AI", "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"),
    ("IEA, data centres and electricity consumption", "https://www.iea.org/energy-system/digitalisation/data-centres-and-data-transmission-networks"),
    ("IEA, key questions on energy and AI", "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary")]},
@@ -516,7 +516,7 @@ ARTICLES = [
    "They are fragile. Over 170 cable repairs were reported worldwide in 2025 by the International Cable Protection Committee, equivalent to almost four failures a week on average.",
    "The main vulnerabilities are accidental human activity such as fishing and anchoring, followed by natural hazards including earthquakes, underwater landslides and tsunamis, the ITU says. Ageing infrastructure and complex regulation complicate repairs.",
    "Building resilience is slow: a submarine cable can take more than two years to go from design to operation, and nearly 200,000 km of new cable was installed in 2024 alone.",
-   "Sources were checked on 20:55 Dubai, 30 December 2026."]
+   "Sources were checked on 20:55 Dubai, 30 December 2026."],
   "sources": [("ITU, submarine cable resilience", "https://www.itu.int/en/mediacentre/backgrounders/pages/submarine-cable-resilience.aspx"),
    ("ITU, submarine cable resilience report (press release)", "https://www.itu.int/en/mediacentre/Pages/PR-2026-07-10-Submarine-cable-resilience-report.aspx"),
    ("TeleGeography, do submarine cables carry over 99% of data?", "https://resources.telegeography.com/2023-mythbusting-part-3")]},
@@ -526,7 +526,7 @@ ARTICLES = [
    "EASA's fourth revision of its safety information bulletin, issued on 3 July 2026, says GNSS jamming and spoofing incidents have grown notably in severity and sophistication since February 2022, particularly around conflict zones and sensitive areas such as the Mediterranean, the Black Sea, the Middle East, the Baltic Sea and the Arctic.",
    "Interference can occur during any phase of flight and leads to re-routing or diversions to keep aircraft safe. Because the interference is in the radio spectrum, an aircraft can be affected without anything being done to the aircraft itself.",
    "The agency publishes the flight information regions most affected, ranked by reported spoofing, on a rolling seven- and thirty-day basis.",
-   "Sources were checked on 20:55 Dubai, 30 December 2026."]
+   "Sources were checked on 20:55 Dubai, 30 December 2026."],
   "sources": [("EASA, GNSS outages and alterations", "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations"),
    ("EASA and EUROCONTROL, GNSS radio frequency interference action plan", "https://www.eurocontrol.int/sites/default/files/2026-03/easa-eurocontrol-joint-action-plan-on-gnss-interferences-v1-0.pdf"),
    ("IATA, GNSS interference safety risk assessment", "https://ic.iata.org/system/files/iata_sih_document_attachment/IATA%20Safety%20Risk%20Assessment%20-%20GNSS%20Interference%20V6.pdf")]},
@@ -536,7 +536,7 @@ ARTICLES = [
    "NIST released post-quantum cryptography standards in August 2024 and, in October 2026, a report setting out the transition: NISTIR 8547 identifies the quantum-vulnerable standards and the quantum-resistant ones designed to replace them.",
    "The timelines are fixed in policy. National Security Memorandum 10 set 2035 as the primary target for completing the migration across federal systems, and Executive Order 14412 accelerated it: high-value assets and high-impact systems must migrate by 2030 for key establishment and 2031 for digital signatures.",
    "The reason to start early is that encrypted data captured today can be stored and unlocked later, once the hardware catches up.",
-   "Sources were checked on 20:55 Dubai, 30 December 2026."]
+   "Sources were checked on 20:55 Dubai, 30 December 2026."],
   "sources": [("NIST, guidelines for the transition to post-quantum cryptography", "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography"),
    ("NIST IR 8547, transition to post-quantum cryptography standards", "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"),
    ("NIST, post-quantum cryptography project", "https://csrc.nist.gov/projects/post-quantum-cryptography")]},
@@ -546,7 +546,7 @@ ARTICLES = [
    "It sorts the capabilities into five categories: co-orbital, direct-ascent, electronic warfare, directed energy and cyber. For each country it assesses current and near-term capabilities, their potential military utility and space situational awareness.",
    "The report's key finding is that while research and development is proliferating, only non-destructive counterspace capabilities have been used in active military conflicts.",
    "It also tracks a growing interest in bodyguard satellites and spaceplanes, both of which carry co-orbital capability, and examines China's likely on-orbit refuelling experiment during the second half of 2025.",
-   "Sources were checked on 20:55 Dubai, 30 December 2026."]
+   "Sources were checked on 20:55 Dubai, 30 December 2026."],
   "sources": [("Secure World Foundation, 2026 Global Counterspace Capabilities Report", "https://www.swfound.org/publications-and-reports/2026-global-counterspace-capabilities-report"),
    ("Secure World Foundation, 2026 year in review", "https://www.swfound.org/publications-and-reports/2026-year-in-review-insight-december-2026"),
    ("US Defense Intelligence Agency, challenges to security in space 2026", "https://www.globalsecurity.org/space/library/report/2026/2026-challenges-to-security-in-space_dia_20261026.pdf")]},
@@ -556,7 +556,7 @@ ARTICLES = [
    "TSMC's share of global foundry revenue rose to 74% in the third quarter of 2026, according to TrendForce, after revenue grew 16.2% quarter on quarter to more than 46.7 billion dollars on new iPhone launches and AI GPU and xPU shipments.",
    "The world's top ten foundries together took a record 60.94 billion dollars in the quarter, up 13.9% on the previous one, the same research found. Samsung's foundry share slipped to about 5%.",
    "The concentration matters because leading-edge capacity sits mainly in Taiwan and South Korea, and TrendForce expects TSMC's and Samsung's advanced-node capacity at 5/4-nanometre and below to stay fully utilised into the next quarter.",
-   "Sources were checked on 21:00 Dubai, 30 December 2026."]
+   "Sources were checked on 21:00 Dubai, 30 December 2026."],
   "sources": [("TrendForce, global top ten foundry revenue 3Q26", "https://www.trendforce.com/presscenter/news/20261210-13349.html"),
    ("Focus Taiwan, TSMC market share rises to record 74%", "https://focustaiwan.tw/business/202612120011"),
    ("Seoul Economic Daily, Samsung foundry share slips", "https://en.sedaily.com/business/2026/12/11/samsung-foundry-share-slips-to-54-percent-just-03-point")]},
@@ -566,7 +566,7 @@ ARTICLES = [
    "Allocated reserves are those whose currency is reported to the IMF. Total foreign exchange reserves fell to 13.06 trillion dollars from 13.21 trillion over the same period.",
    "A slowly falling share is not the same as a shrinking role. The dollar still prices most international trade and debt, and demand for it rises when markets are stressed, which is why changes of a few tenths of a point are watched closely rather than treated as a shift.",
    "The IMF's COFER series covers every quarter back to 1999, which is what makes the drift measurable rather than anecdotal.",
-   "Sources were checked on 21:00 Dubai, 30 December 2026."]
+   "Sources were checked on 21:00 Dubai, 30 December 2026."],
   "sources": [("IMF COFER, dollar share of allocated reserves, Q3 2026 (via FactIQ)", "https://www.factiq.com/updates/dollar-s-share-of-global-reserves-fell-to-56-33-in-the-third-quarter-of-2026-2034"),
    ("IMF, currency composition of official foreign exchange reserves", "https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA%3ACOFER%282%29"),
    ("MacroMicro, IMF COFER dollar share series", "https://en.macromicro.me/series/44978/imf-cofer-usd-share")]},
@@ -576,7 +576,7 @@ ARTICLES = [
    "The largest is Norway's NBIM, with about 2.29 trillion dollars in assets under management, according to Global SWF's ranking. China's SAFE IC follows at 2.16 trillion and CIC at 1.81 trillion; Singapore's GIC holds 1.16 trillion and Abu Dhabi's ADIA 1.16 trillion.",
    "These funds differ in how much they invest at home. Saudi Arabia's PIF, at 906 billion dollars, has 80% of its portfolio domestically and 55% in alternatives, while Norway's fund holds almost nothing at home or in alternatives.",
    "The ranking also shows how recent some of these vehicles are: Indonesia's Danantara, launched in 2025, already appears at 695 billion dollars.",
-   "Sources were checked on 21:00 Dubai, 30 December 2026."]
+   "Sources were checked on 21:00 Dubai, 30 December 2026."],
   "sources": [("Global SWF, ranking of SWFs and PPFs", "https://globalswf.com/ranking"),
    ("Universal Asset Owners, largest sovereign wealth funds 2026", "https://www.universalassetowners.com/the-worlds-largest-sovereign-wealth-funds-2026/"),
    ("SWFI, top 100 largest sovereign wealth fund rankings", "https://www.swfinstitute.org/fund-rankings/swfs")]},
@@ -586,7 +586,7 @@ ARTICLES = [
    "WMO's December seasonal update put November sea surface temperatures 3.2 degrees Celsius above average in the Nino 3.4 region, a key indicator of intensity, and 5.7 degrees above average in the easternmost equatorial Pacific, relative to the 1991-2020 reference period.",
    "Forecasts suggest the event will reach maximum intensity around January 2027 before gradually weakening. The WMO says its influence on the global climate will persist well beyond the peak, prolonging drought, water shortages, heat, heavy rainfall and flooding risks into 2027.",
    "\"This is an exceptional El Niño,\" WMO Secretary-General Celeste Saulo said. \"We expect it to weaken in the first months of 2027, but people and economies will feel its effects long afterwards.\"",
-   "Sources were checked on 21:05 Dubai, 30 December 2026."]
+   "Sources were checked on 21:05 Dubai, 30 December 2026."],
   "sources": [("WMO, exceptional El Niño nears its peak", "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"),
    ("WMO, El Niño forecasts, impacts and preparedness", "https://wmo.int/secretariat/celeste-saulo/statement-el-nino-forecasts-impacts-and-preparedness"),
    ("UK Met Office, El Niño declared for 2026", "https://www.metoffice.gov.uk/blog/2026/el-nino-declared-for-2026-as-pacific-warms")]},
@@ -596,7 +596,7 @@ ARTICLES = [
    "The 2026 minimum ranked tenth lowest in the nearly 48-year satellite record, tied with 2008, 2010 and 2025. NSIDC notes that the last 20 years are the lowest 20 Arctic sea ice extents in that record.",
    "\"This year's minimum is yet another low extent in a changed Arctic,\" senior scientist Walt Meier said, adding that it is far lower than anything seen in the 1980s, 1990s and early 2000s.",
    "NSIDC director Mark Serreze described a strange year: tenth lowest in extent, but with loose ice all the way to the pole despite a fairly cool Arctic Ocean summer. The figure is preliminary, since winds can still compact the ice lower.",
-   "Sources were checked on 21:05 Dubai, 30 December 2026."]
+   "Sources were checked on 21:05 Dubai, 30 December 2026."],
   "sources": [("NSIDC, Arctic sea ice reaches its 2026 minimum", "https://nsidc.org/news-analyses/news-stories/arctic-sea-ice-has-reached-minimum-extent-2026-antarctic-sea-ice-maximum-most-likely-reached-well"),
    ("NSIDC, Stranger Things in the 2026 Arctic", "https://nsidc.org/sea-ice-today/analyses/stranger-things-2026-arctic"),
    ("NSIDC, Arctic sea ice minimum ties for tenth lowest", "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-minimum-ties-tenth-lowest-0")]},
@@ -606,7 +606,7 @@ ARTICLES = [
    "Any imbalance, even for a fraction of a second, pulls the frequency away from its reference value. When the deviation becomes too large, protection systems across the network disconnect assets to protect them from physical damage, according to the Florence School of Regulation.",
    "If the imbalance is not corrected by the operator, deliberately disconnecting load or calling in reserve generation, those automatic disconnections can cascade. In the Iberian blackout, Spain's electricity load fell from roughly 25,000 megawatts to 16,000 between 12:30 and 12:45, then below 12,000 within the following 15 minutes.",
    "Recovery is slow and staged: gradual restoration only began about 13:45, and power flows to France went from export to zero to import.",
-   "Sources were checked on 21:05 Dubai, 30 December 2026."]
+   "Sources were checked on 21:05 Dubai, 30 December 2026."],
   "sources": [("Florence School of Regulation, blackout hits Spain and Portugal", "https://fsr.eui.eu/blackout-hits-spain-and-portugal-what-happened-and-whats-next/"),
    ("Gridcog, grid frequency collapse and blackouts explained", "https://www.gridcog.com/blog/understanding-grid-frequency-collapse-and-blackouts-in-gb-europe-australia"),
    ("Agora Energiewende, system stability in a renewables-based power system", "https://www.agora-energiewende.org/fileadmin/Projekte/2023/2023-32_EU_System_stability/P14738_Agora_Stabilit%C3%A4t_V7_Report_Poeller_Final.pdf")]},
@@ -616,7 +616,7 @@ ARTICLES = [
    "Together its members account for more than 40% of the world's population and almost a quarter of the global economy. Members meet annually, with the chairmanship rotating among them.",
    "The group is building institutions as well as adding members: a BRICS Pay system is being set up to link members' fast payment systems for cross-border settlements without relying on dollar-based banks, and members are exploring linking central bank digital currencies and settling more trade in national currencies.",
    "It is not a bloc with one position. Members disagree on plenty, and proposals for a common currency have drawn threats of US tariffs on countries that back a rival to the dollar.",
-   "Sources were checked on 21:10 Dubai, 30 December 2026."]
+   "Sources were checked on 21:10 Dubai, 30 December 2026."],
   "sources": [("Reuters, the evolution of BRICS and its challenges today", "https://www.reuters.com/business/finance/evolution-brics-its-challenges-today-2026-09-12/"),
    ("BBC, Trump shadow looms over BRICS as Modi hosts Putin and Xi", "https://www.bbc.com/news/articles/c07lv53l7jjo"),
    ("World Economics, BRICS economic data", "https://www.worldeconomics.com/Regions/BRICS/")]},
@@ -626,7 +626,7 @@ ARTICLES = [
    "When overall spending falls, price rises slow down, and that brings the inflation rate down. The Bank of England describes this as its best tool for making sure inflation comes down and stays low.",
    "It is slow. The Bank says the effect usually takes up to two years to work through, which is why central banks are often criticised for acting on data that describes the past.",
    "There is a second channel: higher rates can increase the value of the currency, which tends to push down the prices of goods that businesses import from abroad, adding to the downward pressure on inflation.",
-   "Sources were checked on 21:10 Dubai, 30 December 2026."]
+   "Sources were checked on 21:10 Dubai, 30 December 2026."],
   "sources": [("Bank of England, how do higher interest rates help to lower inflation", "https://www.bankofengland.co.uk/explainers/how-do-higher-interest-rates-help-to-lower-inflation"),
    ("IMF, monetary policy: stabilizing prices and output", "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/monetary-policy"),
    ("IMF, monetary transmission mechanism", "https://www.imf.org/external/region/tlm/rr/pdf/Nov4.pdf")]},
@@ -636,7 +636,7 @@ ARTICLES = [
    "The mission describes its role as contributing to maritime security and supporting the safe and secure navigation of vital maritime routes in a challenging security environment.",
    "Escorts work by changing the calculation for attackers and for insurers at the same time. A convoy or a close escort raises the cost and risk of an attack, while a protected transit keeps insurance and freight rates from running away.",
    "It is a defensive instrument: the mandate is to protect ships, not to strike at the shore, which is why it can be sustained by navies that are not party to the conflict.",
-   "Sources were checked on 21:15 Dubai, 30 December 2026."]
+   "Sources were checked on 21:15 Dubai, 30 December 2026."],
   "sources": [("EUNAVFOR Aspides, mandate", "https://www.eeas.europa.eu/eunavfor-aspides/eunavfor-aspides-mandate-1_en"),
    ("EUNAVFOR Aspides, close protection", "https://www.eeas.europa.eu/eunavfor-aspides/eunavfor-aspides-close-protection_en"),
    ("EEAS, the EU and the Gulf: keeping navigation secure with Aspides", "https://www.eeas.europa.eu/delegations/united-arab-emirates/eu-and-gulf-keeping-international-navigation-secure-and-open-aspides_en")]},
@@ -646,7 +646,7 @@ ARTICLES = [
    "Magnitude alone does not decide it. Damage usually does not begin until an earthquake reaches somewhere above magnitude 4 or 5, and even then it depends on distance from the fault, soil type and construction.",
    "Ground shaking is the primary cause of earthquake damage to structures. That is why engineers instrument buildings: the USGS National Strong Motion Project has fitted seismic sensors in more than 250 structures to measure how shaking actually behaves inside them.",
    "The practical conclusion is that seismic building codes and enforcement save more lives than prediction, because the same magnitude arrives differently in a city of reinforced frames and a city of unreinforced masonry.",
-   "Sources were checked on 21:15 Dubai, 30 December 2026."]
+   "Sources were checked on 21:15 Dubai, 30 December 2026."],
   "sources": [("USGS, why earthquakes elsewhere cause more damage and casualties", "https://www.usgs.gov/faqs/why-do-earthquakes-other-countries-seem-cause-more-damage-and-casualties-earthquakes-us"),
    ("USGS, how do earthquakes affect buildings", "https://www.usgs.gov/faqs/how-do-earthquakes-affect-buildings"),
    ("USGS, saving lives through better design standards", "https://pubs.usgs.gov/fs/1995/0176/pdf/fs176-95.pdf")]},
@@ -656,7 +656,7 @@ ARTICLES = [
    "That is roughly five times the premium for the same ship on the same route. Container lines added emergency war risk and bunker fuel surcharges to cover higher operating costs.",
    "The effects travel. Seaborne trade was forecast to show no volume growth in 2026, yet ton-miles, which combine weight and distance, were projected to rise 1.5%, because cargo travelled farther on longer, costlier voyages.",
    "UNCTAD notes that alternative routes or suppliers are limited in many cases, especially for developing economies, and that shipping goods by sea already cost about 11.1% of their value in 2021, the latest global estimate.",
-   "Sources were checked on 21:15 Dubai, 30 December 2026."]
+   "Sources were checked on 21:15 Dubai, 30 December 2026."],
   "sources": [("UNCTAD, Review of Maritime Transport 2026", "https://unctad.org/publication/review-maritime-transport-2026"),
    ("UNCTAD, Review of Maritime Transport 2026 (full report PDF)", "https://unctad.org/system/files/official-document/rmt2026_en.pdf"),
    ("UNCTAD, Review of Maritime Transport 2026, chapter 2", "https://unctad.org/system/files/official-document/rmt2026ch2_en.pdf")]},
@@ -666,7 +666,7 @@ ARTICLES = [
    "The consequence is concrete. Their assets are blocked and US persons are generally prohibited from dealing with them, which is why banks, shippers and insurers screen counterparties before transactions rather than after.",
    "In the European Union, restrictive measures are adopted by the Council by unanimity. A proposal comes from the High Representative, is examined by the relevant Council working parties, and is adopted as a Council decision; if it includes an asset freeze or other economic measures, a Council regulation is needed to make it enforceable.",
    "The list is never finished. OFAC says its list is updated frequently with no predetermined timetable, with names added or removed as necessary, and every change matters to whoever is screening.",
-   "Sources were checked on 21:20 Dubai, 30 December 2026."]
+   "Sources were checked on 21:20 Dubai, 30 December 2026."],
   "sources": [("OFAC, Specially Designated Nationals and the SDN list", "https://ofac.treasury.gov/faqs/topic/1631"),
    ("Council of the EU, how the EU adopts and reviews sanctions", "https://www.consilium.europa.eu/en/policies/sanctions-adoption-review-procedure/"),
    ("Congressional Research Service, sanctions primer", "https://www.congress.gov/crs-product/R47829")]},
