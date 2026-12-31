@@ -378,6 +378,17 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg401-p256-ed25519-pqc-migration", "yt": "nkZSpq9j6wM", "topic": ('tech', 'Tech'),
+  "title": "P-256 and Ed25519 Must Go",
+  "script": ["Five US government bodies published a follow-up joint statement on post-quantum cryptography on 30 December 2026: the Office of the Director of National Intelligence, the Office of the National Cyber Director, the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the National Institute of Standards and Technology.",
+   "The statement lists four kinds of cryptography that should move to post-quantum standards on an accelerated timeline: the Digital Signature Algorithm; deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24; elliptic-curve pairing-based cryptography; and cryptography based on prime-field elliptic curves other than P-384 or P-521, which covers EC DH P-256, EC DSA P-256 and Ed25519.",
+   "It says DSA, the deprecated Diffie-Hellman groups and pairing-based cryptography are the most vulnerable and should be mitigated immediately, while elliptic-curve cryptography should be transitioned quickly. National security systems are directed to CNSA 2.0, or CNSA 1.0 until those implementations are available.",
+   "Senior administration officials told reporters the alert does not reflect a newly worsening situation and is meant to give detail on which algorithms to prioritise, The Record reported. CyberScoop reported that the guidance follows disclosures from frontier AI labs, which the administration calls super intelligence, or SI. The statement itself describes no attack, and Anthropic, OpenAI and Google said they strongly support the guidance."],
+  "sources": [("NIST, USG follow-up joint statement, Dec 30 2026", "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"),
+   ("NSA press release, Dec 30 2026", "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"),
+   ("CISA, same statement", "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography"),
+   ("The Record, Dec 30 2026", "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"),
+   ("CyberScoop, Dec 30 2026", "https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/")]},
 {"slug": "pkge01-five-oil-chokepoints", "yt": "", "topic": ('business', 'Business and Markets'),
   "title": "5 Oil Chokepoints, One Risk",
   "script": ["About 76% of the world's petroleum liquids, or 79.8 million barrels a day, moved by sea in the first half of 2025, and most of it passed through a handful of narrow chokepoints, according to the US Energy Information Administration.",
@@ -1306,6 +1317,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg401-p256-ed25519-pqc-migration": "ODNI, the NSA, CISA and NIST named DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and most elliptic-curve cryptography for urgent post-quantum migration, citing mathematical discoveries by frontier AI labs.",
     "pkge01-five-oil-chokepoints": "Energy: five narrow sea lanes carry most of the world's traded oil, and the Strait of Hormuz is the one with no full bypass.",
     "pkge02-suez-vs-the-cape": "Shipping: when the Suez route is avoided, tankers round the Cape of Good Hope and pay for it in days at sea.",
     "pkge03-hormuz-bypass-pipelines": "Energy: only a fraction of the Gulf's oil can move without the Strait of Hormuz, and pipelines carry that fraction.",
@@ -1356,6 +1368,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg401-p256-ed25519-pqc-migration": "2026-12-31",
     "pkge01-five-oil-chokepoints": "2026-12-31",
     "pkge02-suez-vs-the-cape": "2026-12-31",
     "pkge03-hormuz-bypass-pipelines": "2027-01-01",
