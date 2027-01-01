@@ -378,6 +378,17 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg402-eu-ai-act-2027-deadlines", "yt": "OvaCKZW2eMQ", "topic": ('business', 'Business and Markets'),
+  "title": "2 AI Act Deadlines in 2027",
+  "script": ["The EU's Artificial Intelligence Act applies in stages. Its general provisions and prohibitions have applied since February 2025, the rules for general-purpose AI models since August 2025, and most of the remaining rules, including the Article 50 transparency duties, since 2 August 2026, when enforcement also began at national and EU level.",
+   "Two milestones remain in 2027 according to the European Commission's AI Act Service Desk. By 2 August 2027 each member state should have at least one AI regulatory sandbox in operation. On 2 December 2027 the rules for high-risk AI systems listed in Annex III start to apply.",
+   "The final step comes on 2 August 2028, when the rules cover high-risk AI embedded in products already regulated under Annex I, such as machinery, toys, lifts and medical devices.",
+   "The Commission says the timeline takes account of the amendments made by the Digital Omnibus on AI, the simplification package the Council gave its final green light to on 29 June 2026. The Commission's service desk lists each date and the obligation that starts on it."],
+  "sources": [("European Commission, AI Act implementation timeline", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline"),
+   ("Council of the EU, AI Act timeline", "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/"),
+   ("Regulation (EU) 2024/1689 (AI Act), EUR-Lex", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689"),
+   ("European Commission, AI Act Service Desk FAQ on enforcement", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start")]},
+
 {"slug": "pkg401-p256-ed25519-pqc-migration", "yt": "nkZSpq9j6wM", "topic": ('tech', 'Tech'),
   "title": "P-256 and Ed25519 Must Go",
   "script": ["Five US government bodies published a follow-up joint statement on post-quantum cryptography on 30 December 2026: the Office of the Director of National Intelligence, the Office of the National Cyber Director, the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the National Institute of Standards and Technology.",
@@ -1346,6 +1357,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg402-eu-ai-act-2027-deadlines": "The EU AI Act has two milestones left in 2027: every member state should have an AI regulatory sandbox running by 2 August, and the Annex III high-risk rules apply from 2 December.",
     "pkg401-p256-ed25519-pqc-migration": "ODNI, the NSA, CISA and NIST named DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and most elliptic-curve cryptography for urgent post-quantum migration, citing mathematical discoveries by frontier AI labs.",
     "pkge01-five-oil-chokepoints": "Energy: five narrow sea lanes carry most of the world's traded oil, and the Strait of Hormuz is the one with no full bypass.",
     "pkge02-suez-vs-the-cape": "Shipping: when the Suez route is avoided, tankers round the Cape of Good Hope and pay for it in days at sea.",
@@ -1397,6 +1409,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg402-eu-ai-act-2027-deadlines": "2027-01-01",
     "pkg401-p256-ed25519-pqc-migration": "2026-12-31",
     "pkge01-five-oil-chokepoints": "2026-12-31",
     "pkge02-suez-vs-the-cape": "2026-12-31",
