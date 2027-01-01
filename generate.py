@@ -378,6 +378,18 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg404-120th-congress-convenes", "yt": "IG_t9_bpjvI", "topic": ('world', 'World News'),
+  "title": "Congress Flips on Jan 3",
+  "script": ["The 120th United States Congress convenes on 3 January 2027, with Democrats in control of both chambers.",
+   "PolitiFact, published by PBS News, puts the new House at 260 Democrats to 175 Republicans, the largest Democratic majority in the chamber since 1990. The Senate is 56 to 44, its largest incoming Democratic edge since 2009, after Democrats flipped nine Republican-held seats: Alaska, Iowa, Kansas, Maine, Mississippi, North Carolina, Ohio, South Carolina and Texas.",
+   "Hakeem Jeffries is expected to be elected Speaker, with Katherine Clark as majority leader and Pete Aguilar as majority whip. Chuck Schumer won the race for Senate majority leader, with Brian Schatz as whip. Jim Jordan will lead House Republicans and John Thune the Senate Republicans.",
+   "The incoming class is unusually large: 113 new House members, of whom 107 are new to the chamber, and 18 new senators, the largest Senate class since 1980, according to PolitiFact. The Associated Press and AFP reported the same 260-175 and 56-44 majorities.",
+   "Sources were checked on 09:55 Dubai, 31 December 2026."],
+  "sources": [("PolitiFact via PBS News, 17 Dec 2026", "https://www.pbs.org/newshour/politics/what-to-expect-from-the-120th-congress-starting-in-january-led-by-democrats"),
+   ("AFP, 31 Dec 2026", "https://www.afp.com/en/new-us-congress-sets-trump-collision-course-democrats"),
+   ("Ballotpedia, 2026 US Congress results", "https://ballotpedia.org/Election_results%2C_2026%3A_U.S._Congress"),
+   ("House Clerk, unofficial 120th Congress list, 17 Dec 2026", "https://clerk.house.gov/member_info/UTTD-120.pdf")]},
+
 {"slug": "pkg403-eu-budget-2027", "yt": "gLiZSgEz5N8", "topic": ('business', 'Business and Markets'),
   "title": "EU Budget 2027: The Numbers",
   "script": ["The European Union's budget for 2027 enters into force on 1 January 2027. It is the seventh and final annual budget under the current multiannual financial framework, which runs from 2021 to 2027.",
@@ -1370,6 +1382,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg404-120th-congress-convenes": "The 120th US Congress convenes on 3 January with Democrats holding 260 House seats to 175 and a 56-44 Senate majority, the largest Democratic House edge since 1990.",
     "pkg403-eu-budget-2027": "The EU's 2027 budget takes effect on 1 January with 199.7 billion euros in commitments and 211.5 billion in payments, the last annual budget of the 2021-2027 framework.",
     "pkg402-eu-ai-act-2027-deadlines": "The EU AI Act has two milestones left in 2027: every member state should have an AI regulatory sandbox running by 2 August, and the Annex III high-risk rules apply from 2 December.",
     "pkg401-p256-ed25519-pqc-migration": "ODNI, the NSA, CISA and NIST named DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and most elliptic-curve cryptography for urgent post-quantum migration, citing mathematical discoveries by frontier AI labs.",
@@ -1423,6 +1436,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg404-120th-congress-convenes": "2027-01-01",
     "pkg403-eu-budget-2027": "2027-01-01",
     "pkg402-eu-ai-act-2027-deadlines": "2027-01-01",
     "pkg401-p256-ed25519-pqc-migration": "2026-12-31",
