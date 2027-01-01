@@ -378,6 +378,22 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg405-oil-2026", "yt": "Oml6wHwPmnI", "topic": ('business', 'Business and Markets'),
+  "title": "Oil's 48.5% Year",
+  "script": ["Brent crude settled at $90.33 a barrel on the last trading day of 2026, against a settlement of $60.85 on the last day of 2025, a gain of 48.45%, Dow Jones reported, citing ICE settlement prices. West Texas Intermediate settled at $80.87, against $57.42 a year earlier, about 41% higher. Both are the biggest annual gains since 2021, according to Reuters, The National and CNBC.",
+   "The path was a round trip. Brent began 2026 near $61, touched a four-year high above $126 on 30 April as the US-Israeli war with Iran and a naval blockade of the Strait of Hormuz removed supply, then fell back below $83 in December before the final rally. Reuters and CNN both reported the $126 peak on 30 April.",
+   "The last session alone added 7.13%, or $6.01, for March Brent, which replaced February as the front month on 31 December. On the front-month series that ICE settles, the day's gain was $3.30, or 3.79% - the gap is the roll, not a disagreement about the price. Traders cited Houthi threats against a commercial tower in Riyadh and a New York Times report that President Trump was weighing a fresh round of strikes on Iran; Trump said no decision had been made.",
+   "Not everyone expects the rally to last. U.S. commercial crude stocks rose by 5 million barrels to 428.3 million in the week to 25 December, against a Reuters poll that pointed to a 2.1 million-barrel draw, and MUFG analysts flagged expectations of a global supply surplus in 2027.",
+   "Sources were checked on 01:08 Dubai, 1 January 2027."],
+  "sources": [("Dow Jones Data Talk (Morningstar), front-month ICE Brent settled at $90.33, +48.45% in 2026", "https://www.morningstar.com/news/dow-jones/202612313590/front-month-ice-brent-crude-rose-4845-this-year-to-settle-at-9033-data-talk"),
+   ("Newswire: Brent crude futures settle at $90.33, up $6.01, 7.13%", "https://stocknow.ai/en/breaking-news/w9ufx81fruppqc9uv4njgz8c/brent-crude-futures-settle-at-90-33-bbl-up-6-01-7-13"),
+   ("Global Eye 24, oil closes 2026 near annual highs (Brent $90.33, WTI $80.87)", "https://globaleye24.com/news/oil-jumps-more-than-5-pct-to-close-2026-near-annual-highs-7822"),
+   ("Reuters, 2025 settlements: Brent $60.85, WTI $57.42", "https://www.reuters.com/business/energy/oil-slips-brent-heads-longest-stretch-annual-losses-2025-2025-12-31/"),
+   ("The National, oil jumps on the final trading day of 2026", "https://www.thenationalnews.com/business/energy/2026/12/31/oil-rises-2-after-houthi-threat-to-riyadh-tower-on-final-trading-day-of-2026/"),
+   ("Reuters, oil retreats after a four-year high on 30 April 2026", "https://www.reuters.com/business/energy/oil-prices-extend-gains-us-iran-war-deadlock-keeps-supply-off-market-2026-04-30/"),
+   ("CNN Business, oil briefly touches $126", "https://www.cnn.com/2026/04/30/energy/oil-prices-iran-war-wartime-high-blockade-hnk"),
+   ("House of Saud, March replaced February as the front month on 31 Dec", "https://houseofsaud.com/brent-crude-88-80-march-contract-saudi-oil-prices-december-31/")]},
+
 {"slug": "pkg404-120th-congress-convenes", "yt": "IG_t9_bpjvI", "topic": ('world', 'World News'),
   "title": "Congress Flips on Jan 3",
   "script": ["The 120th United States Congress convenes on 3 January 2027, with Democrats in control of both chambers.",
@@ -1382,6 +1398,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg405-oil-2026": "Brent crude settled at $90.33 a barrel on 31 December 2026, 48.45% higher over the year, its biggest annual gain since 2021, after the war with Iran and the Hormuz blockade drove a round trip from about $61 to $126 and back.",
     "pkg404-120th-congress-convenes": "The 120th US Congress convenes on 3 January with Democrats holding 260 House seats to 175 and a 56-44 Senate majority, the largest Democratic House edge since 1990.",
     "pkg403-eu-budget-2027": "The EU's 2027 budget takes effect on 1 January with 199.7 billion euros in commitments and 211.5 billion in payments, the last annual budget of the 2021-2027 framework.",
     "pkg402-eu-ai-act-2027-deadlines": "The EU AI Act has two milestones left in 2027: every member state should have an AI regulatory sandbox running by 2 August, and the Annex III high-risk rules apply from 2 December.",
@@ -1436,6 +1453,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg405-oil-2026": "2027-01-01",
     "pkg404-120th-congress-convenes": "2027-01-01",
     "pkg403-eu-budget-2027": "2027-01-01",
     "pkg402-eu-ai-act-2027-deadlines": "2027-01-01",
