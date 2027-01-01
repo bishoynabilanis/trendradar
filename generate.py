@@ -378,6 +378,18 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg403-eu-budget-2027", "yt": "gLiZSgEz5N8", "topic": ('business', 'Business and Markets'),
+  "title": "EU Budget 2027: The Numbers",
+  "script": ["The European Union's budget for 2027 enters into force on 1 January 2027. It is the seventh and final annual budget under the current multiannual financial framework, which runs from 2021 to 2027.",
+   "The Council of the EU puts the budget at 199.7 billion euros in total commitments, the legal promises to spend, and 211.5 billion euros in total payments, the money expected to be paid out during the year. That is 0.99 percent of the EU's gross national income in commitments. A further 710.1 million euros was kept available under the framework's spending ceilings for unforeseeable needs.",
+   "The Council and the European Parliament reached the agreement on 11 November 2026. The Council formally adopted it on 23 November, and Parliament approved it on 25 November, after adding 300 million euros for its priorities, including research, transport and energy networks, education and neighbourhood policy.",
+   "Parliament's president signed the budget into law on 25 November 2026 in Strasbourg.",
+   "Sources were checked on 09:50 Dubai, 31 December 2026."],
+  "sources": [("Council of the EU, final green light, 23 Nov 2026", "https://www.consilium.europa.eu/en/press/press-releases/2026/11/23/eu-budget-for-2027-council-gives-final-green-light/"),
+   ("Council of the EU, agreement with Parliament, 11 Nov 2026", "https://www.consilium.europa.eu/en/press/press-releases/2026/11/11/eu-budget-for-2027-council-and-parliament-reach-agreement/"),
+   ("European Parliament, 2027 budget signed into law, 25 Nov 2026", "https://www.europarl.europa.eu/news/en/press-room/20261119IPR48969/2027-eu-budget-focus-on-research-connectivity-and-civil-protection"),
+   ("EPRS, budgetary procedure 2027 outcome", "https://research.europarl.europa.eu/EPRS_ATA(2026)797045")]},
+
 {"slug": "pkg402-eu-ai-act-2027-deadlines", "yt": "OvaCKZW2eMQ", "topic": ('business', 'Business and Markets'),
   "title": "2 AI Act Deadlines in 2027",
   "script": ["The EU's Artificial Intelligence Act applies in stages. Its general provisions and prohibitions have applied since February 2025, the rules for general-purpose AI models since August 2025, and most of the remaining rules, including the Article 50 transparency duties, since 2 August 2026, when enforcement also began at national and EU level.",
@@ -1358,6 +1370,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg403-eu-budget-2027": "The EU's 2027 budget takes effect on 1 January with 199.7 billion euros in commitments and 211.5 billion in payments, the last annual budget of the 2021-2027 framework.",
     "pkg402-eu-ai-act-2027-deadlines": "The EU AI Act has two milestones left in 2027: every member state should have an AI regulatory sandbox running by 2 August, and the Annex III high-risk rules apply from 2 December.",
     "pkg401-p256-ed25519-pqc-migration": "ODNI, the NSA, CISA and NIST named DSA, deprecated Diffie-Hellman groups, pairing-based cryptography and most elliptic-curve cryptography for urgent post-quantum migration, citing mathematical discoveries by frontier AI labs.",
     "pkge01-five-oil-chokepoints": "Energy: five narrow sea lanes carry most of the world's traded oil, and the Strait of Hormuz is the one with no full bypass.",
@@ -1410,6 +1423,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg403-eu-budget-2027": "2027-01-01",
     "pkg402-eu-ai-act-2027-deadlines": "2027-01-01",
     "pkg401-p256-ed25519-pqc-migration": "2026-12-31",
     "pkge01-five-oil-chokepoints": "2026-12-31",
