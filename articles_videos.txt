@@ -3,3 +3,4 @@
 # The optional third column is the date the article really went live; it wins over the planned date.
 pkge01-five-oil-chokepoints	HeaK47m0Azg
 pkge02-suez-vs-the-cape	QWRcQTuwErE
+pkge03-hormuz-bypass-pipelines	p144X8e1r2k	2027-01-01
