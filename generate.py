@@ -378,6 +378,19 @@ def page(url, title, desc, h1, lead, vs, slugs, active, hero=False, extra_ld=Non
 X_URL = "https://x.com/TrendRadarAIHQ"
 AI_NOTE = "The script, voice and slides of the video are AI-generated. No real footage or people are shown."
 ARTICLES = [
+{"slug": "pkg406-iran-strikes-oil-open", "yt": "SAmivuoYOa4", "topic": ('business', 'Business and Markets'),
+  "title": "Iran Strikes, Oil Shut",
+  "script": ["The United States and Israel launched airstrikes across Iran on Friday 1 January 2027, a major escalation in the ten-month war, and the strikes included a targeted attack on Iran's supreme leader, Reuters reported.",
+   "Crude markets are shut for the weekend, so no official settlement has priced the escalation yet. On brokerage IG's weekend platform, US West Texas Intermediate jumped nearly 8%, Reuters reported, citing data on the platform's website.",
+   "The starting point is Thursday's close: Brent settled at $90.33 a barrel on 31 December 2026, 48.45% higher over the year and its biggest annual gain since 2021, according to Dow Jones, citing ICE settlement prices.",
+   "Analysts say the size of the next move depends on Iran's response. \"All eyes will be on how Iran retaliates and which oil infrastructure gets affected,\" June Goh of Sparta Commodities told Reuters, adding that the scale of escalation will decide how far prices rise when markets open on Monday. The National reported that whether Brent rises above $100 a barrel depends on Tehran's response.",
+   "The physical market is already tight: Hormuz tanker clearance averaged 10.9 million barrels a day recently, about two thirds of the pre-war 17.1 million, The National reported, with Saudi Arabia and the UAE leaning on pipelines to Yanbu and Fujairah.",
+   "Sources were checked on 09:40 Dubai, 2 January 2027."],
+  "sources": [("Reuters, renewed attacks on Iran put fresh upward pressure on oil prices", "https://finance.yahoo.com/energy/articles/renewed-attacks-iran-put-fresh-042517201.html"),
+   ("The National, oil prices expected to surge further after latest strikes on Iran", "https://www.thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran/"),
+   ("Seoul Economic Daily, oil nears $100 as the US and Israel strike Iran", "https://en.sedaily.com/world/2027/01/02/oil-nears-100-as-us-israel-strike-iran-straining-energy"),
+   ("Dow Jones Data Talk (Morningstar), front-month ICE Brent settled at $90.33, +48.45% in 2026", "https://www.morningstar.com/news/dow-jones/202612313590/front-month-ice-brent-crude-rose-4845-this-year-to-settle-at-9033-data-talk")]},
+
 {"slug": "pkg405-oil-2026", "yt": "Oml6wHwPmnI", "topic": ('business', 'Business and Markets'),
   "title": "Oil's 48.5% Year",
   "script": ["Brent crude settled at $90.33 a barrel on the last trading day of 2026, against a settlement of $60.85 on the last day of 2025, a gain of 48.45%, Dow Jones reported, citing ICE settlement prices. West Texas Intermediate settled at $80.87, against $57.42 a year earlier, about 41% higher. Both are the biggest annual gains since 2021, according to Reuters, The National and CNBC.",
@@ -1398,6 +1411,7 @@ ART_CSS = ("body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;
 
 # Meta description for an article whose first sentence is longer than 158 characters (a cut would end mid-clause).
 ART_DESCS = {
+    "pkg406-iran-strikes-oil-open": "US and Israeli aircraft struck across Iran on 1 January, including a strike aimed at its supreme leader. Oil markets are closed for the weekend, and the first real price comes on Monday's open.",
     "pkg405-oil-2026": "Brent crude settled at $90.33 a barrel on 31 December 2026, 48.45% higher over the year, its biggest annual gain since 2021, after the war with Iran and the Hormuz blockade drove a round trip from about $61 to $126 and back.",
     "pkg404-120th-congress-convenes": "The 120th US Congress convenes on 3 January with Democrats holding 260 House seats to 175 and a 56-44 Senate majority, the largest Democratic House edge since 1990.",
     "pkg403-eu-budget-2027": "The EU's 2027 budget takes effect on 1 January with 199.7 billion euros in commitments and 211.5 billion in payments, the last annual budget of the 2021-2027 framework.",
@@ -1453,6 +1467,7 @@ def art_desc(a):
 # Article dates are the article's own: first published = the commit that added the page, modified = a later edit of its text.
 # A date that is not recorded here is left out of the page, JSON-LD and sitemap. A video upload date is not an article date.
 ART_PUBLISHED = {
+    "pkg406-iran-strikes-oil-open": "2027-01-02",
     "pkg405-oil-2026": "2027-01-01",
     "pkg404-120th-congress-convenes": "2027-01-01",
     "pkg403-eu-budget-2027": "2027-01-01",
